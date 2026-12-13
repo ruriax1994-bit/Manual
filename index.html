@@ -240,6 +240,13 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
    </div>
    <div class="bars" id="bars"></div>
    <div class="card next" id="nextc"></div>
+   <section class="card quiz-card" id="daily-quiz" aria-labelledby="daily-quiz-title">
+    <h2 id="daily-quiz-title">Pergunta do dia</h2>
+    <p class="quiz-question" id="daily-quiz-question"></p>
+    <div class="quiz-options" id="daily-quiz-options" role="group" aria-labelledby="daily-quiz-question"></div>
+    <p class="quiz-feedback" id="daily-quiz-feedback" role="status" aria-live="polite"></p>
+    <p class="quiz-points" id="daily-quiz-points"></p>
+   </section>
    <div class="card resume" id="resume"></div>
   </div>
   <div class="hcol">
@@ -631,6 +638,17 @@ body{background:#161512!important}
 .bar1 i::after{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:5px;transition:width .5s var(--ease)}
 .card h2{font-size:17px;display:flex;align-items:center;gap:8px;margin:0 0 10px}
 .card h2 .pxi,.card h2 img{width:24px;height:24px}
+.quiz-card{color:#ece6d6}
+.quiz-card h2{color:#ece6d6}
+.quiz-question{margin:0 0 10px;font-weight:800}
+.quiz-options{display:grid;gap:6px}
+.quiz-options .btn{width:100%;min-height:40px;text-align:left;white-space:normal;line-height:1.35}
+.quiz-options .btn:disabled{opacity:1;cursor:default}
+.quiz-feedback{margin:10px 0 0;color:#ece6d6;line-height:1.45}
+.quiz-feedback.correct{color:#8fae5e}
+.quiz-feedback.wrong{color:#ffb4a8}
+.quiz-points{margin:8px 0 0;color:#ece6d6;font-size:13px}
+.quiz-points b{color:#8fae5e}
 .next .row1{display:flex;gap:12px;align-items:flex-start}
 .next .ic{width:44px;height:44px;flex:none}
 .next .ic .pxi{width:100%;height:100%}
@@ -3467,6 +3485,88 @@ $('xexp').onclick=()=>{const o={v:1,at:new Date().toISOString(),data:{}};for(let
  try{navigator.clipboard.writeText(s).then(()=>say('Progresso exportado e copiado'),()=>{})}catch(e){}};
 $('ximp').onclick=()=>$('xfile').click();
 $('xfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.data)throw 0;Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith('manual-rui'))localStorage.setItem(k,v)});try{localStorage.removeItem('manual-rui-v1-sync')}catch(e){}say('Progresso importado. A recarregar…');setTimeout(()=>location.reload(),900)}catch(err){say('Este ficheiro não é um progresso válido')}};
+const QUIZ_QUESTIONS=[
+ {q:"Qual é o número para perigo de vida, fogo ou crime a acontecer?",options:["112","808 24 24 24","O número da seguradora"],answer:0,explanation:"O 112 é o número de emergência para perigo imediato."},
+ {q:"Que número deves usar para uma dúvida de saúde que não é emergência?",options:["112","808 24 24 24","O número da polícia"],answer:1,explanation:"O 808 24 24 24 é a Linha SNS 24 para dúvidas de saúde não urgentes."},
+ {q:"Qual é a ordem indicada numa emergência?",options:["A tua segurança, a da vítima, ligar","Ligar, tratar do carro, ver a vítima","A papelada, a vítima, a tua segurança"],answer:0,explanation:"Primeiro protege-te, depois a vítima e só então liga."},
+ {q:"Quando deves mover uma pessoa ferida?",options:["Sempre que esteja na estrada","Só se estiver em perigo imediato","Para a sentar no carro"],answer:1,explanation:"Não movas um ferido, salvo perigo imediato como fogo."},
+ {q:"O que deves dizer ao ligar para o 112?",options:["Só o teu nome","Onde estás, o que aconteceu e quantas pessoas precisam de ajuda","A matrícula e a seguradora"],answer:1,explanation:"A localização, o que aconteceu e o número de pessoas ajudam a enviar a resposta adequada."},
+ {q:"Num acidente, quando aconselha o manual chamar a polícia?",options:["Quando há feridos, fuga, falta de seguro ou desacordo","Sempre que tires fotografias","Apenas quando os carros são da mesma marca"],answer:0,explanation:"Estas são as situações indicadas para chamar a GNR ou a PSP."},
+ {q:"Qual é o prazo máximo indicado para participar um acidente à seguradora?",options:["2 dias","5 dias","8 dias"],answer:2,explanation:"O manual indica que deves participar o acidente no prazo máximo de 8 dias."},
+ {q:"Durante quanto tempo deve o kit de emergência permitir aguentar sem ajuda de fora?",options:["72 horas","12 horas","Uma semana"],answer:0,explanation:"O kit é pensado para os primeiros 3 dias, ou seja, 72 horas."},
+ {q:"Quanta água recomenda o manual para o kit, por pessoa e por dia?",options:["Cerca de 2 litros","Cerca de 5 litros","Cerca de meio litro"],answer:0,explanation:"A recomendação indicada é contar com cerca de 2 litros por pessoa por dia."},
+ {q:"O que fazer se houver fogo em casa?",options:["Usar o elevador para sair depressa","Sair, fechar as portas, não usar o elevador e ligar 112 já cá fora","Ficar dentro de casa a recolher documentos"],answer:1,explanation:"Sai, fecha as portas atrás de ti, evita o elevador e liga 112 do exterior."},
+ {q:"Para quem é indicada a posição lateral de segurança?",options:["Para quem está inconsciente e respira normalmente","Para quem está consciente e a tossir","Para quem não responde e não respira normalmente"],answer:0,explanation:"A posição lateral de segurança é indicada para uma pessoa inconsciente que respira normalmente."},
+ {q:"Na posição lateral de segurança, como deve ficar a cabeça?",options:["Inclinada para trás, para o ar passar","Virada para baixo e encostada ao peito","Sem mexer, com o queixo no peito"],answer:0,explanation:"Inclina a cabeça para trás para manter a passagem do ar."},
+ {q:"Quando indica o manual iniciar suporte básico de vida?",options:["Quando a pessoa está inconsciente mas respira normalmente","Quando a pessoa não responde e não respira normalmente","Quando a pessoa consegue falar"],answer:1,explanation:"O suporte básico de vida é para quem não responde e não respira normalmente."},
+ {q:"Ao ligar para o 112 para suporte básico de vida, o que deves fazer com o telemóvel?",options:["Desligar o altifalante","Ligar o altifalante","Pôr em silêncio e afastar"],answer:1,explanation:"O manual recomenda ligar para o 112 com o altifalante ligado."},
+ {q:"A que profundidade devem ser feitas as compressões no peito?",options:["1 a 2 centímetros","5 a 6 centímetros","10 a 12 centímetros"],answer:1,explanation:"O manual indica empurrar 5 a 6 centímetros no centro do peito."},
+ {q:"Qual é o ritmo indicado para as compressões torácicas?",options:["100 a 120 por minuto","40 a 60 por minuto","150 a 180 por minuto"],answer:0,explanation:"O ritmo recomendado no manual é 100 a 120 compressões por minuto."},
+ {q:"Se tiveres formação, qual é a sequência indicada de compressões e insuflações?",options:["10 compressões e 1 insuflação","15 compressões e 5 insuflações","30 compressões e 2 insuflações"],answer:2,explanation:"Com formação, o manual indica ciclos de 30 compressões e 2 insuflações."},
+ {q:"Se não tiveres formação em suporte básico de vida, o que deves fazer?",options:["Fazer só compressões sem parar","Esperar sem tocar na pessoa","Tentar insuflações sem compressões"],answer:0,explanation:"Sem formação, faz apenas compressões continuamente."},
+ {q:"Se uma pessoa engasgada ainda tosse, o que deves fazer?",options:["Incentivá-la a continuar a tossir","Dar-lhe água imediatamente","Deitá-la de costas"],answer:0,explanation:"Se a pessoa consegue tossir, incentiva-a a continuar."},
+ {q:"Se um adulto não consegue tossir, falar ou respirar, que sequência inicial indica o manual?",options:["5 pancadas entre as omoplatas e depois 5 compressões abdominais","2 pancadas nas costas e esperar","Dar água e fazer 5 insuflações"],answer:0,explanation:"Inclina a pessoa para a frente, dá 5 pancadas entre as omoplatas e depois faz 5 compressões abdominais."},
+ {q:"Durante quanto tempo se deve arrefecer uma queimadura com água corrente fresca?",options:["5 minutos","20 minutos","Uma hora"],answer:1,explanation:"O manual recomenda água corrente fresca durante 20 minutos."},
+ {q:"Quantos meses de despesas deve cobrir o fundo de emergência?",options:["3 a 6 meses","1 a 2 semanas","12 a 18 meses"],answer:0,explanation:"O fundo de emergência deve equivaler a 3 a 6 meses de despesas."},
+ {q:"Onde recomenda o manual guardar o fundo de emergência?",options:["Numa conta à parte, sem cartão associado","Na conta usada para as compras diárias","Em dinheiro guardado no carro"],answer:0,explanation:"Uma conta separada e sem cartão ajuda a reservar o fundo para emergências."},
+ {q:"Para que serve o fundo de emergência?",options:["Para férias e compras planeadas","Para imprevistos como uma avaria grande ou ficar sem emprego","Para investir em produtos de alto risco"],answer:1,explanation:"O fundo protege contra imprevistos, não é destinado a férias."},
+ {q:"Quando aconselha o manual começar a investir para o longo prazo?",options:["Antes de poupar qualquer valor","Depois de completar o fundo de emergência","Assim que recebes o primeiro salário"],answer:1,explanation:"O manual recomenda investir apenas depois de o fundo de emergência estar completo."},
+ {q:"Durante que horizonte recomenda o manual manter dinheiro investido a longo prazo?",options:["Pelo menos 5 a 10 anos","Uma semana","Um mês"],answer:0,explanation:"O dinheiro investido a longo prazo deve ser algo de que não precises durante pelo menos 5 a 10 anos."},
+ {q:"Durante quanto tempo sugere o manual apontar todos os gastos para perceber para onde vai o dinheiro?",options:["Uma semana","Um mês","Um ano"],answer:1,explanation:"O primeiro passo é registar todos os gastos durante um mês."},
+ {q:"Quais são os três grupos usados no orçamento descrito no manual?",options:["Essenciais, vontades e poupança","Salário, impostos e férias","Casa, carro e investimento"],answer:0,explanation:"O manual organiza o orçamento em essenciais, vontades e poupança."},
+ {q:"Quando recomenda programar a transferência automática para a poupança?",options:["No dia em que recebes o salário","No fim do ano","Só quando sobra dinheiro"],answer:0,explanation:"Poupar no dia em que recebes ajuda a não gastar primeiro esse dinheiro."},
+ {q:"Na regra 50/30/20, que percentagem fica para a poupança?",options:["50%","30%","20%"],answer:2,explanation:"A regra divide o orçamento em 50% para essenciais, 30% para vontades e 20% para poupança."},
+ {q:"De que ano é o SEAT Ibiza referido na secção do carro?",options:["2016","2020","2010"],answer:0,explanation:"A secção Carro identifica o SEAT Ibiza como sendo de 2016."},
+ {q:"Com que frequência deve ir à inspeção o carro descrito no manual?",options:["Todos os anos","De dois em dois anos","Só quando se vende"],answer:0,explanation:"Por ter mais de 8 anos em 2026, o carro deve ir à inspeção todos os anos."},
+ {q:"Em que altura vence a inspeção periódica obrigatória?",options:["No dia e mês da primeira matrícula","No aniversário do proprietário","No mês de janeiro"],answer:0,explanation:"A inspeção vence até ao dia e mês da primeira matrícula."},
+ {q:"Com quanta antecedência podes fazer a inspeção periódica?",options:["Nos 3 meses anteriores","No ano anterior","Só na semana do vencimento"],answer:0,explanation:"O manual indica que podes fazer a inspeção nos 3 meses antes do prazo."},
+ {q:"Qual destas obrigações deve estar sempre ativa?",options:["Seguro automóvel","Seguro de férias","Uma subscrição de assistência premium"],answer:0,explanation:"O seguro automóvel é obrigatório e deve estar sempre ativo."},
+ {q:"Em que mês se paga o Imposto Único de Circulação?",options:["No mês da matrícula","No mês do aniversário do condutor","Em dezembro para todos"],answer:0,explanation:"O Imposto Único de Circulação paga-se todos os anos no mês da matrícula."},
+ {q:"Onde deve ficar o colete refletor no carro?",options:["Ao alcance do condutor, não na mala","Debaixo da roda suplente","No porta-bagagens, por baixo das malas"],answer:0,explanation:"O colete deve estar ao alcance do condutor para ser vestido antes de sair."},
+ {q:"Qual é a profundidade mínima do piso dos pneus indicada no manual?",options:["1,6 mm","0,6 mm","3 mm"],answer:0,explanation:"O piso dos pneus deve ter pelo menos 1,6 mm."},
+ {q:"Com que frequência deves verificar a pressão dos pneus?",options:["Uma vez por mês","Uma vez por ano","Só quando aparece um aviso"],answer:0,explanation:"O manual recomenda verificar a pressão uma vez por mês."},
+ {q:"Qual é o limite de velocidade indicado para muitas rodas suplentes finas?",options:["80 quilómetros por hora","120 quilómetros por hora","50 quilómetros por hora"],answer:0,explanation:"Muitas suplentes são finas e não devem passar dos 80 quilómetros por hora."},
+ {q:"O que nunca te deve pedir um banco, a polícia, as Finanças ou uma empresa?",options:["Códigos, palavras-passe ou o PIN do cartão","O teu nome próprio","A morada da agência"],answer:0,explanation:"O manual alerta para nunca partilhares códigos, palavras-passe ou o PIN do cartão."},
+ {q:"O que fazer com um link inesperado numa mensagem?",options:["Abrir para confirmar se é verdadeiro","Não carregar; abrir o site ou aplicação oficial por ti","Reencaminhar para um amigo"],answer:1,explanation:"Vai diretamente ao site ou aplicação oficial em vez de usar o link recebido."},
+ {q:"Se alguém ligar a dizer que é do banco, como confirmas?",options:["Desligas e ligas para o número no teu cartão","Dás o código que te enviar","Ligas para o número indicado pela pessoa"],answer:0,explanation:"Desliga e contacta o banco pelo número oficial que está no cartão."},
+ {q:"Como confirmar uma mensagem de um número novo que diz ser um filho?",options:["Ligar para o número antigo da pessoa","Enviar dinheiro para testar","Pedir o PIN do cartão"],answer:0,explanation:"Liga ao número antigo e combina uma palavra de segurança com a família."},
+ {q:"Para receber dinheiro por MB WAY, precisas de ir a uma caixa multibanco?",options:["Sim, sempre","Não; nunca precisas de ir à caixa nem de dar códigos","Só se a pessoa for desconhecida"],answer:1,explanation:"Para receber dinheiro não precisas de ir à caixa multibanco nem de partilhar códigos."},
+ {q:"Como identifica o manual uma falsa SMS dos CTT sobre uma taxa?",options:["Os CTT pedem sempre pagamento por link","Os CTT não pedem pagamentos por SMS com link","É segura se tiver o logótipo"],answer:1,explanation:"O manual alerta que os CTT não pedem pagamentos por SMS através de um link."},
+ {q:"O que significa uma promessa de ganhos altos e garantidos?",options:["É sempre mentira","É segura se aparecer uma cara famosa","É garantida pelo banco"],answer:0,explanation:"O manual alerta que ganhos altos e garantidos são sempre mentira."},
+ {q:"Qual é um sinal comum de burla?",options:["Pressa para agir já","Tempo para confirmar com calma","Indicação para consultar o site oficial"],answer:0,explanation:"Burlas costumam usar urgência, medo ou ganância para pressionar."},
+ {q:"O que fazer logo depois de perceber que foste enganado?",options:["Ligar ao banco e pedir para bloquear cartão e transferências","Esperar alguns dias","Apagar as mensagens e não contar a ninguém"],answer:0,explanation:"Contacta o banco imediatamente para bloquear o cartão e as transferências."},
+ {q:"Como podes verificar o endereço real de um link suspeito sem o abrir?",options:["Carregar e manter o dedo no link","Introduzir o PIN no link","Reencaminhar a mensagem"],answer:0,explanation:"Mantém o dedo no link para ver o endereço real sem o abrir."},
+ {q:"Quantos anos de garantia têm os bens novos comprados desde 2022, segundo o manual?",options:["3 anos","1 ano","5 anos"],answer:0,explanation:"O manual indica 3 anos de garantia para bens novos comprados desde 2022."},
+ {q:"O que deves guardar para a garantia de uma compra?",options:["A fatura","A caixa vazia apenas","A etiqueta do preço"],answer:0,explanation:"Guarda a fatura como prova da compra."},
+ {q:"Quantos dias tens para devolver uma compra online sem justificação?",options:["14 dias","3 dias","30 dias"],answer:0,explanation:"O manual indica 14 dias para devolver uma compra online sem dar justificação."},
+{q:"Que estabelecimentos são obrigados a ter Livro de Reclamações?",options:["Todas as lojas e serviços","Só lojas online","Só bancos"],answer:0,explanation:"O manual refere que todas as lojas e serviços têm de disponibilizar Livro de Reclamações."},
+ {q:"Qual é o primeiro passo recomendado para fazer uma reclamação?",options:["Falar com a loja ou empresa e guardar a fatura e a comunicação","Ir logo a tribunal","Publicar os dados do funcionário"],answer:0,explanation:"Começa por contactar a empresa e guarda a fatura e tudo por escrito."},
+ {q:"Se a empresa não resolver o problema, que recurso podes usar?",options:["Livro de Reclamações","Uma mensagem com os dados do cartão","Esperar até a garantia acabar"],answer:0,explanation:"Se não resolverem, usa o Livro de Reclamações em papel ou eletrónico."},
+ {q:"Depois de apresentar uma reclamação, o que deves guardar?",options:["O comprovativo","Apenas uma fotografia da loja","Nada, porque a entidade guarda tudo"],answer:0,explanation:"Guarda o comprovativo da reclamação."},
+ {q:"Onde podes recorrer para conflitos de consumo de valores maiores?",options:["A centros de arbitragem de conflitos de consumo","A uma oficina automóvel","A uma rede social"],answer:0,explanation:"O manual aponta os centros de arbitragem como opção gratuita ou barata para valores maiores."},
+ {q:"O que deves verificar num contrato com fidelização antes de assinar?",options:["A duração e o custo de sair antes do prazo","A cor do equipamento","A data de nascimento do vendedor"],answer:0,explanation:"Confirma quanto tempo ficas vinculado e quanto pagas se saíres antes."},
+ {q:"A reclamação é encaminhada para quem?",options:["A entidade que fiscaliza o setor","A seguradora do consumidor","A Câmara Municipal em todos os casos"],answer:0,explanation:"O Livro de Reclamações encaminha a queixa para a entidade que fiscaliza aquele setor."}
+];
+const QUIZ_KEY='manual-rui-quiz';
+let quizState={data:today(),acertou:null,totalAcertos:0};
+try{const saved=JSON.parse(localStorage.getItem(QUIZ_KEY)||'null');if(saved&&typeof saved==='object'){quizState.totalAcertos=Number.isSafeInteger(saved.totalAcertos)&&saved.totalAcertos>=0?saved.totalAcertos:0;if(saved.data===today()&&typeof saved.acertou==='boolean')quizState.acertou=saved.acertou}}catch(e){}
+const saveQuiz=()=>{try{localStorage.setItem(QUIZ_KEY,JSON.stringify(quizState))}catch(e){}};
+const quizQuestionIndex=date=>Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%QUIZ_QUESTIONS.length;
+const quizOptions=$('daily-quiz-options');
+function renderQuiz(){
+ if(quizState.data!==today())quizState={data:today(),acertou:null,totalAcertos:quizState.totalAcertos};
+ saveQuiz();
+ const question=QUIZ_QUESTIONS[quizQuestionIndex(quizState.data)],answered=typeof quizState.acertou==='boolean';
+ $('daily-quiz-question').textContent=question.q;
+ quizOptions.innerHTML=question.options.map((option,i)=>`<button type="button" class="btn${answered&&i===question.answer?' go':''}" data-quiz-answer="${i}" ${answered?'disabled':''}>${esc(option)}${answered&&i===question.answer?' ✓':''}</button>`).join('');
+ const feedback=$('daily-quiz-feedback');feedback.className='quiz-feedback';
+ if(answered){feedback.classList.add(quizState.acertou?'correct':'wrong');feedback.textContent=quizState.acertou?`Certo! +5 XP do quiz. ${question.explanation}`:`Não foi desta. A resposta certa é: ${question.options[question.answer]}. ${question.explanation}`}
+ else feedback.textContent='';
+ $('daily-quiz-points').innerHTML=`Acertos: <b>${quizState.totalAcertos}</b> · Pontos do quiz: <b>${quizState.totalAcertos*5} XP</b>`;
+}
+quizOptions.addEventListener('click',e=>{const button=e.target.closest('button[data-quiz-answer]');if(!button||typeof quizState.acertou==='boolean'||quizState.data!==today())return;const question=QUIZ_QUESTIONS[quizQuestionIndex(quizState.data)];quizState.acertou=Number(button.dataset.quizAnswer)===question.answer;if(quizState.acertou)quizState.totalAcertos++;saveQuiz();renderQuiz()});
+renderQuiz();
+setInterval(()=>{if(quizState.data!==today())renderQuiz()},60_000);
 /* ======================= arranque ======================= */
 route();updCont();
 
