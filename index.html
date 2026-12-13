@@ -341,6 +341,21 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
 .stats div{padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
 .stats b{display:block;font:var(--hw) 26px var(--hf);color:var(--lan)}
 .stats span{font-size:13px;color:var(--mut)}
+.daily-history{margin-top:16px;color:#ece6d6}
+.daily-history h2{color:#ece6d6}
+.history-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;overflow-x:auto;padding:2px 0 8px}
+.history-day{width:12px;height:12px;border-radius:3px;background:#3a3933}
+.history-empty{width:12px;height:12px}
+.history-day[data-level="1"]{background:#476332}
+.history-day[data-level="2"]{background:#5f8042}
+.history-day[data-level="3"]{background:#769b50}
+.history-day[data-level="4"]{background:#8fae5e}
+.history-day[data-level="5"]{background:#b4c985}
+.history-day[data-level="6"]{background:#d4e5ac}
+.history-legend{display:flex;align-items:center;gap:4px;margin-top:8px;color:#ece6d6;font-size:12px}
+.history-legend .history-day{display:inline-block;flex:none}
+.history-summary{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:#ece6d6}
+.history-summary b{color:#8fae5e}
 .app{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .sosc{margin-top:16px;background:#18231c;color:#f3f6f0;border-radius:14px;padding:14px 16px;border:3px solid #05080e}
 .sosc h2{font-size:20px;color:#ffb547;margin-bottom:6px}
@@ -361,6 +376,12 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
     <div class="xfer"><button type="button" class="btn" id="xexp">Exportar progresso</button><button type="button" class="btn" id="ximp">Importar progresso</button><input type="file" id="xfile" accept=".json,application/json" hidden></div><div class="fsz">Tamanho do texto: <button type="button" class="btn" id="fsm" aria-label="Texto mais pequeno">A−</button><span id="fsv">100%</span><button type="button" class="btn" id="fsp" aria-label="Texto maior">A+</button></div><div class="app"><small id="sync">Progresso guardado neste aparelho.</small><button class="btn" id="inst" type="button" hidden>Instalar como app</button></div>
    </div>
    <div class="stats pix" id="stats"></div>
+  </div>
+  <div class="card daily-history">
+   <h2>Os teus últimos 3 meses</h2>
+   <div class="history-grid" id="daily-history-grid" role="img" aria-label="Missões diárias feitas nos últimos 3 meses"></div>
+   <div class="history-legend" aria-hidden="true"><span>Menos</span><i class="history-day"></i><i class="history-day" data-level="1"></i><i class="history-day" data-level="2"></i><i class="history-day" data-level="3"></i><i class="history-day" data-level="4"></i><i class="history-day" data-level="5"></i><i class="history-day" data-level="6"></i><span>Mais</span></div>
+   <div class="history-summary"><span><b id="history-active">0</b> dias com pelo menos uma missão</span><span>Melhor sequência: <b id="history-best">0</b> dias</span></div>
   </div>
   <div class="sosc"><h2>Emergência</h2><div class="nums"><a href="tel:112"><b>112</b><span>Perigo, feridos, fogo</span></a><a href="tel:808242424"><b>808 24 24 24</b><span>Serviço Nacional de Saúde 24</span></a></div></div>
  </div></div>
@@ -3306,7 +3327,7 @@ function renderQuests(){if(curView==='v-cat'&&catEl.dataset.k)renderCat(catEl.da
 catEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const r=b.getBoundingClientRect();openChapter(+b.dataset.i,r.left+30,r.top+20)});
 
 /* ======================= herói ======================= */
-function renderStats(){const d=done(),n=boxes.length,full=CH.filter(c=>c.full).length;const S=[[`${d}/${n}`,'missões cumpridas'],[`${full}/${CH.filter(c=>c.b).length}`,'biomas completos'],[typeof D!=='undefined'?curStreak():0,'dias seguidos'],[typeof D!=='undefined'?D.best:0,'recorde de dias'],[typeof D!=='undefined'?D.full:0,'dias perfeitos'],[d*10,'pontos de experiência']];$('stats').innerHTML=S.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}
+function renderStats(){const d=done(),n=boxes.length,full=CH.filter(c=>c.full).length;const S=[[`${d}/${n}`,'missões cumpridas'],[`${full}/${CH.filter(c=>c.b).length}`,'biomas completos'],[typeof D!=='undefined'?curStreak():0,'dias seguidos'],[typeof D!=='undefined'?D.best:0,'recorde de dias'],[typeof D!=='undefined'?D.full:0,'dias perfeitos'],[d*10,'pontos de experiência']];$('stats').innerHTML=S.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');renderDailyHistory()}
 
 /* ======================= pesquisa ======================= */
 const srov=$('srov'),q=$('q'),res=$('res');let tm;
@@ -3335,6 +3356,21 @@ const DKEY='manual-rui-daily';
 let D={day:'',d:[],week:'',w:[],month:'',m:[],mfull:0,lastm:'',streak:0,last:'',best:0,full:0,wfull:0,lastw:'',at:0};
 try{const s=JSON.parse(localStorage.getItem(DKEY)||'null');if(s&&typeof s==='object')D=Object.assign(D,s)}catch(e){}
 const norm=()=>{if(D.day!==today()){D.day=today();D.d=[]}if(D.week!==wk()){D.week=wk();D.w=[]}if(D.month!==today().slice(0,7)){D.month=today().slice(0,7);D.m=[]}if(!D.m)D.m=[]};norm();
+const HISTORY_KEY='manual-rui-history';
+let HISTORY={};try{const h=JSON.parse(localStorage.getItem(HISTORY_KEY)||'null');if(h&&typeof h==='object'&&!Array.isArray(h))HISTORY=h}catch(e){}
+const saveHistory=()=>{try{localStorage.setItem(HISTORY_KEY,JSON.stringify(HISTORY))}catch(e){}};
+const saveTodayHistory=()=>{HISTORY[today()]=D.d.length;saveHistory()};
+if(D.d.length)saveTodayHistory();
+function renderDailyHistory(){
+ const grid=$('daily-history-grid');if(!grid)return;
+ const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&dk(new Date(s+'T00:00:00'))===s;
+ const active=Object.entries(HISTORY).filter(([date,count])=>validDate(date)&&date<=today()&&Number.isInteger(count)&&count>0).map(([date])=>date).sort();
+ let best=0,streak=0,previous=null;
+ active.forEach(date=>{const stamp=Date.parse(date+'T00:00:00Z');streak=previous!==null&&stamp===previous+86400000?streak+1:1;best=Math.max(best,streak);previous=stamp});
+ const days=[],start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-90);for(let i=0;i<start.getDay();i++)days.push('<span class="history-empty" aria-hidden="true"></span>');
+ for(let i=0;i<=90;i++){const date=new Date(start);date.setDate(start.getDate()+i);const key=dk(date),saved=HISTORY[key],count=Number.isInteger(saved)&&saved>0?saved:0;days.push(`<span class="history-day" data-level="${Math.min(6,count)}" title="${key}: ${count} ${count===1?'missão':'missões'}" aria-hidden="true"></span>`)}
+ grid.innerHTML=days.join('');$('history-active').textContent=active.length;$('history-best').textContent=best;
+}
 let dref=null,dready=false,dbusy=Promise.resolve();
 const dsave=()=>{D.at=Date.now();try{localStorage.setItem(DKEY,JSON.stringify(D))}catch(e){}if(dref&&dready){const body=JSON.parse(JSON.stringify(D));dbusy=dbusy.then(()=>dref.set(body)).catch(()=>{})}};
 const curStreak=()=>(D.last===today()||D.last===yday())?D.streak:0;
@@ -3345,12 +3381,12 @@ function renderDaily(){updBar();closeBal();norm();const L=mode==='d'?DAILY:mode=
  dq.innerHTML=L.map(([id,txt])=>`<li class="${on.includes(id)?'done':''}" data-id="${id}"><input type="checkbox" id="dq-${id}" ${on.includes(id)?'checked':''} aria-label="${esc(txt)}"><span>${esc(txt)}</span></li>`).join('');
  dq.querySelectorAll('li[data-id]').forEach(li=>addTip(li,TIPS.d[li.dataset.id]));
  stk.innerHTML=`<span>${PIX('ui-flame','fl')} Sequência: <b>${curStreak()}</b> ${curStreak()===1?'dia':'dias'}</span><span>Recorde: <b>${D.best}</b></span><span>Hoje: ${D.d.length}/${DAILY.length} · Semana: ${D.w.length}/${WEEKLY.length} · Mês: ${D.m.length}/${MONTHLY.length}</span>`}
-function toggleDaily(id){norm();const arr=mode==='d'?D.d:mode==='w'?D.w:D.m;const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);
+function toggleDaily(id){norm();const arr=mode==='d'?D.d:mode==='w'?D.w:D.m;const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);if(mode==='d')saveTodayHistory();
  if(mode==='d'&&D.d.length===DAILY.length&&D.last!==today()){D.streak=D.last===yday()?D.streak+1:1;D.last=today();D.best=Math.max(D.best,D.streak);D.full++;say(`Dia perfeito! Sequência de ${D.streak} ${D.streak===1?'dia':'dias'}`)}
  else if(mode==='w'&&D.w.length===WEEKLY.length&&D.lastw!==D.week){D.lastw=D.week;D.wfull++;say('Semana completa!')}
  else if(mode==='m'&&D.m.length===MONTHLY.length&&D.lastm!==D.month){D.lastm=D.month;D.mfull++;say('Mês completo!')}
  else if(i<0)say('Rotina feita');
- dsave();renderDaily();if(i<0){const n=dq.querySelector(`li[data-id="${id}"] input`);if(n){const r=n.getBoundingClientRect();burst(r.left+12,r.top+12,6);playFx('star',r.left+12,r.top+12,1.6)}}after()}
+ dsave();renderDaily();if(mode==='d')renderDailyHistory();if(i<0){const n=dq.querySelector(`li[data-id="${id}"] input`);if(n){const r=n.getBoundingClientRect();burst(r.left+12,r.top+12,6);playFx('star',r.left+12,r.top+12,1.6)}}after()}
 dq.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||!li.dataset.id)return;e.preventDefault();toggleDaily(li.dataset.id)});
 dq.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.matches('input')){e.preventDefault();toggleDaily(e.target.closest('li').dataset.id)}});
 const tabsEl=document.querySelector('.tabs');const TB={d:$('tbD'),w:$('tbW'),m:$('tbM')};
