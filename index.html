@@ -195,6 +195,7 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
   <button class="btn sosb" id="sos" type="button" aria-label="Emergência">112</button>
  </div>
 </header>
+<nav class="subnav" id="subnav" hidden aria-label="Secções"></nav>
 <main class="views">
 
 <!-- ===== INÍCIO ===== -->
@@ -226,9 +227,8 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
 .qpop.min~.qchip{display:inline-flex}
 @media(max-width:700px){.qchip{bottom:66px;right:50%;transform:translateX(50%)}}
 </style>
-<section class="view" id="v-home" aria-label="Início">
- <div class="inner"><div class="hwrap">
-  <div class="hcol">
+<section class="view" id="v-home" aria-label="Hoje">
+ <div class="inner"><div class="hwrap2">
    <div class="banner" id="banner">
     <img id="himg" alt="" src="">
     <canvas id="hfx" width="384" height="256" aria-hidden="true"></canvas>
@@ -238,28 +238,33 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
     <div class="say" id="sayb" hidden></div>
     <span class="hdots" id="hdots"></span>
    </div>
-   <div class="bars" id="bars"></div>
-   <div class="card next" id="nextc"></div>
-   <section class="card quiz-card" id="daily-quiz" aria-labelledby="daily-quiz-title">
-    <h2 id="daily-quiz-title">Pergunta do dia</h2>
-    <p class="quiz-question" id="daily-quiz-question"></p>
-    <div class="quiz-options" id="daily-quiz-options" role="group" aria-labelledby="daily-quiz-question"></div>
-    <p class="quiz-feedback" id="daily-quiz-feedback" role="status" aria-live="polite"></p>
-    <p class="quiz-points" id="daily-quiz-points"></p>
-   </section>
-   <div class="card resume" id="resume"></div>
-  </div>
-  <div class="hcol">
-   <section class="card quests" aria-labelledby="dqh">
-    <h2 id="dqh"><span id="dqi"></span>Quadro de missões</h2>
-    <div class="tabs" role="group" aria-label="Tipo de missões"><span class="pill" aria-hidden="true"></span><button type="button" id="tbD" aria-pressed="true">Hoje</button><button type="button" id="tbW" aria-pressed="false">Semana</button><button type="button" id="tbM" aria-pressed="false">Mês</button></div>
-    <ul class="dq" id="dq"></ul>
-    <div class="streak" id="stk"></div>
-   </section>
+   <div class="stabs htabs" id="htabs"><button type="button" data-tab="missoes" aria-pressed="true">Missões</button><button type="button" data-tab="dinheiro" aria-pressed="false">Dinheiro</button><button type="button" data-tab="basicos" aria-pressed="false">Básicos</button></div>
+   <div id="hp-missoes" class="hgrid">
+    <div class="hcol">
+     <section class="card quests" aria-labelledby="dqh">
+      <h2 id="dqh"><span id="dqi"></span>Quadro de missões</h2>
+      <div class="tabs" role="group" aria-label="Tipo de missões"><span class="pill" aria-hidden="true"></span><button type="button" id="tbD" aria-pressed="true">Hoje</button><button type="button" id="tbW" aria-pressed="false">Semana</button><button type="button" id="tbM" aria-pressed="false">Mês</button></div>
+      <ul class="dq" id="dq"></ul>
+      <div class="streak" id="stk"></div>
+      <div id="mytodo" hidden></div>
+     </section>
+     <div class="card" id="htrack"></div>
+    </div>
+    <div class="hcol">
+     <div class="bars" id="bars"></div>
+     <div class="card next" id="nextc"></div>
+     <div class="card resume" id="resume"></div>
+     <div class="card" id="wotd" hidden></div>
+    </div>
+   </div>
+   <div id="hp-dinheiro" hidden><div class="card" id="hbud"></div></div>
+   <div id="hp-basicos" hidden><div class="card" id="basics"></div></div>
    <button class="btn go" id="cont" type="button" hidden>Continuar</button>
-  </div>
  </div></div>
 </section>
+
+<!-- ===== MANUAL ===== -->
+<section class="view" id="v-manual" hidden aria-label="Manual"><div class="inner"><div class="pwrap" id="vman"></div></div></section>
 
 <!-- ===== TEMA ===== -->
 <style>
@@ -288,17 +293,25 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
  <div class="inner"><div id="catv"></div></div>
 </section>
 
-<!-- ===== DIÁRIO ===== -->
-<section class="view" id="v-diary" hidden aria-label="Diário">
- <div class="inner"><div class="dwrap">
-  <div class="card dtoday"><h2><img src="img/r/i-book.png" alt="">Diário de bordo <small id="dcount"></small></h2>
+<!-- ===== ORÇAMENTO ===== -->
+<section class="view" id="v-budget" hidden aria-label="Orçamento"><div class="inner"><div class="pwrap" id="vbud"></div></div></section>
+<!-- ===== BESTIÁRIO ===== -->
+<section class="view" id="v-best" hidden aria-label="Bestiário"><div class="inner"><div class="pwrap" id="vbest"></div></div></section>
+<!-- ===== TRACKERS ===== -->
+<section class="view" id="v-track" hidden aria-label="Trackers"><div class="inner"><div class="pwrap" id="vtrack"></div></div></section>
+<!-- ===== ARQUIVO ===== -->
+<section class="view" id="v-arch" hidden aria-label="Arquivo"><div class="inner"><div class="pwrap">
+ <h1 class="vt">Arquivo</h1><p class="vs">O teu espaço: diário, pensamentos, leituras, compêndio e música.</p>
+ <div class="stabs" id="atabs"></div>
+ <div id="a-diario" class="dwrap"><div class="card dtoday"><h2><img src="img/r/i-book.png" alt="">Diário de bordo <small id="dcount"></small></h2>
    <p class="dq1" id="dprompt"></p>
    <textarea id="dtext" placeholder="Três linhas chegam. Escreve sem pensar muito."></textarea>
    <small class="dh">Guarda-se sozinho. Com 3 linhas, a missão diária "3 linhas no diário" fica feita.</small>
   </div>
   <div class="card"><h2><img src="img/r/i-hour.png" alt="">Dias anteriores</h2><div id="dlist"></div></div>
- </div></div>
-</section>
+ </div>
+ <div id="a-mente" hidden></div><div id="a-leituras" hidden></div><div id="a-compendio" hidden></div><div id="a-musica" hidden></div>
+</div></div></section>
 
 <!-- ===== TROFÉUS ===== -->
 <style>
@@ -348,21 +361,6 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
 .stats div{padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
 .stats b{display:block;font:var(--hw) 26px var(--hf);color:var(--lan)}
 .stats span{font-size:13px;color:var(--mut)}
-.daily-history{margin-top:16px;color:#ece6d6}
-.daily-history h2{color:#ece6d6}
-.history-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;overflow-x:auto;padding:2px 0 8px}
-.history-day{width:12px;height:12px;border-radius:3px;background:#3a3933}
-.history-empty{width:12px;height:12px}
-.history-day[data-level="1"]{background:#476332}
-.history-day[data-level="2"]{background:#5f8042}
-.history-day[data-level="3"]{background:#769b50}
-.history-day[data-level="4"]{background:#8fae5e}
-.history-day[data-level="5"]{background:#b4c985}
-.history-day[data-level="6"]{background:#d4e5ac}
-.history-legend{display:flex;align-items:center;gap:4px;margin-top:8px;color:#ece6d6;font-size:12px}
-.history-legend .history-day{display:inline-block;flex:none}
-.history-summary{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:#ece6d6}
-.history-summary b{color:#8fae5e}
 .app{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .sosc{margin-top:16px;background:#18231c;color:#f3f6f0;border-radius:14px;padding:14px 16px;border:3px solid #05080e}
 .sosc h2{font-size:20px;color:#ffb547;margin-bottom:6px}
@@ -383,12 +381,6 @@ li.bal p{margin:0;font-size:15px;line-height:1.6}
     <div class="xfer"><button type="button" class="btn" id="xexp">Exportar progresso</button><button type="button" class="btn" id="ximp">Importar progresso</button><input type="file" id="xfile" accept=".json,application/json" hidden></div><div class="fsz">Tamanho do texto: <button type="button" class="btn" id="fsm" aria-label="Texto mais pequeno">A−</button><span id="fsv">100%</span><button type="button" class="btn" id="fsp" aria-label="Texto maior">A+</button></div><div class="app"><small id="sync">Progresso guardado neste aparelho.</small><button class="btn" id="inst" type="button" hidden>Instalar como app</button></div>
    </div>
    <div class="stats pix" id="stats"></div>
-  </div>
-  <div class="card daily-history">
-   <h2>Os teus últimos 3 meses</h2>
-   <div class="history-grid" id="daily-history-grid" role="img" aria-label="Missões diárias feitas nos últimos 3 meses"></div>
-   <div class="history-legend" aria-hidden="true"><span>Menos</span><i class="history-day"></i><i class="history-day" data-level="1"></i><i class="history-day" data-level="2"></i><i class="history-day" data-level="3"></i><i class="history-day" data-level="4"></i><i class="history-day" data-level="5"></i><i class="history-day" data-level="6"></i><span>Mais</span></div>
-   <div class="history-summary"><span><b id="history-active">0</b> dias com pelo menos uma missão</span><span>Melhor sequência: <b id="history-best">0</b> dias</span></div>
   </div>
   <div class="sosc"><h2>Emergência</h2><div class="nums"><a href="tel:112"><b>112</b><span>Perigo, feridos, fogo</span></a><a href="tel:808242424"><b>808 24 24 24</b><span>Serviço Nacional de Saúde 24</span></a></div></div>
  </div></div>
@@ -571,151 +563,140 @@ body{background:#120d09}
 .bud p{font-size:13px;color:#b5a284;margin:8px 0 0}
 
 /* ================= tema suave ================= */
-:root{--bg:#1c1b18!important;--card:#262520!important;--ink:#ece6d6!important;--mut:#a8a08c!important;--line:#3a382f!important;--edge:#141310!important;--sh:#0f0e0c!important;--gold:#e6b450!important;--lan:#a8c27a!important;--lanbg:#c9dba0!important;--sage:#8fae5e;--soft:#2e2c26}
-body{background:#161512!important}
-.pix{background:#262520!important;border:1px solid #3a382f!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+:root{--bg:#141012!important;--card:#1f1819!important;--ink:#ece0c8!important;--mut:#a8968a!important;--line:#3b2a28!important;--edge:#141310!important;--sh:#0f0e0c!important;--gold:#e6b450!important;--lan:#d4ad6a!important;--lanbg:#e2c28a!important;--sage:#c29a55;--soft:#2a2020}
+body{background:#0e0b0c!important}
+.pix{background:#1f1819!important;border:1px solid #3b2a28!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
 .fr::after{content:none!important}
-.hud{background:#1c1b18!important;border-bottom:1px solid #3a382f!important;box-shadow:none!important}
-.rail{background:#191815!important;border-right:1px solid #3a382f!important;box-shadow:none!important}
+.hud{background:#141012!important;border-bottom:1px solid #3b2a28!important;box-shadow:none!important}
+.rail{background:#110d0e!important;border-right:1px solid #3b2a28!important;box-shadow:none!important}
 .rail button{border-radius:12px!important;color:#c9c2ae!important}
-.rail button[aria-current=page]{background:#2e3a24!important;border-color:#8fae5e!important;color:#d9ebb5!important}
-.btn{background:#2e2c26!important;border:1px solid #45423a!important;box-shadow:0 2px 0 #12110f!important;border-radius:10px!important;color:#ece6d6!important}
-.btn:hover{background:#38352e!important}
-.btn.go,.dfoot .btn.nx,.bra .go{background:#6f8a4a!important;border-color:#8fae5e!important;color:#f4f8ea!important}
+.rail button[aria-current=page]{background:#3a1c1a!important;border-color:#c29a55!important;color:#f0d9a8!important}
+.btn{background:#2a2020!important;border:1px solid #4d3530!important;box-shadow:0 2px 0 #12110f!important;border-radius:10px!important;color:#ece0c8!important}
+.btn:hover{background:#352625!important}
+.btn.go,.dfoot .btn.nx,.bra .go{background:#8f2f27!important;border-color:#c29a55!important;color:#fbeee0!important}
 .sosb{background:#b9564a!important;border-color:#d0786b!important}
-.dq li,.subs button,.stats div,.md,.chm span,.res button,.page li:has(>input),.chd{background:#2a2924!important;border:1px solid #3a382f!important;border-radius:12px!important}
-.dq li:hover,.subs button:hover,.res button:hover{border-color:#8fae5e!important}
+.dq li,.subs button,.stats div,.md,.chm span,.res button,.page li:has(>input),.chd{background:#231a1a!important;border:1px solid #3b2a28!important;border-radius:12px!important}
+.dq li:hover,.subs button:hover,.res button:hover{border-color:#c29a55!important}
 .page li:has(>input){box-shadow:inset 3px 0 0 var(--pc)!important}
-.tabs{background:#1c1b18!important;border:1px solid #3a382f!important;border-radius:12px!important}
-.tabs .pill{background:#8fae5e!important;border-radius:9px!important;box-shadow:none!important}
+.tabs{background:#141012!important;border:1px solid #3b2a28!important;border-radius:12px!important}
+.tabs .pill{background:#c29a55!important;border-radius:9px!important;box-shadow:none!important}
 .tabs button[aria-pressed=true]{color:#141310!important}
-.toast,li.bal{background:#2a2924!important;color:#ece6d6!important;border:1px solid #8fae5e!important;border-radius:12px!important}
-.dlg,.page{background:#1c1b18!important}
-.dfoot{background:#1c1b18!important;border-top:1px solid #3a382f!important}
-.dots i{background:#3a382f!important;border:0!important}.dots i.on,.dots i.past{background:#8fae5e!important}
-.page a{color:#c9dba0!important}
-.page h2,.page h3{color:#c9dba0!important}
+.toast,li.bal{background:#231a1a!important;color:#ece0c8!important;border:1px solid #c29a55!important;border-radius:12px!important}
+.dlg,.page{background:#141012!important}
+.dfoot{background:#141012!important;border-top:1px solid #3b2a28!important}
+.dots i{background:#3b2a28!important;border:0!important}.dots i.on,.dots i.past{background:#c29a55!important}
+.page a{color:#e2c28a!important}
+.page h2,.page h3{color:#e2c28a!important}
 .stage::before,.stage::after{display:none!important}
-.stitle .pt{background:#8fae5e!important;color:#141310!important}
+.stitle .pt{background:#c29a55!important;color:#141310!important}
 .mbar{background:#141310!important;border:0!important;border-radius:6px!important}
-.mbar i{background:#8fae5e!important}
-.subs .ring{background:conic-gradient(#8fae5e calc(var(--v)*1%),#3a382f 0)!important}.subs .ring::before{background:#2a2924!important}
-.tool{background:#24231f!important;border:1px solid #3a382f!important;box-shadow:none!important}
-.tool .row button{background:#2e2c26!important;border:1px solid #45423a!important;box-shadow:none!important}
-.tool .row button[aria-pressed=true]{background:#8fae5e!important;color:#141310!important}
-.orb{background:radial-gradient(circle at 40% 35%,#eef6d8,#a8c27a 45%,#5d7a3a 75%,transparent 76%)!important;box-shadow:0 0 40px rgba(168,194,122,.35)!important}
+.mbar i{background:#c29a55!important}
+.subs .ring{background:conic-gradient(#c29a55 calc(var(--v)*1%),#3b2a28 0)!important}.subs .ring::before{background:#231a1a!important}
+.tool{background:#1d1617!important;border:1px solid #3b2a28!important;box-shadow:none!important}
+.tool .row button{background:#2a2020!important;border:1px solid #4d3530!important;box-shadow:none!important}
+.tool .row button[aria-pressed=true]{background:#c29a55!important;color:#141310!important}
+.orb{background:radial-gradient(circle at 40% 35%,#f6e3c0,#d4ad6a 45%,#8a5a2a 75%,transparent 76%)!important;box-shadow:0 0 40px rgba(194,154,85,.35)!important}
 .page{font-size:calc(15px*var(--fs,1))!important;line-height:1.7}
 /* página inicial */
-#v-home{background:#1c1b18!important}
+#v-home{background:#141012!important}
 #v-home .inner{padding:14px max(2.5vw,12px)}
 .hwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;max-width:1100px;margin:0 auto}
 @media(max-width:820px){.hwrap{grid-template-columns:minmax(0,1fr)}}
 .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}
-.card{background:#262520;border:1px solid #3a382f;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.banner{position:relative;height:clamp(150px,26vh,230px);border-radius:16px;overflow:hidden;border:1px solid #3a382f;background:#2a2924}
+.card{background:#1f1819;border:1px solid #3b2a28;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.banner{position:relative;height:clamp(150px,26vh,230px);border-radius:16px;overflow:hidden;border:1px solid #3b2a28;background:#231a1a}
 .banner>img#himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .6s}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.55;pointer-events:none}
 .bshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,16,.0) 35%,rgba(20,19,16,.78));pointer-events:none}
 .walker{position:absolute;bottom:6px;left:0;height:30%;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
-.greet{position:absolute;left:12px;bottom:10px;display:flex;gap:10px;align-items:center;color:#f3eedf}
-.face{width:58px;height:58px;padding:0;border-radius:14px;border:2px solid #8fae5e;background:#1c1b18;overflow:hidden;cursor:pointer;flex:none}
+.greet{position:absolute;left:12px;bottom:10px;display:flex;gap:10px;align-items:center;color:#f0e4cc}
+.face{width:58px;height:58px;padding:0;border-radius:14px;border:2px solid #c29a55;background:#141012;overflow:hidden;cursor:pointer;flex:none}
 .face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;image-rendering:pixelated}
 .greet b{display:block;font:var(--hw) clamp(17px,2.4vw,22px) var(--hf);text-shadow:0 2px 0 rgba(0,0,0,.5)}
-.greet small{font-size:12.5px;color:#d9ebb5}
-.say{position:absolute;left:78px;bottom:76px;max-width:min(78%,420px);background:#f3eedf;color:#1c1b18;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:balIn .3s var(--ease)}
-.say::after{content:"";position:absolute;left:14px;bottom:-7px;border:7px solid transparent;border-top-color:#f3eedf;border-bottom:0}
+.greet small{font-size:12.5px;color:#f0d9a8}
+.say{position:absolute;left:78px;bottom:76px;max-width:min(78%,420px);background:#f0e4cc;color:#141012;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:balIn .3s var(--ease)}
+.say::after{content:"";position:absolute;left:14px;bottom:-7px;border:7px solid transparent;border-top-color:#f0e4cc;border-bottom:0}
 .banner .hdots{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 .hdots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);cursor:pointer}
-.hdots button[aria-pressed=true]{background:#c9dba0;border-color:#c9dba0}
-.hdots button.auto{width:auto;height:auto;padding:1px 7px;border-radius:8px;font:400 10px var(--hf);color:#e8f2d2}
+.hdots button[aria-pressed=true]{background:#e2c28a;border-color:#e2c28a}
+.hdots button.auto{width:auto;height:auto;padding:1px 7px;border-radius:8px;font:400 10px var(--hf);color:#f3e2c0}
 .hdots button.auto[aria-pressed=true]{color:#141310}
 .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bar1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:center;background:#262520;border:1px solid #3a382f;border-radius:12px;padding:8px 10px}
+.bar1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:center;background:#1f1819;border:1px solid #3b2a28;border-radius:12px;padding:8px 10px}
 .bar1 img{width:22px;height:22px;image-rendering:pixelated;grid-row:1/3}
-.bar1 span{display:flex;justify-content:space-between;font-size:12px;color:#a8a08c}
-.bar1 span b{color:#ece6d6;font:400 13px var(--hf)}
+.bar1 span{display:flex;justify-content:space-between;font-size:12px;color:#a8968a}
+.bar1 span b{color:#ece0c8;font:400 13px var(--hf)}
 .bar1 i{display:block;height:8px;border-radius:5px;background:#141310;overflow:hidden}
 .bar1 i::after{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:5px;transition:width .5s var(--ease)}
 .card h2{font-size:17px;display:flex;align-items:center;gap:8px;margin:0 0 10px}
 .card h2 .pxi,.card h2 img{width:24px;height:24px}
-.quiz-card{color:#ece6d6}
-.quiz-card h2{color:#ece6d6}
-.quiz-question{margin:0 0 10px;font-weight:800}
-.quiz-options{display:grid;gap:6px}
-.quiz-options .btn{width:100%;min-height:40px;text-align:left;white-space:normal;line-height:1.35}
-.quiz-options .btn:disabled{opacity:1;cursor:default}
-.quiz-feedback{margin:10px 0 0;color:#ece6d6;line-height:1.45}
-.quiz-feedback.correct{color:#8fae5e}
-.quiz-feedback.wrong{color:#ffb4a8}
-.quiz-points{margin:8px 0 0;color:#ece6d6;font-size:13px}
-.quiz-points b{color:#8fae5e}
 .next .row1{display:flex;gap:12px;align-items:flex-start}
 .next .ic{width:44px;height:44px;flex:none}
 .next .ic .pxi{width:100%;height:100%}
 .next p{margin:2px 0 0;font-size:14.5px;line-height:1.5}
-.next small{color:#a8a08c;font-size:12px}
-.next .tipx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#1f1e1a;font-size:13px;color:#cfc8b4;line-height:1.5}
+.next small{color:#a8968a;font-size:12px}
+.next .tipx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#181213;font-size:13px;color:#d0c2ad;line-height:1.5}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .acts .btn{min-height:36px;font-size:13px;padding:4px 12px}
 .resume .r{display:flex;align-items:center;gap:10px}
 .resume .r .pxi{width:36px;height:36px;flex:none}
 .resume .r div{flex:1;min-width:0}
 .resume b{display:block;font:var(--hw) 15px var(--hf)}
-.resume small{color:#a8a08c;font-size:12px}
+.resume small{color:#a8968a;font-size:12px}
 .favs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.favs button{display:flex;align-items:center;gap:6px;min-height:34px;padding:3px 10px 3px 4px;border-radius:20px;border:1px solid #3a382f;background:#2a2924;color:#ece6d6;cursor:pointer;font-size:12.5px}
+.favs button{display:flex;align-items:center;gap:6px;min-height:34px;padding:3px 10px 3px 4px;border-radius:20px;border:1px solid #3b2a28;background:#231a1a;color:#ece0c8;cursor:pointer;font-size:12.5px}
 .favs button .pxi{width:24px;height:24px}
 .quests .dq li{min-height:42px}
-.streak{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:#a8a08c}
-.streak b{color:#c9dba0}
+.streak{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:#a8968a}
+.streak b{color:#e2c28a}
 /* capítulo: favorito e notas */
 .sfav{position:absolute;right:8px;top:8px;z-index:5;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(20,19,16,.7);cursor:pointer;padding:5px}
 .sfav img{width:100%;height:100%;image-rendering:pixelated;filter:grayscale(1) opacity(.55)}
 .sfav[aria-pressed=true] img{filter:none}
-.notes textarea{width:100%;min-height:180px;resize:vertical;border-radius:12px;border:1px solid #45423a;background:#141310;color:#ece6d6;padding:12px;font:15px/1.6 var(--bf)}
-.notes small{color:#a8a08c}
-.fsz{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#a8a08c}
+.notes textarea{width:100%;min-height:180px;resize:vertical;border-radius:12px;border:1px solid #4d3530;background:#141310;color:#ece0c8;padding:12px;font:15px/1.6 var(--bf)}
+.notes small{color:#a8968a}
+.fsz{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#a8968a}
 .fsz button{min-width:38px}
 
-.toast{box-shadow:0 8px 24px rgba(0,0,0,.4)!important;border:1px solid #8fae5e!important;font-size:14px!important}
-.toast::after{border-top-color:#8fae5e!important}
+.toast{box-shadow:0 8px 24px rgba(0,0,0,.4)!important;border:1px solid #c29a55!important;font-size:14px!important}
+.toast::after{border-top-color:#c29a55!important}
 .guard span{top:52px!important}
 
 /* ================= relevo e textura ================= */
 :root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");--raise:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.28),0 2px 0 #100f0d,0 10px 22px rgba(0,0,0,.35);--well:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.05)}
-body,.dlg,.page,#v-home,.views{background-color:#1c1b18!important;background-image:var(--noise)!important}
-.card,.bar1,.pix,.chd,.subs button,.stats div,.md,.res button,.tool{background-image:var(--noise),linear-gradient(180deg,#2d2b25,#23221d)!important;border:1px solid #403d33!important;box-shadow:var(--raise)!important}
-.dq li,.page li:has(>input){background-image:linear-gradient(180deg,#2b2a24,#24231e)!important;border:1px solid #3d3a31!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 #12110f!important;transition:transform .15s,box-shadow .15s}
+body,.dlg,.page,#v-home,.views{background-color:#141012!important;background-image:var(--noise)!important}
+.card,.bar1,.pix,.chd,.subs button,.stats div,.md,.res button,.tool{background-image:var(--noise),linear-gradient(180deg,#2a1f1f,#1b1415)!important;border:1px solid #46302c!important;box-shadow:var(--raise)!important}
+.dq li,.page li:has(>input){background-image:linear-gradient(180deg,#261c1c,#1c1516)!important;border:1px solid #3f2c29!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 #12110f!important;transition:transform .15s,box-shadow .15s}
 .dq li:hover,.page li:has(>input):hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 0 #12110f,0 6px 12px rgba(0,0,0,.3)!important}
 .page li:has(>input){box-shadow:inset 3px 0 0 var(--pc),inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 #12110f!important}
-.dq li.done,.page li.done{background-image:none!important;background-color:#1f1e1a!important;box-shadow:var(--well)!important}
-.btn{background-image:linear-gradient(180deg,#3a372f,#2b2924)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #100f0d,0 5px 10px rgba(0,0,0,.3)!important;transition:transform .08s,box-shadow .08s!important}
+.dq li.done,.page li.done{background-image:none!important;background-color:#181213!important;box-shadow:var(--well)!important}
+.btn{background-image:linear-gradient(180deg,#3a2a28,#2b2924)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #100f0d,0 5px 10px rgba(0,0,0,.3)!important;transition:transform .08s,box-shadow .08s!important}
 .btn:active{transform:translateY(2px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 #100f0d!important}
-.btn.go,.dfoot .btn.nx,.bra .go{background-image:linear-gradient(180deg,#86a35c,#5f7a3d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #33421f,0 6px 12px rgba(0,0,0,.3)!important}
+.btn.go,.dfoot .btn.nx,.bra .go{background-image:linear-gradient(180deg,#a33b31,#70221c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #3a0f0c,0 6px 12px rgba(0,0,0,.3)!important}
 .sosb{background-image:linear-gradient(180deg,#c86a5d,#a24a3f)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #5e2620!important}
 .tabs,.mbar,.bar1 i,.tool input,.notes textarea,.srov input{box-shadow:var(--well)!important}
-.tabs .pill{background-image:linear-gradient(180deg,#a9c47d,#7d9a50)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #33421f!important}
+.tabs .pill{background-image:linear-gradient(180deg,#d4ad6a,#9a7535)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #3a0f0c!important}
 .bar1 i::after{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)!important;background-color:var(--c)}
 .rail button{box-shadow:none}
-.rail button[aria-current=page]{background-image:linear-gradient(180deg,#3a4a2c,#2a3620)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #10140b!important}
-.hud,.dfoot{background-image:var(--noise),linear-gradient(180deg,#24231e,#1c1b18)!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
-.rail{background-image:var(--noise),linear-gradient(90deg,#191815,#1f1e1a)!important}
+.rail button[aria-current=page]{background-image:linear-gradient(180deg,#4a2420,#2e1412)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #100707!important}
+.hud,.dfoot{background-image:var(--noise),linear-gradient(180deg,#1c1516,#141012)!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
+.rail{background-image:var(--noise),linear-gradient(90deg,#110d0e,#181213)!important}
 .banner{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 3px 0 #100f0d,0 12px 26px rgba(0,0,0,.45)!important}
-.face{box-shadow:inset 0 0 0 2px rgba(0,0,0,.3),0 3px 0 #33421f,0 6px 12px rgba(0,0,0,.4)!important}
+.face{box-shadow:inset 0 0 0 2px rgba(0,0,0,.3),0 3px 0 #3a0f0c,0 6px 12px rgba(0,0,0,.4)!important}
 .stage{box-shadow:0 6px 16px rgba(0,0,0,.45)}
 /* ================= texto em caixas ================= */
 .page>*{max-width:none!important}
 .page{padding:14px max(2.5vw,12px) 18px!important}
-.sec{max-width:78ch;margin:0 auto 14px;padding:14px 16px 12px;border-radius:16px;background-image:var(--noise),linear-gradient(180deg,#2b2a24,#22211c);border:1px solid #3e3b32;box-shadow:var(--raise);position:relative}
-.sec>h2,.sec>h3{margin:-2px 0 10px!important;padding:0 0 9px;border-bottom:1px dashed #45423a;display:flex;align-items:center;gap:8px;font-size:17px!important}
-.sec>h2::before,.sec>h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pc,#8fae5e);box-shadow:0 0 0 2px rgba(0,0,0,.25);flex:none}
+.sec{max-width:78ch;margin:0 auto 14px;padding:14px 16px 12px;border-radius:16px;background-image:var(--noise),linear-gradient(180deg,#261c1c,#191213);border:1px solid #432e2a;box-shadow:var(--raise);position:relative}
+.sec>h2,.sec>h3{margin:-2px 0 10px!important;padding:0 0 9px;border-bottom:1px dashed #4d3530;display:flex;align-items:center;gap:8px;font-size:17px!important}
+.sec>h2::before,.sec>h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pc,#c29a55);box-shadow:0 0 0 2px rgba(0,0,0,.25);flex:none}
 .sec>:last-child{margin-bottom:0}
 .sec p{margin:0 0 10px}
 .sec ul,.sec ol{margin:0 0 6px}
-.sec[data-k=intro]{background-image:var(--noise),linear-gradient(180deg,#2f3227,#25281f);border-color:#4a5338}
+.sec[data-k=intro]{background-image:var(--noise),linear-gradient(180deg,#2a2120,#1f1918);border-color:#4f3a33}
 .sec[data-k=intro] p:first-child{font-size:1.05em;line-height:1.65}
-.sec[data-k=ess]{background-image:var(--noise),linear-gradient(180deg,#2e3626,#242b1e);border-color:#55663c}
-.sec[data-k=ess]>h3{color:#c9dba0!important}.sec[data-k=ess]>h3::before{background:#8fae5e}
+.sec[data-k=ess]{background-image:var(--noise),linear-gradient(180deg,#2e2618,#231d12);border-color:#6a5530}
+.sec[data-k=ess]>h3{color:#e2c28a!important}.sec[data-k=ess]>h3::before{background:#c29a55}
 .sec[data-k=err]{background-image:var(--noise),linear-gradient(180deg,#38292a,#2b2121);border-color:#5e3f3b}
 .sec[data-k=err]>h3{color:#eab0a6!important}.sec[data-k=err]>h3::before{background:#d0624f}
 .sec[data-k=ana]{background-image:var(--noise),linear-gradient(180deg,#373122,#2a261b);border-color:#5e5131}
@@ -726,57 +707,241 @@ body,.dlg,.page,#v-home,.views{background-color:#1c1b18!important;background-ima
 .sec[data-k=how]>h3::before{background:#c9a26a}
 .sec[data-k=mis]>h3::before{background:#e6b450}
 .sec .scroll,.sec table{margin:6px 0}
-.sec .tool{box-shadow:var(--well)!important;background-image:none!important;background-color:#1d1c18!important}
-.notes .sec{background-image:var(--noise),linear-gradient(180deg,#2b2a24,#22211c)}
+.sec .tool{box-shadow:var(--well)!important;background-image:none!important;background-color:#171112!important}
+.notes .sec{background-image:var(--noise),linear-gradient(180deg,#261c1c,#191213)}
 
 /* ===== negrito, itálico, destaques ===== */
 .page strong,.page b{color:#f6e8c2;font-weight:800}
 .page em,.page i:not([class]){color:#d3e6ae}
 .page mark{color:#ffe9b3;background:rgba(230,180,80,.16);box-shadow:inset 0 -.38em 0 rgba(230,180,80,.3);padding:0 3px;border-radius:3px;font-weight:700}
-.sec[data-k=ess] li::marker{color:#8fae5e}
+.sec[data-k=ess] li::marker{color:#c29a55}
 .sec[data-k=err] li::marker{content:"✕  ";color:#d0624f}
 /* ===== números ===== */
 .nov{position:fixed;inset:0;z-index:75;background:rgba(10,9,8,.6);display:grid;place-items:center;padding:14px;animation:vF .2s}
-.nbox{width:min(560px,100%);max-height:calc(100dvh - 28px);overflow:auto;background-image:var(--noise),linear-gradient(180deg,#2d2b25,#23221d);border:1px solid #403d33;border-radius:18px;box-shadow:var(--raise);padding:14px}
+.nbox{width:min(560px,100%);max-height:calc(100dvh - 28px);overflow:auto;background-image:var(--noise),linear-gradient(180deg,#2a1f1f,#1b1415);border:1px solid #46302c;border-radius:18px;box-shadow:var(--raise);padding:14px}
 .nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .nhead b{font:var(--hw) 20px var(--hf)}
 .big112{display:block;text-align:center;font:var(--hw) 26px var(--hf);color:#fff;text-decoration:none;padding:12px;border-radius:14px;background-image:linear-gradient(180deg,#c86a5d,#a24a3f);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #5e2620;margin-bottom:6px}
-.numsbox h4{font:var(--hw) 14px var(--hf);color:#c9dba0;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.numsbox h4{font:var(--hw) 14px var(--hf);color:#e2c28a;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
 .nums2{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .nums2 li{display:flex;gap:6px;align-items:stretch}
-.nums2 a{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-decoration:none;color:#ece6d6;background:#2a2924;border:1px solid #3a382f;border-radius:12px;padding:8px 12px;box-shadow:0 2px 0 #12110f}
-.nums2 a:hover{border-color:#8fae5e}
+.nums2 a{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-decoration:none;color:#ece0c8;background:#231a1a;border:1px solid #3b2a28;border-radius:12px;padding:8px 12px;box-shadow:0 2px 0 #12110f}
+.nums2 a:hover{border-color:#c29a55}
 .nums2 b{font:var(--hw) 16px var(--hf);color:#f0d18a;white-space:nowrap}
-.nums2 span{font-size:13px;color:#cfc8b4;line-height:1.35}
-.nums2 .rm{width:40px;border-radius:12px;border:1px solid #3a382f;background:#2a2924;color:#d0624f;font-size:20px;cursor:pointer}
-.nums2 .empty{font-size:13px;color:#a8a08c;padding:6px 2px}
+.nums2 span{font-size:13px;color:#d0c2ad;line-height:1.35}
+.nums2 .rm{width:40px;border-radius:12px;border:1px solid #3b2a28;background:#231a1a;color:#d0624f;font-size:20px;cursor:pointer}
+.nums2 .empty{font-size:13px;color:#a8968a;padding:6px 2px}
 .addn{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}
-.addn input{min-height:40px;border-radius:10px;border:1px solid #45423a;background:#141310;color:#ece6d6;padding:6px 10px;font-size:14px;box-shadow:var(--well)}
+.addn input{min-height:40px;border-radius:10px;border:1px solid #4d3530;background:#141310;color:#ece0c8;padding:6px 10px;font-size:14px;box-shadow:var(--well)}
 @media(max-width:520px){.addn{grid-template-columns:1fr}.nums2 a{grid-template-columns:1fr}}
 .numsbox.inl{padding:10px 12px!important}
 /* ===== foco e poupança ===== */
 .fclock{text-align:center;margin:10px 0}
-.fclock b{display:block;font:var(--hw) 44px var(--hf);color:#d9ebb5;text-shadow:0 2px 0 rgba(0,0,0,.5)}
-.fclock small{color:#a8a08c}
+.fclock b{display:block;font:var(--hw) 44px var(--hf);color:#f0d9a8;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.fclock small{color:#a8968a}
 .grow{display:flex;gap:6px;align-items:center;margin-bottom:10px}
-.grow input{min-height:40px;border-radius:10px;border:1px solid #45423a;background:#141310;color:#ece6d6;padding:6px 10px;font-size:15px;box-shadow:var(--well)}
+.grow input{min-height:40px;border-radius:10px;border:1px solid #4d3530;background:#141310;color:#ece0c8;padding:6px 10px;font-size:15px;box-shadow:var(--well)}
 .grow .gn{flex:2}.grow .ga{flex:1;min-width:0}
 .gbar{height:16px;border-radius:9px;background:#141310;box-shadow:var(--well);overflow:hidden}
-.gbar i{display:block;height:100%;background-image:linear-gradient(180deg,#b9d38d,#6f8a4a);border-radius:9px;transition:width .5s var(--ease)}
-.gtxt{margin:8px 0;font-size:14px;color:#cfc8b4}.gtxt b{color:#f0d18a}
+.gbar i{display:block;height:100%;background-image:linear-gradient(180deg,#e2c28a,#8f2f27);border-radius:9px;transition:width .5s var(--ease)}
+.gtxt{margin:8px 0;font-size:14px;color:#d0c2ad}.gtxt b{color:#f0d18a}
 /* ===== diário ===== */
 .dwrap{max-width:820px;margin:0 auto;display:grid;gap:12px}
-.dtoday h2 small{margin-left:auto;font:400 12px var(--bf);color:#a8a08c}
+.dtoday h2 small{margin-left:auto;font:400 12px var(--bf);color:#a8968a}
 .dq1{font:var(--hw) 17px var(--hf);color:#f0d18a;margin:0 0 10px}
-#dtext{width:100%;min-height:150px;resize:vertical;border-radius:12px;border:1px solid #45423a;background:#141310;color:#ece6d6;padding:12px;font:15px/1.6 var(--bf);box-shadow:var(--well)}
-.dh{display:block;margin-top:6px;color:#a8a08c;font-size:12px}
-.dent{border:1px solid #3a382f;border-radius:12px;background:#2a2924;margin:0 0 6px;padding:8px 12px}
+#dtext{width:100%;min-height:150px;resize:vertical;border-radius:12px;border:1px solid #4d3530;background:#141310;color:#ece0c8;padding:12px;font:15px/1.6 var(--bf);box-shadow:var(--well)}
+.dh{display:block;margin-top:6px;color:#a8968a;font-size:12px}
+.dent{border:1px solid #3b2a28;border-radius:12px;background:#231a1a;margin:0 0 6px;padding:8px 12px}
 .dent summary{cursor:pointer;display:flex;gap:10px;align-items:baseline}
-.dent summary b{font:var(--hw) 14px var(--hf);color:#c9dba0;white-space:nowrap}
-.dent summary span{color:#cfc8b4;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dent summary b{font:var(--hw) 14px var(--hf);color:#e2c28a;white-space:nowrap}
+.dent summary span{color:#d0c2ad;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dent p{margin:8px 0 2px;font-size:14px;line-height:1.6}
-#dlist .empty{color:#a8a08c;font-size:13px}
+#dlist .empty{color:#a8968a;font-size:13px}
 .xfer{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.xfer .btn{font-size:13px;min-height:36px}
+
+/* ===== capítulo numa página só, secções em acordeão ===== */
+.pages{overflow:auto!important;scroll-behavior:auto;padding:0 0 16px}
+.page,.page[hidden]{display:block!important;position:static!important;overflow:visible!important;inset:auto!important;padding:4px max(2.5vw,12px) 0!important;animation:none!important}
+.toc{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(2.5vw,12px);background:linear-gradient(#141012 70%,rgba(20,16,18,0));}
+.toc button{flex:none;min-height:32px;padding:3px 12px;border-radius:16px;border:1px solid #4d3530;background-image:linear-gradient(180deg,#2f2323,#231a1a);color:#ece0c8;font:400 12.5px var(--bf);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #12110f;white-space:nowrap}
+.toc button:hover{border-color:#c29a55}
+.toc .all{background-image:linear-gradient(180deg,#a33b31,#70221c);color:#fbeee0;border-color:#c29a55}
+.sec.acc{padding:0!important;overflow:hidden}
+.shd{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.shd:hover{background:rgba(255,255,255,.03)}
+.shd h2,.shd h3{margin:0!important;padding:0!important;border:0!important;flex:1;font-size:16.5px!important;display:flex;align-items:center;gap:8px}
+.shd h2::before,.shd h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pc,#c29a55);flex:none}
+.sec[data-k=ess] .shd h3::before{background:#c29a55}.sec[data-k=err] .shd h3::before{background:#d0624f}.sec[data-k=ana] .shd h3::before{background:#e6b450}.sec[data-k=lnk] .shd h3::before{background:#6f9ec9}.sec[data-k=how] .shd h3::before{background:#c9a26a}
+.sec[data-k=ess] .shd h3{color:#e2c28a!important}.sec[data-k=err] .shd h3{color:#eab0a6!important}.sec[data-k=ana] .shd h3{color:#f0d18a!important}.sec[data-k=lnk] .shd h3{color:#a9c8e6!important}
+.smeta{font-size:11.5px;color:#a8968a;white-space:nowrap}
+.chev{width:22px;height:22px;flex:none;border-radius:6px;background:#141012;box-shadow:var(--well);position:relative}
+.chev::after{content:"";position:absolute;left:7px;top:6px;width:6px;height:6px;border:solid #e2c28a;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.sec.open .chev::after{transform:translate(1px,3px) rotate(-135deg)}
+.sb{display:none;padding:2px 16px 14px;border-top:1px dashed #4d3530}
+.sec.open .sb{display:block;animation:balIn .25s var(--ease)}
+.sb>:first-child{margin-top:10px}
+.dots{display:flex!important;align-items:center;gap:10px;justify-content:center}
+.dots small{font-size:12px;color:#a8968a;white-space:nowrap}
+.fbar{display:block;flex:1;max-width:220px;height:8px;border-radius:5px;background:#141310;box-shadow:var(--well);overflow:hidden}
+.fbar i{display:block;height:100%;background:#c29a55;border-radius:5px}
+
+/* ===== adornos ===== */
+:root{--bg:#141012!important;--card:#1f1819!important;--ink:#ece0c8!important;--mut:#a8968a!important;--line:#3b2a28!important;--gold:#c29a55!important;--lan:#c29a55!important}
+.card,.banner,.nbox{position:relative}
+.card>h2{display:flex;align-items:center;gap:8px}
+.card>h2::after{content:"";flex:1;height:1px;margin-left:6px;background:linear-gradient(90deg,rgba(194,154,85,.55),transparent)}
+.quests::before,#hbud::before,.banner::before,.nbox::before,.beast::before{content:"";position:absolute;inset:3px;pointer-events:none;z-index:2;opacity:.75;background:url(img/s/c-tl.png) top left/14px no-repeat,url(img/s/c-tr.png) top right/14px no-repeat,url(img/s/c-bl.png) bottom left/14px no-repeat,url(img/s/c-br.png) bottom right/14px no-repeat;image-rendering:pixelated}
+.vt::after{content:"";display:block;width:120px;height:9px;margin-top:6px;background:linear-gradient(90deg,transparent,#c29a55 30%,#c29a55 70%,transparent) center/100% 1px no-repeat,radial-gradient(circle,#c29a55 0 3px,transparent 3.5px) center/9px 9px no-repeat}
+.rail .rl{color:#a8968a!important;border-top-color:#3b2a28!important}
+.mut{color:#a8968a}
+.neg{color:#e06a5a!important}
+/* ===== vistas pessoais ===== */
+.pwrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.stabs button,.row.filt button{flex:none;min-height:36px;padding:4px 14px;border-radius:18px;border:1px solid #4d3530;background-image:linear-gradient(180deg,#2f2323,#231a1a);color:#ece0c8;font:400 13px var(--hf);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 #0e0b0c}
+.stabs button[aria-pressed=true],.row.filt button[aria-pressed=true]{background-image:linear-gradient(180deg,#d4ad6a,#9a7535);color:#140d08;border-color:#c29a55}
+.card h3{font-size:15px;margin:0 0 8px;color:#e2c28a}
+.bsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.bsum.big{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.bsum.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bsum div{background:#181213;border:1px solid #3b2a28;border-radius:10px;padding:8px 10px;box-shadow:var(--well)}
+.bsum small{display:block;font-size:11px;color:#a8968a}
+.bsum b{font:var(--hw) 18px var(--hf);color:#f0d9a8}
+.gbar.sm{height:9px}.gbar.over i{background-image:linear-gradient(180deg,#e06a5a,#8f2f27)!important}
+.qadd{display:grid;grid-template-columns:1fr 1.1fr 1.4fr auto;gap:6px;margin-top:10px}
+@media(max-width:560px){.qadd{grid-template-columns:1fr 1fr}.qadd input[name=n]{grid-column:1/-1}.qadd .btn{grid-column:1/-1}}
+.qadd input,.qadd select,.fl input,.fl select,.fl textarea,.frow input,.frow2 input,.frow2 select,.mform textarea,.bform input,.bform select,.pgform input,.gform input,.gform select,.gform textarea,.muform input,.gsearch{min-height:40px;border-radius:10px;border:1px solid #4d3530;background:#0e0b0c;color:#ece0c8;padding:6px 10px;font:14px var(--bf);box-shadow:var(--well);width:100%}
+.mform textarea,.gform textarea,.fl textarea{min-height:90px;resize:vertical;line-height:1.5}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#a8968a;margin:6px 0}
+.frow{display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin:6px 0}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.rm{min-width:40px;min-height:36px;border-radius:10px;border:1px solid #4d3530;background:#231a1a;color:#e06a5a;font-size:15px;cursor:pointer}
+.ib2{min-height:30px;padding:2px 8px;border-radius:8px;border:1px solid #4d3530;background:#231a1a;color:#e2c28a;font-size:12px;cursor:pointer}
+.crow{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}
+.crow b{font:400 13px var(--hf);color:#f0d9a8;white-space:nowrap}
+.elist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.elist li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:#181213;border:1px solid #3b2a28;font-size:13.5px}
+.elist .ed{color:#a8968a;font-size:12px}.elist .ec{color:#e2c28a;font-size:12px}.elist .en{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d0c2ad}
+.elist b{font:400 14px var(--hf);color:#f0d9a8}
+.card ul{padding-left:20px}.card li{margin:4px 0;line-height:1.5}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bcard{background:#181213;border:1px solid #3b2a28;border-radius:12px;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 2px 0 #0e0b0c}
+.bcard summary{list-style:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;cursor:pointer;font:400 12.5px var(--hf);text-align:center}
+.bcard summary::-webkit-details-marker{display:none}
+.bcard summary img{width:30px;height:30px;image-rendering:pixelated}
+.bcard[open]{grid-column:1/-1;border-color:#c29a55}
+.bcard[open] summary{flex-direction:row;justify-content:flex-start;padding:10px 12px;font-size:15px;color:#e2c28a}
+.bcard ul{margin:0 12px 8px;padding-left:18px;font-size:14px}.bcard .btn{margin:0 12px 12px}
+.beasts{display:grid;gap:10px}
+.beast{background-image:var(--noise),linear-gradient(180deg,#2a1d1d,#1a1213);border:1px solid #4a2e2a;border-radius:16px;padding:0 14px;box-shadow:var(--raise)}
+.beast summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer}
+.beast summary::-webkit-details-marker{display:none}
+.bic{width:46px;height:46px;flex:none;border-radius:12px;background:#0e0b0c;box-shadow:var(--well);padding:5px;filter:sepia(.4) saturate(1.2) hue-rotate(-15deg)}
+.bic .pxi{width:100%;height:100%}
+.bn{flex:1;min-width:0}.bn b{display:block;font:var(--hw) 16px var(--hf);color:#f0d9a8}.bn small{color:#a8968a;font-size:12px;font-style:italic}
+.lvl{color:#c0453a;font-size:12px;letter-spacing:1px;white-space:nowrap}
+.slain{position:absolute;right:14px;top:-9px;background:#c29a55;color:#140d08;font:400 11px var(--hf);padding:2px 8px;border-radius:6px}
+.beast.dead{opacity:.85}.beast.dead .bn b{text-decoration:line-through;text-decoration-color:#c0453a}.beast.dead .bic{filter:grayscale(1)}
+.beast h4{font:var(--hw) 13px var(--hf);color:#e2c28a;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.beast p{margin:0 0 6px;line-height:1.55;font-size:14.5px}.beast .weak{color:#f0d9a8}.beast .btn{margin:6px 0 14px}
+.mform .row,.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:14px;border:1px solid #4d3530;background:#231a1a;font-size:12.5px;cursor:pointer}
+.chip input{accent-color:#c29a55}
+.mitem p,.gitem p{margin:6px 0;line-height:1.55;font-size:14.5px}
+.mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh small{color:#a8968a;font-size:11.5px;margin-right:auto}
+.mh b{font:var(--hw) 16px var(--hf);color:#f0d9a8;margin-right:auto}
+.mtag{font:400 11px var(--hf);padding:2px 8px;border-radius:8px;background:#3a1c1a;color:#e2c28a;border:1px solid #5a2a24}
+.mitem.pin{border-color:#c29a55!important}
+.mitem[data-mt=preocupacao] .mtag{background:#3a1414;color:#f0a090}.mitem[data-mt=gratidao] .mtag{background:#2a2414;color:#f0d9a8}.mitem[data-mt=ideia] .mtag{background:#1a2430;color:#a9c8e6}
+.row.filt .gsearch{flex:1 1 100%}
+.bform{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr auto;gap:6px}
+@media(max-width:620px){.bform{grid-template-columns:1fr 1fr}.bform input[name=ti],.bform .btn{grid-column:1/-1}}
+.grp{font:var(--hw) 14px var(--hf);color:#e2c28a;margin:8px 2px 0;text-transform:uppercase;letter-spacing:.05em}
+.book summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none}
+.book summary::-webkit-details-marker{display:none}
+.book summary b{font:var(--hw) 16px var(--hf);color:#f0d9a8}.book summary small{color:#a8968a}
+.book summary .gbar{flex:1;min-width:80px}
+.stars{color:#e6b450;font-size:13px}
+.pgform{display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0}
+.gform{display:grid;gap:6px}
+.np{display:flex;flex-direction:column;gap:2px;margin:4px 0 10px}.np b{font:var(--hw) 20px var(--hf);color:#f0d9a8}.np span{color:#d0c2ad}.np a{color:#e2c28a;font-size:13px}
+.muform{display:grid;grid-template-columns:1fr 1fr;gap:6px}.muform input[name=l],.muform .btn{grid-column:1/-1}
+.mul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mul li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;padding:6px 10px;border-radius:10px;background:#181213;border:1px solid #3b2a28}
+.mul li b{font-size:14px;color:#ece0c8}.mul li span{grid-column:1;font-size:12px;color:#a8968a}.mul li button{grid-row:1/3;grid-column:2;align-self:center}
+#mytodo{margin-top:12px}#mytodo h3{font-size:14px;color:#e2c28a;margin:0 0 6px}
+#wotd p{margin:0;line-height:1.55}#wotd b{color:#f0d9a8}
+
+mark{color:#ffe9b3;background:rgba(194,154,85,.18);box-shadow:inset 0 -.38em 0 rgba(194,154,85,.32);padding:0 3px;border-radius:3px;font-weight:700}
+
+/* ===== trackers ===== */
+.tnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tnav b{font:var(--hw) 18px var(--hf);color:#f0d9a8;min-width:9em;text-align:center}.tnav [data-tedit]{margin-left:auto;font-size:13px}
+.tcard{overflow-x:auto;padding:10px!important}
+.tgrid{display:grid;grid-template-columns:46px repeat(var(--n),minmax(30px,1fr));gap:3px;min-width:min-content;max-width:640px;margin:0 auto}
+.th{position:sticky;top:0;display:flex;align-items:flex-end;justify-content:center;height:96px;padding-bottom:4px;border-bottom:2px solid var(--hc,#3b2a28)}
+.th span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px var(--hf);color:#ece0c8;white-space:nowrap;max-height:90px;overflow:hidden;text-overflow:ellipsis}
+.th.corner{border:0}
+.td{display:flex;align-items:center;justify-content:flex-end;gap:4px;padding-right:4px;font-size:12px;color:#d0c2ad}
+.td b{font:400 12px var(--hf);min-width:1.4em;text-align:right}.td small{color:#7a6a60;font-size:10px;width:1em}
+.td.we b{color:#a8968a}.td.today b{color:#f0d9a8;background:#3a1c1a;border-radius:4px;padding:0 3px}
+.tc{height:24px;border-radius:5px;border:1px dashed #4d3530;background:#120d0e;cursor:pointer;padding:0;transition:transform .1s}
+.tc:hover{border-color:var(--hc)}
+.tc.on{background:var(--hc);border:1px solid rgba(0,0,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.25)}
+.tc.on::after{content:"";display:block;width:6px;height:6px;margin:auto;border-radius:1px;background:rgba(255,255,255,.35)}
+.tc:active{transform:scale(.9)}.tc:disabled{opacity:.25;cursor:default}
+.tstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tsh{display:flex;align-items:center;gap:8px}.tsh i{width:12px;height:12px;border-radius:3px;background:var(--hc)}.tsh b{flex:1;font:var(--hw) 15px var(--hf)}.tpc{font:var(--hw) 22px var(--hf);color:var(--hc)}
+.tsn{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#a8968a;margin:6px 0}.tsn b{color:#ece0c8}
+.spark{display:flex;align-items:flex-end;gap:3px;height:46px;padding:4px;border-radius:8px;background:#120d0e;box-shadow:var(--well)}
+.spark i{flex:1;background:var(--hc);border-radius:2px 2px 0 0;opacity:.85}
+.tre{grid-template-columns:1fr 48px 40px!important}.tre input[type=color],.tadd input[type=color]{padding:2px;min-height:40px}
+.tadd{grid-template-columns:1fr 48px 48px!important}
+#htrack{margin-top:12px}#htrack h3{display:flex;align-items:center;gap:8px;font-size:14px;color:#e2c28a;margin:0 0 6px}#htrack h3 .ib2{margin-left:auto}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #4d3530;background:#1a1314;color:#ece0c8;font-size:13px;cursor:pointer}
+.tchip i{width:12px;height:12px;border-radius:3px;border:1px dashed var(--hc)}
+.tchip.on{border-color:var(--hc);background:#241a1a}.tchip.on i{background:var(--hc);border-style:solid}
+
+/* ================= organização: navegação e sistema visual ================= */
+.mainc{grid-template-rows:auto auto minmax(0,1fr)!important}
+.rail{width:clamp(64px,7vw,84px)!important;gap:6px!important;padding-top:10px!important}
+.rail button{padding:8px 2px!important;font-size:11px!important}
+.rail button .pxi{width:32px!important;height:32px!important}
+.rail button span{display:block!important}
+.rail .r112{background-image:linear-gradient(180deg,#c86a5d,#8f2f27)!important;color:#fff!important;border:1px solid #d0786b!important;margin:0 4px 6px}
+.rail .r112 b{font:var(--hw) 18px var(--hf)}
+.hud #sos{display:none}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(2vw,10px);background-image:var(--noise),linear-gradient(180deg,#1c1516,#141012);border-bottom:1px solid #3b2a28;z-index:20}
+.subnav[hidden]{display:none}
+.subnav button,.stabs button,.toc button,.row.filt button{flex:none;min-height:34px;padding:4px 14px;border-radius:17px;border:1px solid #4d3530;background-image:linear-gradient(180deg,#2f2323,#231a1a)!important;color:#ece0c8!important;font:400 13px var(--hf)!important;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 #0e0b0c!important;white-space:nowrap}
+.subnav button[aria-pressed=true],.stabs button[aria-pressed=true],.row.filt button[aria-pressed=true],.toc .all{background-image:linear-gradient(180deg,#d4ad6a,#9a7535)!important;color:#140d08!important;border-color:#c29a55!important}
+.hwrap2{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.banner{height:clamp(110px,18vh,170px)!important}
+.walker{height:34%!important}
+.face{width:48px!important;height:48px!important}
+.htabs{justify-content:flex-start}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+#htrack{margin-top:0!important}
+/* tipografia */
+.vt{font-size:24px!important}.card>h2{font-size:17px!important}.card h3{font-size:15px!important}
+/* caixa de marcar única */
+.dq input,.body li>input,#mytodo input{appearance:none;-webkit-appearance:none;width:22px!important;height:22px!important;flex:none;border-radius:6px!important;border:2px solid #8a6a3a!important;background:#0e0b0c!important;background-image:none!important;box-shadow:var(--well);display:grid;place-items:center;cursor:pointer;margin:0}
+.dq input:checked,.body li>input:checked,#mytodo input:checked{background:#c29a55!important;border-color:#e2c28a!important}
+.dq input:checked::after,.body li>input:checked::after{content:""!important;width:6px;height:11px;border:solid #140d08;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tip{background:#1a1314!important;background-image:none!important;border:1px solid #8a6a3a!important;border-radius:50%!important;color:#e2c28a!important;width:26px!important;height:26px!important;font:400 14px var(--hf)!important}
+.tip[aria-expanded=true]{background:#c29a55!important;color:#140d08!important;filter:none}
+/* grelha de temas */
+.tgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tcat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:1px solid #46302c;background-image:var(--noise),linear-gradient(180deg,#2a1f1f,#1b1415);color:#ece0c8;cursor:pointer;box-shadow:var(--raise);transition:transform .15s}
+.tcat:hover{transform:translateY(-2px);border-color:#c29a55}
+.tcat .ring{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c29a55 calc(var(--v)*1%),#3b2a28 0)}
+.tcat .ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#1b1415}
+.tcat .ring .s{position:relative;width:48px;height:48px}.tcat .pxi{width:100%;height:100%}
+.tcat .tx{display:grid;gap:2px}.tcat b{font:var(--hw) 17px var(--hf);color:#f0d9a8}.tcat small{font-size:12.5px;color:#d0c2ad;line-height:1.4}.tcat em{font-style:normal;font-size:11.5px;color:#a8968a}
+.tot{margin-top:4px}
+
+.hud{grid-row:1}.subnav{grid-row:2}.views{grid-row:3}
 </style>
 <div class="srov" id="srov" hidden role="dialog" aria-label="Procurar"><div class="box pix fr"><input id="q" type="search" placeholder="Procurar no mundo (ex.: IRS, barba, burla)" aria-label="Procurar no manual"><ul class="res" id="res"></ul></div></div>
 <script type="application/json" id="tips">{"t": {"Ler a secção de Emergências": "Lê-a uma vez com calma, num dia normal. Numa emergência o cérebro bloqueia, e só te lembras do que já tinhas lido antes. Bónus: lê o passo a passo do acidente em voz alta e imagina-te a fazê-lo.", "Pôr no porta-luvas o colete": "O colete tem de ficar ao alcance do condutor (porta-luvas ou bolsa da porta), não na mala: é obrigatório vesti-lo antes de saíres do carro na estrada. A Declaração Amigável em papel pede-se grátis à tua seguradora ou num balcão dela.", "Pedir a Chave Móvel Digital (ver": "É a chave de quase todos os sites do Estado. Pede-se em autenticacao.gov.pt ou na aplicação gov.pt, ou num Espaço Cidadão. Associas o teu número de telemóvel e passas a entrar com um PIN (Personal Identification Number) e um código por SMS.", "Criar a pasta de documentos": "Uma capa de argolas com separadores chega para o papel. Para o digital, uma pasta na nuvem com as mesmas divisões. Começa só com 5 coisas: cartão de cidadão (cópia), contrato de trabalho, último recibo, apólice do carro e última declaração de impostos.", "Água (conta com uns 2 litros": "Garrafões fechados duram muito tempo, mas escreve a data e troca-os uma vez por ano. Para comida: latas com abertura fácil, barras, frutos secos, bolachas. Nada que precise de cozinhar.", "Estojo de primeiros socorros e": "Compressas, ligaduras, pensos, desinfetante, tesoura, luvas, paracetamol e a medicação que tomas habitualmente. Revê as validades no dia em que verificas o kit.", "Lanterna, rádio a pilhas e pilhas": "Sem luz e sem internet, o rádio é a forma de saberes o que se passa. Há rádios de manivela ou solares que não precisam de pilhas. Uma lanterna frontal deixa-te as mãos livres.", "Apito": "Ouve-se muito mais longe do que a voz e gasta menos energia. Três apitos seguidos é o sinal de pedido de ajuda.", "Produtos de higiene e uma muda": "Escova e pasta de dentes, toalhitas, sabonete pequeno, papel higiénico, roupa interior, meias e uma camisola quente. Num saco que feche.", "Algum dinheiro em notas": "Sem eletricidade, os terminais de pagamento e as caixas multibanco não funcionam. Uns 50 a 100 euros em notas pequenas chegam para os primeiros dias.", "Cópias dos documentos num saco": "Fotocópia do cartão de cidadão, carta de condução, cartão de utente e apólices. Um saco de congelação com fecho resolve a parte da água.", "Contactos da família e de amigos": "Se o telemóvel morre, quantos números sabes de cor? Escreve 5 a 10 contactos num papel e guarda-o no kit e na carteira.", "Uma bateria externa para o": "Carrega-a a cada 3 meses: as baterias perdem carga sozinhas. Uma de 10000 mAh (miliampere-hora) carrega um telemóvel duas vezes.", "Confirmar a inscrição no centro": "Liga para o teu centro de saúde ou pergunta ao balcão com o cartão de cidadão. Se não tiveres médico de família, pede para ficar inscrito em lista de espera e pergunta como funcionam as consultas para quem não tem.", "Instalar a aplicação Serviço": "Entras com a Chave Móvel Digital. Lá tens as receitas, o boletim de vacinas, os resultados de algumas análises e, em muitos centros de saúde, pedidos de consulta.", "Marcar uma consulta de rotina": "Diz ao telefone: 'Queria marcar uma consulta de rotina com o meu médico de família.' Leva escrito o que tomas, as doenças que houve na família e as tuas dúvidas. É gratuita.", "Apontar todos os gastos durante": "Uma nota no telemóvel ou a aplicação do banco chegam. Não julgues nada durante o mês: só aponta. No fim, junta por categorias e vais descobrir pelo menos uma surpresa.", "Abrir uma conta poupança separada": "Separada da conta à ordem e sem cartão associado, para não lhe mexeres por impulso. A transferência programada para o dia do salário faz o trabalho por ti.", "Definir o valor alvo do fundo": "Soma as despesas de um mês normal e multiplica por 3 a 6. Enquanto vives com os teus pais o valor é mais baixo, mas convém já pensares no que custaria viver sozinho.", "Pedir a Chave Móvel Digital": "Pede-se em autenticacao.gov.pt, na aplicação gov.pt ou num Espaço Cidadão. Depois de ativa, usas o número de telemóvel, um PIN e um código por SMS para entrar nas Finanças, na Segurança Social e em muitos outros serviços.", "Instalar a aplicação gov.pt": "Põe o cartão de cidadão e a carta de condução no telemóvel, com valor legal em muitas situações, e avisa-te de prazos. Útil quando te esqueces da carteira.", "Ver as validades do cartão de": "Estão escritas nos próprios cartões. Apontá-las no calendário do telemóvel uns 3 meses antes poupa-te uma corrida de última hora.", "Montar a pasta, em papel e digital": "Usa as mesmas divisões nas duas: Identificação, Trabalho, Impostos, Carro, Saúde, Compras. Quando chega um papel novo, digitaliza-o com o telemóvel e arquiva-o logo.", "Escrever no calendário o mês da": "O mês da primeira matrícula está no documento único automóvel. Põe dois lembretes: um para a inspeção (podes ir até 3 meses antes) e outro para o imposto de circulação.", "Confirmar o que o seguro cobre": "Vê a apólice: só responsabilidade civil (obrigatória) ou também danos próprios, vidros, assistência em viagem, quebra isolada de vidros? E a data de renovação, para comparares preços antes.", "Perguntar à SEAT se há campanhas": "Liga para um concessionário SEAT com a matrícula ou o número do quadro. Se houver uma campanha de recolha, a reparação é gratuita, e desde 2026 uma campanha por fazer chumba a inspeção.", "Ver com os pais as faturas da": "Pergunta quanto custa por mês a luz, a água, o gás, a internet e o condomínio, e como se pagam. É informação que vais usar no teu orçamento e que poucos sabem quando saem de casa.", "Passar uma conta para o meu nome": "Por exemplo, a internet ou o telemóvel da família. Ficas responsável por pagar, reclamar e renegociar. É o treino perfeito para quando tiveres a tua casa.", "Fazer o orçamento de viver sozinho": "Renda (procura preços reais na tua zona), luz, água, gás, internet, comida, transportes, seguros e uma margem para imprevistos. Compara com o que gastas hoje e poupa a diferença.", "Saber onde ficam a torneira geral": "Pede a alguém de casa para te mostrar. Numa fuga de água ou num curto-circuito, saber isto em 10 segundos evita estragos de milhares de euros.", "Escolher o próximo livro": "Alterna: um livro que te apetece e um que te desafia. Ter sempre o próximo escolhido evita a pausa de semanas entre livros.", "Escolher um jornal de referência": "Escolhe um generalista e lê-o 15 minutos por dia, de preferência sempre à mesma hora. Uma vez por semana, lê o mesmo tema num jornal com uma linha editorial diferente.", "Fazer o cartão da biblioteca": "É gratuito na biblioteca municipal da tua câmara. Basta o cartão de cidadão e um comprovativo de morada. Livros, banda desenhada, filmes e muitas vezes atividades, sem pagar nada.", "Inscrever-me no curso de primeiros": "Procura a delegação da Cruz Vermelha Portuguesa mais próxima e pergunta pelas próximas datas. Muitos cursos são ao fim de semana. Pergunta também se há certificado.", "Marcar uma sessão de informação": "Procura 'Centro Qualifica' com o nome do teu concelho, ou pergunta no centro de emprego. Na primeira sessão explicam como a tua experiência conta para o 12.º ano e quanto tempo demora.", "Escolher um curso para o próximo": "Escolhe um só e marca a data de início. Um curso por semestre, acabado, vale mais do que cinco começados.", "Desligar a água geral e o quadro": "A torneira geral costuma estar junto ao contador. O quadro elétrico tem um interruptor geral e vários disjuntores: quando um 'salta', desliga o aparelho que o fez saltar e volta a ligá-lo para cima.", "Desentupir um lava-loiça com": "Tapa o ladrão (o buraco de cima), enche um pouco de água e bombeia com força. Se não resultar, põe um balde por baixo e desenrosca o sifão (o tubo em U) para o limpar.", "Furar uma parede, pôr bucha e": "Usa um detetor de cabos antes de furar. Broca do tamanho da bucha, buraco a direito, bucha bem metida. Marca os furos com o nível antes de furar, e não depois.", "Mudar uma lâmpada, uma tomada de": "Desliga sempre o disjuntor antes de mexer numa tomada ou num casquilho. Para o detetor de fumo, vê o tipo de pilha e testa-o depois de a trocares.", "Usar as ferramentas base": "Um kit de 30 a 50 euros resolve 90% dos arranjos: berbequim com brocas, chaves de fendas e Phillips, alicate, x-ato, fita métrica, nível e martelo.", "Mudar um pneu furado": "Carro em sítio plano, travão de mão, colete e triângulo. Desaperta os parafusos um pouco antes de levantar o carro. O macaco apoia-se no ponto reforçado indicado no manual. Aperta em cruz.", "Ver e atestar o óleo, o líquido": "Com o motor frio e o carro em plano: a vareta do óleo deve marcar entre o mínimo e o máximo. Nunca abras o depósito do líquido de refrigeração com o motor quente, porque pode queimar.", "Ligar o carro com cabos de bateria": "Ordem: vermelho no positivo da bateria descarregada, vermelho no positivo da boa, preto no negativo da boa, preto numa peça de metal sem tinta do motor do carro parado. Retira pela ordem inversa.", "Medir e acertar a pressão dos pneus": "Os valores certos estão na porta do condutor ou no manual. Mede com os pneus frios. Pressão errada gasta mais combustível e pneus, e piora a travagem.", "Cozinhar 5 pratos completos": "Um por semana: faz o mesmo prato 3 vezes seguidas até já não precisares da receita. Ao fim de 5 semanas tens a base para te alimentares bem sozinho.", "Afiar uma faca e cortar cebola": "Uma faca afiada é mais segura do que uma romba, porque não escorrega. Na mão que segura, dobra os dedos em 'garra', com as pontas para dentro, e guia a lâmina pelos nós dos dedos.", "Lavar roupa sem estragar nada": "Lê o símbolo da bacia na etiqueta: o número é a temperatura máxima. Separa brancos, escuros e cores, vira as calças de ganga do avesso e esvazia sempre os bolsos.", "Passar uma camisa a ferro": "Ordem: gola, punhos, mangas, costas, frentes. Ligeiramente húmida fica muito mais fácil. Pendura-a logo num cabide.", "Coser um botão e fazer uma bainha": "Linha dupla com nó, 4 a 6 passagens pelos furos, e no fim enrola a linha à volta da base do botão para lhe dar 'pé'. Para a bainha, ponto escondido ou fita termocolante.", "Dar o nó da gravata": "O nó simples ('four-in-hand') aprende-se em 5 minutos com um vídeo. A ponta da gravata deve ficar mais ou menos na fivela do cinto.", "Engraxar sapatos de pele": "Limpa o pó com um pano, aplica pouca graxa da cor do sapato em círculos, deixa secar uns minutos e puxa o brilho com uma escova. Uma vez por mês chega.", "Fazer reanimação cardiopulmonar": "Aprende-se a sério num curso com manequim, que dá outra confiança. Fica a regra: se alguém não responde e não respira normalmente, liga 112 e começa as compressões no centro do peito.", "Tratar um corte, uma queimadura": "Corte: pressão com compressa e depois lavar. Queimadura: água corrente fresca durante 20 minutos, nunca gelo nem pasta de dentes. Entorse: repouso, gelo envolvido num pano, elevar. Se for grave, vai à urgência.", "Nadar o suficiente para te safares": "O mínimo é conseguir boiar de costas, nadar 50 metros seguidos e entrar e sair de água funda sem pânico. Aulas para adultos nas piscinas municipais resolvem isto num trimestre.", "Fazer a barba sem irritar a pele": "Pele molhada e quente (depois do banho), gel ou espuma, lâmina afiada, a favor do pelo e sem carregar. Água fria e um bálsamo sem álcool no fim.", "Orientar-te com o sol e com um mapa": "O sol nasce a nascente e põe-se a poente, e ao meio-dia está a sul em Portugal. Para usar o mapa, roda-o até as estradas e montes coincidirem com o que vês à tua volta.", "Acender uma fogueira em segurança": "Só onde é permitido e fora dos períodos de risco. Começa com material fino e seco, depois paus médios, depois grossos. Para apagar: água, mexer as cinzas, mais água, até estar frio ao toque.", "Dar um aperto de mão firme": "Mão inteira (palma com palma), firme mas sem esmagar, 2 a 3 segundos, olhar nos olhos e dizer o nome: 'Rui, muito prazer.'", "Negociar um preço (carro usado": "Pesquisa o preço justo antes, diz um número abaixo do que estás disposto a pagar e cala-te depois de o dizer. Estar disposto a ir embora é a tua maior força.", "Pedir desculpa a sério, sem": "Três partes: o que fizeste, porque estava errado, o que vais fazer diferente. Sem 'mas' e sem 'se te sentiste ofendido'.", "Dizer não sem dar justificações": "'Obrigado, mas não vou conseguir.' Uma justificação longa abre espaço para te tentarem convencer. Um não curto e simpático é respeitado.", "Ler um contrato antes de assinar": "Procura sempre: duração, fidelização, preço depois da promoção, como cancelar e penalizações. O que não perceberes, pergunta e pede que te mostrem no papel.", "Fazer um discurso curto": "Três partes de 30 segundos: uma história sobre a pessoa, o que ela significa para ti e um brinde. Treina em voz alta três vezes antes.", "Ajudar alguém que está mal": "Pergunta 'queres desabafar ou queres ideias?' Na maior parte das vezes a pessoa só quer ser ouvida. Se houver perigo para a vida dela, liga 112.", "Detetor de fumo no corredor": "Custa 10 a 20 euros e cola-se no teto. Carrega no botão de teste no primeiro dia de cada mês, e troca o aparelho a cada 10 anos.", "Detetor de monóxido de carbono": "O monóxido de carbono não tem cheiro nem cor e mata a dormir. Põe-se perto do quarto e da fonte (esquentador, caldeira, lareira).", "Um extintor pequeno na cozinha": "Um de pó químico de 1 a 2 kg. Para usar: tira a cavilha, aponta à base das chamas, carrega no gatilho e varre de um lado para o outro. Num fogo de óleo na frigideira, nunca uses água: tapa com uma tampa.", "Não ligar aparelhos potentes": "Aquecedores, fornos e secadores puxam muita corrente e podem aquecer a ficha tripla até derreter. Ligam-se diretamente à tomada da parede.", "Saber onde está a torneira do gás": "Com cheiro a gás, nada que faça faísca: interruptores, campainha, telemóvel dentro de casa. Fecha a torneira, abre as janelas, sai e liga 112 já cá fora.", "Sopa de legumes": "Cebola e alho a alourar com um fio de azeite, depois batata, cenoura e o resto dos legumes cortados, água a cobrir e sal. 25 minutos, triturar, azeite cru no fim. Dá para 4 dias.", "Arroz solto": "Medida: 1 de arroz para 2 de água. Refoga cebola, junta o arroz e deixa tostar 1 minuto, junta a água a ferver e sal, tapa em lume brando e não mexas durante uns 12 a 15 minutos.", "Frango no forno com batata": "Tudo num tabuleiro: frango, batata e legumes em pedaços, azeite, alho, sal, pimentão-doce e ervas. Forno a 200 graus durante 45 a 60 minutos, a virar a meio.", "Massa com molho de tomate feito": "Alho laminado em azeite sem queimar, tomate pelado esmagado, sal e uma pitada de açúcar, 15 minutos em lume brando, manjericão no fim. Guarda um pouco da água da massa para ligar o molho.", "Peixe ou carne grelhados no ponto": "Frigideira bem quente antes de pôr a carne, pouco óleo, e não mexer durante os primeiros minutos para ganhar cor. Deixa a carne descansar 5 minutos antes de cortar.", "5 t-shirts lisas de boa qualidade": "Algodão mais grosso dura mais e cai melhor. Experimenta: a costura do ombro deve ficar no osso do ombro e o comprimento a meio da braguilha.", "2 camisas: uma branca e uma azul": "Com calças de ganga escura servem para um jantar, com calças chino para o trabalho. Tamanho certo no pescoço e nos ombros é o mais importante.", "2 calças de ganga escura": "Corte direito ou ligeiramente afunilado, sem rasgões nem lavagens fortes. Ganga escura parece mais arrumada e combina com quase tudo.", "1 camisola de malha lisa e 1 hoodie": "A malha lisa por cima de uma camisa dá um ar cuidado sem esforço. Cores neutras: azul-escuro, cinzento, verde-escuro.", "1 casaco de inverno sem logotipos": "É a peça que mais vezes as pessoas te veem no inverno. Vale a pena investir num bom, liso e quente, que dure vários anos.", "Sapatilhas brancas ou pretas limpas": "Sapatilhas lisas e limpas servem para quase tudo. Os sapatos ou botas de pele são para entrevistas, casamentos e jantares.", "1 blazer ou casaco escuro para": "Azul-escuro ou cinzento-carvão serve para casamentos, funerais e entrevistas. Leva-o à costureira para ajustar as mangas.", "Cinto que combine com os sapatos": "Pele castanha com sapatos castanhos, preta com pretos. É um detalhe pequeno que se nota.", "Construir um móvel ou um objeto": "Começa por algo simples: uma prateleira, uma caixa de madeira, um banco. Há oficinas comunitárias e cursos de carpintaria de fim de semana.", "Escrever um diário durante um ano": "3 linhas por noite chegam. Daqui a um ano vais ter um livro sobre ti que mais ninguém pode escrever.", "Escrever um conto, um ensaio ou": "Escreve primeiro sem corrigir, revê no dia seguinte. Mostrar a alguém é a parte que dá coragem, e é aí que se aprende.", "Criar o teu próprio site ou blog": "Há serviços gratuitos para alojar um site simples. O mais difícil não é a técnica: é publicar a primeira versão imperfeita.", "Ter uma horta ou plantas tuas": "Começa por ervas aromáticas num vaso (salsa, hortelã, manjericão) e um tomateiro. Muitas câmaras têm hortas urbanas comunitárias.", "Aprender a tocar uma música completa": "Escolhe uma música de que gostes e que seja simples. 15 minutos por dia durante um mês chegam para a tocares do início ao fim.", "Fazer uma série de fotografias ou": "Escolhe um tema (portas antigas, pessoas a trabalhar, o teu bairro) e faz 20 imagens. Ter um tema ensina mais do que fotografar ao acaso.", "Falar uma língua nova o suficiente": "15 minutos por dia, uma aplicação para vocabulário e, a partir do terceiro mês, conversas com nativos online. A meta: 10 minutos de conversa simples.", "Ler 100 livros": "Faz uma lista com data e uma frase sobre cada livro. A 20 por ano são 5 anos, e a lista vai ser das coisas de que mais te orgulhas.", "Cozinhar um prato de cada continente": "Por exemplo: ramen (Ásia), tagine (África), tacos (América), moussaka (Europa) e uma pavlova (Oceânia). Um por mês dá um semestre.", "Aprender a dançar o básico de um": "Salsa, kizomba ou swing têm aulas para principiantes em quase todas as cidades. Ajuda na coordenação, na postura e na confiança.", "Tirar uma formação que te mude a": "Escolhe a formação a pensar no trabalho que queres daqui a 3 anos, e não no que tens hoje.", "Aprender a jogar xadrez bem o": "Aprende as aberturas básicas, joga partidas online lentas e revê os teus erros. Em poucos meses já ganhas a jogadores casuais.", "Correr 10 quilómetros seguidos": "Começa a alternar corrida e caminhada (1 minuto a correr, 2 a andar) 3 vezes por semana. Em 10 a 12 semanas, a maioria das pessoas chega aos 10 km.", "Subir à Serra da Estrela a pé": "A Torre, na Serra da Estrela, faz-se num dia de verão. O Pico, nos Açores, exige registo prévio, guia recomendado e boa forma física.", "Fazer uma caminhada de vários dias": "O Caminho Português da Costa ou o Caminho Central a partir do Porto são ótimos para começar. Botas já usadas e mochila leve, no máximo 10% do teu peso.", "Aprender a surfar ou a fazer": "Começa com aulas numa escola certificada. Para mergulho, um primeiro batismo de mergulho diz-te logo se é para ti.", "Dormir sob as estrelas, longe das": "Num parque de campismo em zona rural ou numa reserva de céu escuro, como a do Alqueva. Escolhe uma noite sem lua.", "Fazer uma coisa que te assusta": "Escolhe algo com empresas certificadas e regras de segurança claras. O objetivo é provar a ti próprio que o medo não manda em ti.", "Viajar sozinho para um país onde": "Escolhe um destino seguro, reserva as duas primeiras noites e deixa o resto em aberto. É dos melhores treinos de confiança que existem.", "Atravessar a Europa de comboio": "O passe Interrail permite viajar de comboio por vários países com um só bilhete. Escolhe 4 ou 5 cidades e fica pelo menos 2 noites em cada.", "Ver uma aurora boreal": "Noruega, Finlândia, Suécia ou Islândia, entre setembro e março, longe das luzes da cidade. Consulta as previsões de atividade solar antes de ires.", "Visitar todos os distritos de": "São 18 distritos no continente, mais as regiões autónomas dos Açores e da Madeira. Um por mês, num fim de semana, e em ano e meio conheces o país.", "Ver o nascer do sol num sítio alto": "Lanterna frontal, roupa quente e um trilho que já conheças de dia. Chega 30 minutos antes da hora do nascer do sol.", "Ir a um grande festival ou a um": "Compra os bilhetes cedo, leva tampões de ouvido para música e combina um ponto de encontro com os amigos, caso a rede falhe.", "Passar um fim de semana inteiro sem": "Avisa antes quem precisa de te contactar, tem um livro e um plano para estar ao ar livre. O primeiro dia custa, o segundo é surpreendentemente bom.", "Organizar um jantar em casa para": "Um prato principal que já domines, entradas simples e uma sobremesa comprada. O que fica na memória é a companhia, não a complexidade.", "Viver sozinho na tua própria casa": "Usa a secção Casa: orçamento, fundo de emergência e contrato lido com calma. Quando o fundo estiver completo, estás pronto.", "Ter uma conversa difícil que andas": "Escreve antes o que queres dizer em 3 frases. Começa com 'Há uma coisa que quero falar contigo porque é importante para mim.'", "Falar em público diante de uma sala": "Começa por grupos pequenos (uma apresentação no trabalho) e sobe a escada. Há grupos para praticar falar em público em várias cidades.", "Doar sangue": "Podem dar pessoas saudáveis entre os 18 e os 65 anos, com pelo menos 50 kg. Vê as datas das recolhas do Instituto Português do Sangue e da Transplantação perto de ti. Leva identificação e come antes.", "Ser voluntário num projeto durante": "Escolhe uma causa que te diga algo e um compromisso que consigas manter, por exemplo 4 horas por mês.", "Ensinar a alguém uma coisa que": "Ensinar obriga-te a perceber a sério o que sabes. Pode ser um amigo, um familiar ou um vídeo publicado.", "Plantar uma árvore e voltar lá": "Associações ambientais e câmaras organizam plantações no outono e no inverno. Tira uma fotografia e marca a localização no telemóvel.", "Escrever uma carta à mão a alguém": "Diz-lhe concretamente o que fez por ti e quando. Uma carta à mão guarda-se durante anos.", "Ver a previsão do tempo no": "O site e a aplicação do Instituto Português do Mar e da Atmosfera têm previsão, avisos e o risco de incêndio por concelho. Com aviso laranja ou vermelho, muda de plano.", "Dizer a alguém o percurso e a hora": "Manda uma mensagem com o trilho, a hora de saída e de regresso, e combina: se não deres notícias até X horas, essa pessoa liga 112.", "Telemóvel carregado, bateria externa": "Descarrega o mapa da zona numa aplicação que funcione sem rede e ativa o modo de poupança de bateria. O telemóvel é a tua linha para o 112.", "Criar a nota do diário de conquistas": "Uma nota com a data e três linhas por semana: resolvi, aprendi, recebi (elogios ou resultados). Vai ser o teu melhor material para avaliações e entrevistas.", "Pedir uma conversa de feedback ao": "Pergunta: 'O que devo continuar a fazer, o que devo melhorar, e o que esperas de mim nos próximos 3 meses?' Aponta as respostas no diário de conquistas.", "Escolher uma competência para": "Escolhe a que mais te ajudava no trabalho que queres a seguir. Uma por ano, levada até ao fim, muda uma carreira em poucos anos.", "Escolher o que é insubstituível": "Pergunta-te: se o disco morresse hoje, o que me faria falta? Fotografias, documentos pessoais, notas e coleções que levaste anos a juntar.", "Fazer a primeira cópia para um": "Um disco externo de 1 TB (terabyte) chega para a maioria das pessoas. Copia as pastas importantes e confirma que os ficheiros abrem.", "Próxima cópia no calendário": "Um lembrete mensal com 15 minutos. Também há programas que copiam automaticamente as pastas que escolheres.", "Pedir o Cartão Europeu de Seguro": "Pede-se na Segurança Social Direta, é gratuito e chega pelo correio. Válido por alguns anos. Pede-o pelo menos um mês antes de viajares.", "Ver se precisas de seguro de viagem": "Dentro da Europa o cartão europeu cobre o sistema público, mas não repatriamento nem bagagem. Fora da Europa, um seguro de viagem é quase obrigatório: uma urgência nos Estados Unidos pode custar milhares de euros.", "Registar a viagem no Registo": "No site do Portal das Comunidades. Em caso de catástrofe ou crise no país onde estás, as autoridades portuguesas sabem que estás lá e conseguem contactar-te.", "Ver se o teu cartão bancário cobra": "Pergunta ao banco quanto cobra por pagamento e por levantamento fora da zona euro. Alguns bancos e cartões digitais não cobram comissão.", "Comprar fio dental e protetor solar": "Fio dental ou escovilhões, que muitos acham mais fáceis. Protetor solar para a cara com fator 30 ou mais, de textura leve, para usar todos os dias.", "Marcar o dentista": "Uma consulta e uma destartarização (limpeza) por ano evitam cáries e problemas de gengivas, que custam muito mais a tratar.", "Escolher um dia fixo da semana para": "Por exemplo, o domingo à tarde: lençóis, toalhas, unhas e barba. Ao ficar marcado num dia, deixas de ter de pensar nisso.", "Treinar a posição lateral de segurança": "Pede a alguém para se deitar e faz os cinco passos devagar, duas vezes. Na hora a sério, o corpo lembra-se do que já fez.", "Descobrir onde está o desfibrilhador": "Costumam estar em estações, centros comerciais e escritórios grandes, numa caixa verde ou laranja. Pergunta na receção do escritório no Porto.", "Guardar no telemóvel o número do teu centro de saúde": "Procura o nome do centro de saúde da tua zona e guarda o número e o horário. Poupa-te tempo no dia em que precisares.", "Ver no Have I Been Pwned": "Escreve o teu email no site. Se aparecer numa fuga, muda a palavra-passe dessa conta e de todas onde usaste a mesma.", "Medir a pressão dos pneus": "Faz com os pneus frios, no início de uma viagem. A pressão certa está no autocolante da porta do condutor.", "Saber dar o lais de guia": "Usa a história do coelho: sai da toca, dá a volta à árvore e volta para a toca. Dez repetições por dia durante uma semana chegam.", "Pendurar um quadro ou uma prateleira": "Começa por um quadro leve numa parede de tijolo. Bucha, parafuso e nível. Para prateleiras pesadas, usa buchas próprias para a tua parede.", "Fazer 7 dias seguidos de 2 minutos": "Usa o temporizador desta página, na opção Meditação livre. Junta-o a uma coisa que já fazes todos os dias, como o pequeno-almoço.", "Guardar no telemóvel os 10 números": "Abre a lista no capítulo e guarda pelo menos: 112, Centro de Informação Antivenenos, Linha Serviço Nacional de Saúde 24, linha de cancelamento de cartões e Linha Cartão de Cidadão.", "Configurar a ficha médica": "No Android está em Definições, Segurança e emergência. No iPhone, na aplicação Saúde, Ficha Médica. Escolhe pelo menos um contacto de emergência.", "Juntar à lista os teus números": "Usa a secção \"Os meus números\" no botão 112: escreve o nome e o número e ficam guardados na app.", "Ler a apólice do seguro do carro": "Procura as palavras franquia, coberturas e exclusões. Anota a franquia nas notas deste capítulo.", "Guardar o número de assistência": "Está na carta verde ou na aplicação da seguradora. Guarda-o também em \"Os meus números\".", "Criar uma pasta no telemóvel só para faturas": "Tira fotografia a cada fatura de compras acima de 20 euros e guarda-a nessa pasta, com o nome do produto e a data.", "Fazer a regra das 48 horas": "Põe o produto no carrinho, fecha a página e marca um lembrete para daqui a 48 horas. Se ainda fizer sentido, compra.", "Caminhar 30 minutos ao ar livre": "Pode ser ao almoço ou depois do trabalho. Conta mesmo que esteja frio: veste camadas.", "Fazer 10 minutos de mobilidade": "Rotações de ombros, ancas e tornozelos, e alongamentos suaves. Junta à rotina de antes de dormir.", "Fazer o prato equilibrado": "Metade legumes, um quarto proteína, um quarto hidratos. Tira uma fotografia a cada prato para ver se cumpriste.", "Trocar os snacks de pacote": "Deixa fruta ou frutos secos à vista no trabalho e em casa, e não compres os snacks de pacote esta semana.", "Rever 3 emails de trabalho": "Antes de carregar em enviar, lê em voz baixa do princípio ao fim. Vais apanhar erros que os olhos saltam.", "Aprender os 7 erros da tabela": "Escreve as versões certas num papel, tapa a coluna e testa-te durante uma semana."}, "d": {"den": "Dois minutos de manhã e à noite, e fio dental à noite. É a rotina com mais retorno por minuto gasto.", "ler": "10 páginas por dia são cerca de 15 livros por ano. Lê antes de dormir, em vez do telemóvel.", "mov": "Ginásio, caminhada, alongamentos, bicicleta: conta tudo. O objetivo é não passar um dia inteiro parado.", "cas": "Cozinhar em casa poupa dinheiro e sabes o que comes. Sobras do dia anterior também contam.", "dia": "O que correu bem, o que me custou, o que faço diferente amanhã. Três linhas, antes de dormir.", "arr": "Um temporizador de 10 minutos: loiça, bancada, roupa no lugar. Uma casa arrumada arruma a cabeça.", "len": "Lençóis e toalhas lavados todas as semanas. Dormes melhor e a pele agradece.", "ami": "Uma mensagem, uma chamada ou um café. As amizades secam por falta de contacto, não por discussões.", "gas": "Abre a aplicação do banco 10 minutos ao domingo: o que gastaste, se está dentro do plano, o que corrigir.", "lim": "Casa de banho e aspirador uma vez por semana mantêm a casa sempre apresentável.", "apr": "Um vídeo, um capítulo, uma lição de um curso. Uma coisa nova por semana são 52 por ano.", "ext": "Pelo menos 30 minutos ao ar livre, de preferência em natureza. Faz bem ao sono, à cabeça e às pernas.", "sub": "Abre o extrato do mês e procura pagamentos repetidos: plataformas, aplicações, ginásio. Cancela o que não usaste nas últimas semanas.", "pne": "Pressão dos pneus numa bomba de combustível e nível do óleo com o motor frio. Os passos estão no capítulo Carro.", "bkp": "Confirma que a cópia automática do telemóvel está feita e copia as fotos do mês para um disco externo.", "fri": "Tira tudo, deita fora o que passou do prazo e limpa as prateleiras com água e um pouco de vinagre.", "liv": "Um livro ou um documentário por mês são 12 temas novos por ano.", "sav": "Confirma que a transferência automática para a poupança foi feita. Se não houver, cria-a hoje.", "det": "Carrega no botão de teste do detetor de fumo. Se não apitar, troca a pilha.", "nov": "Um restaurante, um caminho, uma atividade ou um sítio onde nunca foste. Aumenta a confiança aos poucos."}}</script>
@@ -3025,7 +3190,7 @@ const used=new Set(PARTS.flatMap(p=>p[2]));const extra=Object.keys(bodies).filte
 const PIX=(n,c='')=>`<img class="pxi ${c}" src="img/${n.includes('/')?n:'s/'+n}.png" alt="" draggable="false">`;
 const NN=i=>String(i+1).padStart(2,'0');
 const chI=c=>PIX(c.icon);
-const NAVI={inicio:'nav-inicio',guia:'nav-guia',sobreviver:'nav-sobreviver','tratar-da-vida':'nav-vida','saber-fazer':'nav-saber','ser-pessoa':'nav-pessoa',crescer:'nav-crescer',expansoes:'nav-expansoes',trofeus:'nav-trofeus',heroi:'nav-heroi'};
+const NAVI0={inicio:'nav-inicio',guia:'nav-guia',sobreviver:'nav-sobreviver','tratar-da-vida':'nav-vida','saber-fazer':'nav-saber','ser-pessoa':'nav-pessoa',crescer:'nav-crescer',expansoes:'nav-expansoes',trofeus:'nav-trofeus',heroi:'nav-heroi'};
 const GUARD={1:'Hermes, guia dos viajantes',2:'Florence Nightingale',3:'Asclépio',4:'Heimdall, o vigia',5:'Kitsune, a raposa',11:'Hefesto, o ferreiro',12:'A Padeira de Aljubarrota',13:'A Moura Encantada',14:'Aracne, a tecelã',15:'Xerazade',16:'Rainha Santa Isabel',17:'O Galo de Barcelos',18:'Marco Aurélio',19:'Hipátia de Alexandria',20:'Merlim',21:'Simbad, o marinheiro',26:'Jano',27:'Mímir'};
 function fxAnim(name,x,y,sc=1.4){if(RM)return;const d=document.createElement('i');d.className='fxa';d.style.left=x+'px';d.style.top=y+'px';d.style.backgroundImage=`url(img/s/fx-${name}.png)`;d.style.setProperty('--s',sc);document.body.append(d);setTimeout(()=>d.remove(),700)}
 const FXD={"questdone":{"w":80,"h":80,"p":[40,42],"f":[[0,0,70],[80,0,70],[160,0,70],[240,0,70],[320,0,70],[400,0,70],[480,0,70],[560,0,70],[0,80,70],[80,80,70],[160,80,70],[240,80,70],[320,80,70],[400,80,70],[480,80,70]],"loop":false},"levelup":{"w":64,"h":96,"p":[32,88],"f":[[0,0,70],[64,0,70],[128,0,70],[192,0,70],[256,0,70],[320,0,70],[384,0,70],[448,0,70],[0,96,70],[64,96,70],[128,96,70],[192,96,70],[256,96,70],[320,96,70],[384,96,70],[448,96,70],[0,192,70],[64,192,70],[128,192,70],[192,192,70]],"loop":false},"chest":{"w":72,"h":80,"p":[36,58],"f":[[0,0,70],[72,0,70],[144,0,70],[216,0,70],[288,0,70],[360,0,70],[432,0,70],[504,0,70],[0,80,70],[72,80,70],[144,80,70],[216,80,70],[288,80,70],[360,80,70],[432,80,70],[504,80,70],[0,160,70],[72,160,70]],"loop":false},"star":{"w":40,"h":40,"p":[20,26],"f":[[0,0,60],[40,0,60],[80,0,60],[120,0,60],[160,0,60],[200,0,60],[240,0,60],[280,0,60],[0,40,60],[40,40,60],[80,40,60],[120,40,60],[160,40,60]],"loop":false},"coin":{"w":32,"h":32,"p":[16,16],"f":[[0,0,60],[32,0,60],[64,0,60],[96,0,60],[128,0,60],[160,0,60],[192,0,60],[224,0,60],[0,32,60],[32,32,60]],"loop":false},"rain":{"w":128,"h":128,"p":[64,64],"f":[[0,0,60],[128,0,60],[256,0,60],[384,0,60],[512,0,60],[640,0,60],[768,0,60],[896,0,60],[0,128,60],[128,128,60],[256,128,60],[384,128,60],[512,128,60],[640,128,60],[768,128,60],[896,128,60],[0,256,60],[128,256,60],[256,256,60],[384,256,60],[512,256,60],[640,256,60],[768,256,60],[896,256,60]],"loop":true},"leaves":{"w":128,"h":128,"p":[64,64],"f":[[0,0,70],[128,0,70],[256,0,70],[384,0,70],[512,0,70],[640,0,70],[768,0,70],[896,0,70],[0,128,70],[128,128,70],[256,128,70],[384,128,70],[512,128,70],[640,128,70],[768,128,70],[896,128,70],[0,256,70],[128,256,70],[256,256,70],[384,256,70],[512,256,70],[640,256,70],[768,256,70],[896,256,70],[0,384,70],[128,384,70],[256,384,70],[384,384,70],[512,384,70],[640,384,70],[768,384,70],[896,384,70],[0,512,70],[128,512,70],[256,512,70],[384,512,70],[512,512,70],[640,512,70],[768,512,70],[896,512,70],[0,640,70],[128,640,70],[256,640,70],[384,640,70],[512,640,70],[640,640,70],[768,640,70],[896,640,70],[0,768,70],[128,768,70],[256,768,70],[384,768,70],[512,768,70],[640,768,70],[768,768,70],[896,768,70],[0,896,70],[128,896,70],[256,896,70],[384,896,70],[512,896,70],[640,896,70],[768,896,70],[896,896,70],[0,1024,70],[128,1024,70],[256,1024,70],[384,1024,70],[512,1024,70],[640,1024,70],[768,1024,70],[896,1024,70],[0,1152,70],[128,1152,70],[256,1152,70],[384,1152,70],[512,1152,70],[640,1152,70],[768,1152,70],[896,1152,70],[0,1280,70],[128,1280,70],[256,1280,70],[384,1280,70],[512,1280,70],[640,1280,70],[768,1280,70],[896,1280,70],[0,1408,70],[128,1408,70],[256,1408,70],[384,1408,70],[512,1408,70],[640,1408,70],[768,1408,70],[896,1408,70]],"loop":true},"fireflies":{"w":96,"h":64,"p":[48,32],"f":[[0,0,80],[96,0,80],[192,0,80],[288,0,80],[384,0,80],[480,0,80],[576,0,80],[672,0,80],[0,64,80],[96,64,80],[192,64,80],[288,64,80],[384,64,80],[480,64,80],[576,64,80],[672,64,80],[0,128,80],[96,128,80],[192,128,80],[288,128,80],[384,128,80],[480,128,80],[576,128,80],[672,128,80],[0,192,80],[96,192,80],[192,192,80],[288,192,80],[384,192,80],[480,192,80],[576,192,80],[672,192,80],[0,256,80],[96,256,80],[192,256,80],[288,256,80],[384,256,80],[480,256,80],[576,256,80],[672,256,80]],"loop":true},"motes":{"w":64,"h":64,"p":[32,32],"f":[[0,0,80],[64,0,80],[128,0,80],[192,0,80],[256,0,80],[320,0,80],[384,0,80],[448,0,80],[0,64,80],[64,64,80],[128,64,80],[192,64,80],[256,64,80],[320,64,80],[384,64,80],[448,64,80],[0,128,80],[64,128,80],[128,128,80],[192,128,80],[256,128,80],[320,128,80],[384,128,80],[448,128,80]],"loop":true},"dust":{"w":96,"h":96,"p":[48,48],"f":[[0,0,80],[96,0,80],[192,0,80],[288,0,80],[384,0,80],[480,0,80],[576,0,80],[672,0,80],[0,96,80],[96,96,80],[192,96,80],[288,96,80],[384,96,80],[480,96,80],[576,96,80],[672,96,80],[0,192,80],[96,192,80],[192,192,80],[288,192,80],[384,192,80],[480,192,80],[576,192,80],[672,192,80],[0,288,80],[96,288,80],[192,288,80],[288,288,80],[384,288,80],[480,288,80],[576,288,80],[672,288,80]],"loop":true},"sand":{"w":160,"h":120,"p":[80,60],"f":[[0,0,60],[160,0,60],[320,0,60],[480,0,60],[640,0,60],[800,0,60],[960,0,60],[1120,0,60],[0,120,60],[160,120,60],[320,120,60],[480,120,60],[640,120,60],[800,120,60],[960,120,60],[1120,120,60],[0,240,60],[160,240,60],[320,240,60],[480,240,60],[640,240,60],[800,240,60],[960,240,60],[1120,240,60]],"loop":true},"sparkles":{"w":48,"h":48,"p":[24,27],"f":[[0,0,75],[48,0,75],[96,0,75],[144,0,75],[192,0,75],[240,0,75],[288,0,75],[336,0,75],[0,48,75],[48,48,75],[96,48,75],[144,48,75],[192,48,75],[240,48,75],[288,48,75],[336,48,75],[0,96,75],[48,96,75],[96,96,75],[144,96,75]],"loop":true}};const FXI={};const fxImg=k=>FXI[k]||(FXI[k]=Object.assign(new Image(),{src:'img/fx/'+k+'.png'}));
@@ -3050,6 +3215,12 @@ CH.forEach((c,i)=>{
  art.innerHTML=`<div class="dhead"><button class="btn back" type="button" aria-label="Voltar ao tema">◀</button><span class="ico">${PIX(CH[i].icon)}</span><div><span class="pt">${esc(c.pn)}</span><h1>${esc(c.t)}</h1></div><div class="pg"><span class="pgt"></span><span class="mbar"><i></i></span><small class="cp"></small></div></div><div class="pages body"></div><div class="dfoot"><button class="btn pv" type="button"></button><div class="dots" aria-hidden="true"></div><button class="btn nx" type="button"></button></div>`;
  const pages=art.querySelector('.pages');merged.forEach((m,j)=>{const p=document.createElement('div');p.className='page';p.dataset.p=j;p.hidden=j>0;m.els.forEach(e=>p.append(e));pages.append(p)});
  pages.querySelectorAll('.page').forEach(pg=>{const kids=[...pg.children];let box=null;kids.forEach((el,k)=>{if(/^H[23]$/.test(el.tagName)||!box){box=document.createElement('section');box.className='sec';const t=/^H[23]$/.test(el.tagName)?el.textContent.trim():'';box.dataset.k=/^Em resumo/.test(t)?'ess':/^Armadilhas/.test(t)?'err':/^Imagina assim/.test(t)?'ana':/^Onde ir/.test(t)?'lnk':/^Missões bónus/.test(t)?'mis':/^Passo a passo/.test(t)?'how':t?'':'intro';el.before(box)}box.append(el)})});
+ {let n=0;const toc=[];pages.querySelectorAll('.sec').forEach(sec=>{const h=sec.firstElementChild;if(!h||!/^H[23]$/.test(h.tagName))return;sec.classList.add('acc');sec.dataset.n=n;const body=document.createElement('div');body.className='sb';while(h.nextSibling)body.append(h.nextSibling);sec.append(body);
+  const t=h.textContent.trim();const btn=document.createElement('div');btn.className='shd';btn.setAttribute('role','button');btn.tabIndex=0;btn.setAttribute('aria-expanded','false');h.replaceWith(btn);const hh=document.createElement(h.tagName);hh.textContent=t;btn.append(hh);
+  const tb=body.querySelectorAll('li>input').length;const meta=document.createElement('span');meta.className='smeta';meta.textContent=tb?`${tb} ${tb===1?'missão':'missões'}`:'';btn.append(meta);const ch=document.createElement('span');ch.className='chev';ch.setAttribute('aria-hidden','true');btn.append(ch);
+  if(sec.dataset.k==='ess')sec.classList.add('open'),btn.setAttribute('aria-expanded','true');
+  toc.push([n,t.replace(/^Passo a passo:\s*/,'').replace(/^Missões bónus$/,'Missões')]);n++});
+  const tc=document.createElement('nav');tc.className='toc';tc.setAttribute('aria-label','Secções');tc.innerHTML=toc.map(([k,t])=>`<button type="button" data-s="${k}">${esc(t)}</button>`).join('')+(toc.length>2?'<button type="button" class="all">Abrir tudo</button>':'');pages.prepend(tc)}
  {const p=document.createElement('div');p.className='page notes';p.dataset.p=merged.length;p.hidden=true;p.innerHTML=`<h2>O teu caderno</h2><p><small>Escreve aqui o que quiseres lembrar deste capítulo: números, nomes, o que já fizeste. Fica guardado automaticamente.</small></p><textarea data-n="${c.id}" placeholder="Ex.: o meu centro de saúde é…"></textarea>`;pages.append(p)}
  c.el=art;c.np=merged.length+1;c.pg=0;dlg.append(art)});
 /* notas */
@@ -3072,7 +3243,7 @@ function mountBreath(el){let pat='quad',mins=3,run=null;
  <div class="bra"><button type="button" class="btn go">Começar</button><label><input type="checkbox" class="snd"> Som</label></div>`;
  const orb=el.querySelector('.orb'),lb=el.querySelector('.brl b'),lt=el.querySelector('.brl small'),go=el.querySelector('.go'),snd=el.querySelector('.snd');
  const setOrb=(s,d)=>{orb.style.transitionDuration=d+'s';orb.style.transform=`scale(${.45+.55*s})`};
- const stop=(done)=>{if(!run)return;clearTimeout(run.t);clearInterval(run.iv);run=null;go.textContent='Começar';setOrb(0,1);lb.textContent=done?'Bom trabalho':'Pronto';lt.textContent=fmtT(mins*60);if(done){if(snd.checked){tone(523,1.2);setTimeout(()=>tone(659,1.4),250)}const r=orb.getBoundingClientRect();playFx('star',r.left+r.width/2,r.top+r.height/2,2.4);say('Sessão concluída')}};
+ const stop=(done)=>{if(!run)return;if(done&&typeof trackMark==='function')trackMark('med');clearTimeout(run.t);clearInterval(run.iv);run=null;go.textContent='Começar';setOrb(0,1);lb.textContent=done?'Bom trabalho':'Pronto';lt.textContent=fmtT(mins*60);if(done){if(snd.checked){tone(523,1.2);setTimeout(()=>tone(659,1.4),250)}const r=orb.getBoundingClientRect();playFx('star',r.left+r.width/2,r.top+r.height/2,2.4);say('Sessão concluída')}};
  const start=()=>{const end=Date.now()+mins*60000;run={};const ph=BREATH[pat][1];
   run.iv=setInterval(()=>{const left=(end-Date.now())/1000;lt.textContent=fmtT(Math.max(0,left));if(left<=0)stop(true)},250);
   if(!ph){lb.textContent='Respira normalmente';setOrb(.5,2);if(snd.checked)tone(523,1.5);return}
@@ -3229,13 +3400,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();
 const SHORT=['Começar','Emergências','Saúde','Cuidados','Burlas','Dinheiro','Papelada','Carro','Casa','Direitos','Saber fazer','Cozinha','Higiene','Roupa','Confiança','Saber estar','Relações','Mente','Cultura','Cursos','Bucketlist','Natureza','Carreira','Digital','Viajar','Calendário','Fontes'];
 const SN=i=>CH[i].t;
 const short=s=>s.length>18?s.slice(0,17)+'…':s;
-function setPage(c,j,dir){const ps=[...c.el.querySelectorAll('.page')];j=Math.max(0,Math.min(c.np-1,j));closeBal();ps.forEach((p,k)=>{p.hidden=k!==j;p.classList.remove('inR','inL')});if(dir&&!RM){void ps[j].offsetWidth;ps[j].classList.add(dir>0?'inR':'inL')}ps[j].scrollTop=0;c.pg=j;putPg(c.id,j);
- const i=CH.indexOf(c),pv=c.el.querySelector('.pv'),nx=c.el.querySelector('.nx');
- pv.textContent=j===0?'◀ '+SN((i-1+CH.length)%CH.length):'◀ Voltar';nx.textContent=j===c.np-1?SN((i+1)%CH.length)+' ▶':'Continuar ▶';nx.classList.toggle('nx',true);
- c.el.querySelector('.dots').innerHTML=Array.from({length:c.np},(_,k)=>`<i class="${k===j?'on':k<j?'past':''}"></i>`).join('');
- c.el.querySelector('.pgt').textContent=`Página ${j+1} de ${c.np}`}
-function pageStep(d){const c=CH[cur];if(!c)return;if(d>0){if(c.pg<c.np-1)setPage(c,c.pg+1,1);else go(cur+1,1)}else{if(c.pg>0)setPage(c,c.pg-1,-1);else go(cur-1,-1,true)}}
+function setPage(c,j,dir){closeBal();const i=CH.indexOf(c),pv=c.el.querySelector('.pv'),nx=c.el.querySelector('.nx');c.pg=0;
+ pv.textContent='◀ '+SN((i-1+CH.length)%CH.length);nx.textContent=SN((i+1)%CH.length)+' ▶';
+ const [a,b]=chStats(c);c.el.querySelector('.dots').innerHTML=b?`<span class="fbar"><i style="width:${a/b*100}%"></i></span><small>${a}/${b} missões</small>`:'';
+ if(dir!==0||j===0){const P=c.el.querySelector('.pages');P.scrollTop=0}}
+function pageStep(d){go(cur+(d>0?1:-1),d>0?1:-1)}
 dlg.addEventListener('click',e=>{if(e.target.closest('.pv'))pageStep(-1);else if(e.target.closest('.dfoot .nx'))pageStep(1)});
+/* secções em acordeão */
+function openSec(sec,scroll){if(!sec)return;sec.classList.add('open');const h=sec.querySelector('.shd');if(h)h.setAttribute('aria-expanded','true');if(scroll){const P=sec.closest('.pages');setTimeout(()=>{const tc=P.querySelector('.toc');P.scrollTo({top:sec.offsetTop-(tc?tc.offsetHeight:0)-6,behavior:RM?'auto':'smooth'})},40)}}
+function toggleSec(sec){const o=!sec.classList.contains('open');sec.classList.toggle('open',o);sec.querySelector('.shd').setAttribute('aria-expanded',o);closeBal()}
+dlg.addEventListener('click',e=>{const h=e.target.closest('.shd');if(h){toggleSec(h.closest('.sec'));return}const t=e.target.closest('.toc button[data-s]');if(t){const sec=t.closest('.art').querySelector(`.sec[data-n="${t.dataset.s}"]`);openSec(sec,true);return}const all=e.target.closest('.toc .all');if(all){const A=all.closest('.art'),secs=[...A.querySelectorAll('.sec.acc')],open=!secs.every(s=>s.classList.contains('open'));secs.forEach(s=>{s.classList.toggle('open',open);s.querySelector('.shd').setAttribute('aria-expanded',open)});all.textContent=open?'Fechar tudo':'Abrir tudo'}});
+dlg.addEventListener('keydown',e=>{const h=e.target.closest('.shd');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleSec(h.closest('.sec'))}});
 {let sx=null,sy=0;dlg.addEventListener('pointerdown',e=>{if(e.target.closest('li,button,a,input'))return;sx=e.clientX;sy=e.clientY});dlg.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)pageStep(dx<0?1:-1)})}
 
 /* ======================= temas (categorias) ======================= */
@@ -3251,29 +3426,35 @@ CATS.forEach(k=>{k.items=CH.map((c,i)=>i).filter(i=>k.parts.includes(CH[i].pn))}
 const catOf=i=>CATS.find(k=>k.items.includes(i))||CATS[0];
 
 /* ======================= vistas e navegação ======================= */
-const TABS=[['inicio','v-home','house','Base'],...CATS.map(k=>[k.k,'v-cat',k.ic,k.n]),['diario','v-diary','r/i-book','Diário'],['trofeus','v-troph','medal','Troféus'],['heroi','v-hero','sword','Herói']];
+const TABS=[['inicio','v-home','house','Hoje'],['manual','v-manual','book','Manual'],...CATS.map(k=>[k.k,'v-cat',k.ic,k.n]),['orcamento','v-budget','r/i-coin','Orçamento'],['bestiario','v-best','r/i-fire','Bestiário'],['trackers','v-track','r/i-chart','Trackers'],['arquivo','v-arch','r/i-book','Arquivo'],['trofeus','v-troph','medal','Troféus'],['heroi','v-hero','sword','Herói']];
 const rail=$('rail');
-rail.innerHTML=TABS.map(([k,,s,l],j)=>`${j===TABS.length-3?'<span class="sp"></span>':''}${j===1?'<span class="rl">Temas</span>':''}<button type="button" data-v="${k}" title="${esc(l)}">${PIX(NAVI[k]||s)}<span>${esc(l)}</span></button>`).join('');
+const NAV=[['hoje','Hoje','nav-inicio',['inicio']],['manual','Manual','nav-guia',['manual',...CATS.map(k=>k.k)]],['pessoal','Pessoal','r/i-chart',['trackers','orcamento','arquivo','bestiario']],['heroi','Herói','nav-heroi',['heroi','trofeus']]];
+const SUB={manual:[['manual','Todos'],...CATS.map(k=>[k.k,k.n])],pessoal:[['trackers','Trackers'],['orcamento','Orçamento'],['arquivo','Arquivo'],['bestiario','Bestiário']],heroi:[['heroi','Ficha'],['trofeus','Troféus']]};
+const groupOf=k=>(NAV.find(n=>n[3].includes(k))||NAV[0])[0];
+rail.innerHTML=NAV.map(([g,l,ic])=>`<button type="button" data-g="${g}" title="${esc(l)}">${PIX(ic)}<span>${esc(l)}</span></button>`).join('')+'<span class="sp"></span><button type="button" class="r112" data-g="sos" title="Números de emergência"><b>112</b><span>Números</span></button>';
 let curView='',curTab='';
-const VIEW_IDS=['v-home','v-cat','v-diary','v-troph','v-hero','v-ch'];
-function mark(tk){curTab=tk;rail.querySelectorAll('button').forEach(b=>{if(b.dataset.v===tk)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+const VIEW_IDS=['v-home','v-manual','v-cat','v-budget','v-best','v-track','v-arch','v-troph','v-hero','v-ch'];
+function mark(tk){curTab=tk;const g=groupOf(tk);rail.querySelectorAll('button[data-g]').forEach(b=>{if(b.dataset.g===g)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(g==='pessoal')try{localStorage.setItem('manual-rui-lastp',tk)}catch(e){}
+ const S=SUB[g],sn=$('subnav');sn.hidden=!S||curView==='v-ch';if(S){sn.innerHTML=S.map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k===tk}">${esc(l)}</button>`).join('');const a=sn.querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({inline:'nearest',block:'nearest'})}}
 function showView(id,dir){const el=$(id);VIEW_IDS.forEach(v=>{$(v).hidden=v!==id});el.classList.remove('enterR','enterL','enterF');if(!RM){void el.offsetWidth;el.classList.add(dir>0?'enterR':dir<0?'enterL':'enterF')}
- curView=id;if(id==='v-ch')startLoop();else stopLoop();if(id==='v-home')homeStart();else homeStop();if(id==='v-diary'&&typeof renderDiary==='function')renderDiary();closeBal()}
+ curView=id;if(id!=='v-ch'&&SUB[groupOf(curTab)])$('subnav').hidden=false;if(id==='v-ch')startLoop();else stopLoop();if(id==='v-home')homeStart();else homeStop();if(id==='v-arch')renderArchive();if(id==='v-budget')renderBudget();if(id==='v-best')renderBestiary();if(id==='v-track')renderTracker();if(id==='v-manual')renderManual();if(id==='v-ch')$('subnav').hidden=true;closeBal()}
 let routing=false;
 const setHash=h=>{routing=true;if(location.hash!=='#'+h)location.hash=h;routing=false};
 const tabIndex=k=>TABS.findIndex(t=>t[0]===k);
 function openTab(k,dir){const t=TABS[tabIndex(k)];if(!t)return;setHash(k);const from=tabIndex(curTab);const d=dir!=null?dir:(from<0?0:Math.sign(tabIndex(k)-from));mark(k);if(t[1]==='v-cat')renderCat(k);showView(t[1],d);document.title=(k==='inicio'?'':t[3]+' · ')+'Manual do Rui'}
-rail.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b&&b.dataset.v!==curTab||b&&curView==='v-ch')openTab(b.dataset.v)});
+rail.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='sos'){openNums();return}
+ let k=g==='hoje'?'inicio':g==='manual'?'manual':g==='heroi'?'heroi':(()=>{try{return localStorage.getItem('manual-rui-lastp')||'trackers'}catch(e){return'trackers'}})();if(groupOf(curTab)===g&&curView!=='v-ch'&&k===curTab)return;openTab(k)});
+$('subnav').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&(b.dataset.s!==curTab||curView==='v-ch'))openTab(b.dataset.s)});
 function showChapter(i,dir){const c=CH[i];const prevI=cur;CH.forEach((x,j)=>x.el.hidden=j!==i);
  $('bname').textContent=BIO[CH[i].bx].n;$('stage').style.setProperty('--pc',`var(--${c.pc})`);$('spt').textContent=catOf(i).n;$('sh1').textContent=c.t;$('sbackt').textContent=catOf(i).n;updSub(i);{const g=$('guard'),gn=GUARD[CH[i].o+1];g.hidden=!gn;if(gn){g.innerHTML=PIX('p'+NN(i))+`<span>${esc(gn)}</span>`;g.classList.remove('in');void g.offsetWidth;g.classList.add('in')}}mark(catOf(i).k);
  if(dir&&prevI>=0&&prevI!==i&&!RM){trans={from:prevI,dir,t0:performance.now()};c.el.style.animation=`${dir>0?'vR':'vL'} .4s var(--ease)`;setTimeout(()=>c.el.style.animation='',450)}else trans=null;
- cur=i;plist=parts(i);setPage(c,dir<0&&arguments[2]?c.np-1:(dir?0:getPg(c.id)),0);try{localStorage.setItem('manual-rui-last',c.id)}catch(e){}
+ cur=i;plist=parts(i);setPage(c,0,1);try{localStorage.setItem('manual-rui-last',c.id)}catch(e){}
  document.title=c.t+' · Manual do Rui';updCont()}
 function updSub(i){const c=CH[i];$('ssub').textContent=BIO[CH[i].bx].n+(c.b?` · ${c.a}/${c.b} missões`:'')}
 function go(i,dir,toEnd){i=(i+CH.length)%CH.length;setHash(CH[i].id);showChapter(i,dir,toEnd)}
 function iris(x,y,mid){mid();return;const el=$('iris');el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');el.className='iris close';setTimeout(()=>{mid();el.className='iris open';setTimeout(()=>el.className='iris',520)},430)}
 function openChapter(i,x,y){setHash(CH[i].id);const doit=()=>{showView('v-ch',0);showChapter(i,0)};if(x==null)doit();else iris(x,y,doit)}
-function route(){if(routing)return;let h=decodeURIComponent(location.hash.slice(1))||'inicio';if(h==='missoes'||h==='capitulos'||h==='mapa')h='guia';if(tabIndex(h)>=0){if(curTab!==h||curView==='v-ch')openTab(h);return}const i=CH.findIndex(c=>c.id===h);if(i<0){openTab('inicio');return}if(curView!=='v-ch')openChapter(i,innerWidth/2,innerHeight/2);else if(i!==cur)showChapter(i,i>cur?1:-1)}
+function route(){if(routing)return;let h=decodeURIComponent(location.hash.slice(1))||'inicio';if(h==='missoes'||h==='capitulos'||h==='mapa')h='guia';if(h==='diario')h='arquivo';if(tabIndex(h)>=0){if(curTab!==h||curView==='v-ch')openTab(h);return}const i=CH.findIndex(c=>c.id===h);if(i<0){openTab('inicio');return}if(curView!=='v-ch')openChapter(i,innerWidth/2,innerHeight/2);else if(i!==cur)showChapter(i,i>cur?1:-1)}
 addEventListener('hashchange',route);
 $('bprev').onclick=()=>go(cur-1,-1);$('bnext').onclick=()=>go(cur+1,1);
 dlg.addEventListener('click',e=>{if(e.target.closest('.back'))openTab(catOf(cur).k,-1)});
@@ -3286,7 +3467,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeBal();closeSearch()}if(
 /* ======================= início (missões) ======================= */
 const HOMES=[{k:'r/s-mount',n:'Montanha',amb:[]},{k:'r/s-forest',n:'Floresta',amb:['leaves']},{k:'r/s-castle',n:'Castelo ao pôr do sol',amb:['dust']},{k:'r/s-night',n:'Noite',amb:['fireflies']},{k:'home-santuario',n:'Santuário',amb:['leaves']},{k:'home-deserto',n:'Estrada cósmica',amb:['dust']},{k:'home-biblioteca',n:'Biblioteca',amb:['motes']},{k:'home-neon',n:'Telhado néon',amb:['rain']}];
 let hsel=-1;try{const v=localStorage.getItem('manual-rui-home2');if(v!==null)hsel=+v}catch(e){}
-const autoHome=()=>{const h=new Date().getHours();return h>=6&&h<11?0:h>=11&&h<17?1:h>=17&&h<20?2:3};
+const autoHome=()=>{const h=new Date().getHours();return h>=7&&h<15?4:h>=15&&h<19?2:h>=19&&h<23?7:3};
 let hcur=-1;const himg=$('himg');
 function renderHDots(){$('hdots').innerHTML=`<button type="button" class="auto" data-h="-1" aria-pressed="${hsel<0}">Auto</button>`+HOMES.map((x,k)=>`<button type="button" data-h="${k}" aria-pressed="${hsel===k}" aria-label="${esc(x.n)}" title="${esc(x.n)}"></button>`).join('')}
 function setHome(){const i=hsel<0?autoHome():hsel;renderHDots();if(i===hcur)return;hcur=i;const h=HOMES[i];himg.style.opacity=0;const n=new Image();n.onload=()=>{himg.src=n.src;himg.style.opacity=1};n.src='img/'+h.k+'.png';h.amb.forEach(fxImg)}
@@ -3295,7 +3476,7 @@ const HF=$('hfx'),HX=HF.getContext('2d');let hOn=false,wx=-.1,wdir=1,wf=0,wlast=
 function hframe(t){if(!hOn)return;HX.clearRect(0,0,384,256);if(!RM&&hcur>=0)for(const k of HOMES[hcur].amb)drawAmb(HX,k,t,384,256,.7);
  if(!RM){const W=$('walker');if(t-wlast>130){wf=(wf+1)%6;W.src='img/r/walk'+wf+'.png';wlast=t}wx+=wdir*.0009;if(wx>1.05){wdir=-1}if(wx<-.12){wdir=1}W.style.left=(wx*100)+'%';W.style.transform=wdir<0?'scaleX(-1)':'none'}
  requestAnimationFrame(hframe)}
-function homeStart(){setHome();renderHome();if(!hOn){hOn=true;requestAnimationFrame(hframe)}}
+function homeStart(){setHome();renderHome();renderHomeBud();renderBasics();renderWotd();renderTodos();renderTrackChips();if(!hOn){hOn=true;requestAnimationFrame(hframe)}}
 function homeStop(){hOn=false}
 /* expressão e saudação */
 function faceFor(){const h=new Date().getHours();if(h>=23||h<6)return 5;if(D.d.length===DAILY.length)return 2;if(curStreak()>=3)return 1;return 0}
@@ -3305,7 +3486,7 @@ let sayT;$('face').onclick=()=>{const f=$('faceimg');f.src='img/r/face3.png';con
 let skip=[];try{skip=JSON.parse(sessionStorage.getItem('manual-rui-skip')||'[]')}catch(e){}
 function nextBox(){return boxes.find(c=>!c.checked&&!skip.includes(c.dataset.k))||boxes.find(c=>!c.checked)}
 function pageOf(c){const p=c.closest('.page');return p?+p.dataset.p:0}
-function openChapterAt(i,pg){setHash(CH[i].id);showView('v-ch',0);showChapter(i,0);if(pg)setPage(CH[i],pg,1)}
+function openChapterAt(i,pg,box){setHash(CH[i].id);showView('v-ch',0);showChapter(i,0);if(box)openSec(box.closest('.sec'),true)}
 function renderHome(){if(!$('nextc'))return;
  const h=new Date().getHours();$('hello').textContent=(h<12&&h>=6?'Bom dia':h<20&&h>=12?'Boa tarde':'Boa noite')+', Rui';
  $('hlvl').textContent=`Nível ${level()} · ${titleOf(level())}`;if($('sayb').hidden)$('faceimg').src='img/r/face'+faceFor()+'.png';
@@ -3318,14 +3499,14 @@ function renderHome(){if(!$('nextc'))return;
   nc.innerHTML=`<h2>${PIX('ui-star')}Próxima aventura</h2><div class="row1"><span class="ic">${PIX(CH[ci].icon)}</span><div><small>${esc(CH[ci].t)}</small><p>${esc(txt)}</p></div></div>${tip?`<div class="tipx">${esc(tip)}</div>`:''}<div class="acts"><button type="button" class="btn go" data-a="done">Feito ✓</button><button type="button" class="btn" data-a="open">Abrir capítulo</button><button type="button" class="btn" data-a="skip">Outra</button></div>`;
   nc.onclick=e=>{const a=e.target.closest('button[data-a]')?.dataset.a;if(!a)return;
    if(a==='done'){c.checked=true;c.dispatchEvent(new Event('change'));renderHome()}
-   else if(a==='open'){openChapterAt(ci,pageOf(c))}
+   else if(a==='open'){openChapterAt(ci,0,c)}
    else{skip.push(c.dataset.k);try{sessionStorage.setItem('manual-rui-skip',JSON.stringify(skip))}catch(e){}renderHome()}}}
  /* continuar e fixados */
  let last='';try{last=localStorage.getItem('manual-rui-last')||''}catch(e){}const li=CH.findIndex(x=>x.id===last);
  const fav=getFav();const rs=$('resume');
- rs.innerHTML=(li>=0?`<div class="r">${PIX(CH[li].icon)}<div><small>Onde ficaste</small><b>${esc(CH[li].t)}</b><small>Página ${(getPg(CH[li].id)||0)+1} de ${CH[li].np}</small></div><button type="button" class="btn go" data-c="${li}">Abrir ▶</button></div>`:`<div class="r">${PIX('ch01')}<div><small>Começa por aqui</small><b>${esc(CH[0].h)}</b></div><button type="button" class="btn go" data-c="0">Abrir ▶</button></div>`)+
+ rs.innerHTML=(li>=0?`<div class="r">${PIX(CH[li].icon)}<div><small>Onde ficaste</small><b>${esc(CH[li].t)}</b><small>${CH[li].b?CH[li].a+'/'+CH[li].b+' missões':'Continuar a ler'}</small></div><button type="button" class="btn go" data-c="${li}">Abrir ▶</button></div>`:`<div class="r">${PIX('ch01')}<div><small>Começa por aqui</small><b>${esc(CH[0].h)}</b></div><button type="button" class="btn go" data-c="0">Abrir ▶</button></div>`)+
   (fav.length?`<div class="favs">${fav.map(id=>{const k=CH.findIndex(x=>x.id===id);return k<0?'':`<button type="button" data-c="${k}">${PIX(CH[k].icon)}${esc(SN(k))}</button>`}).join('')}</div>`:'<small style="display:block;margin-top:8px">Fixa capítulos com a estrela no topo de cada um para aparecerem aqui.</small>');
- rs.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=+b.dataset.c;openChapterAt(k,getPg(CH[k].id))}}
+ rs.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=+b.dataset.c;openChapterAt(k,0)}}
 /* páginas guardadas, fixados */
 const getPgs=()=>{try{return JSON.parse(localStorage.getItem('manual-rui-pages')||'{}')}catch(e){return{}}};
 const getPg=id=>getPgs()[id]||0;
@@ -3345,7 +3526,7 @@ function renderQuests(){if(curView==='v-cat'&&catEl.dataset.k)renderCat(catEl.da
 catEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const r=b.getBoundingClientRect();openChapter(+b.dataset.i,r.left+30,r.top+20)});
 
 /* ======================= herói ======================= */
-function renderStats(){const d=done(),n=boxes.length,full=CH.filter(c=>c.full).length;const S=[[`${d}/${n}`,'missões cumpridas'],[`${full}/${CH.filter(c=>c.b).length}`,'biomas completos'],[typeof D!=='undefined'?curStreak():0,'dias seguidos'],[typeof D!=='undefined'?D.best:0,'recorde de dias'],[typeof D!=='undefined'?D.full:0,'dias perfeitos'],[d*10,'pontos de experiência']];$('stats').innerHTML=S.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');renderDailyHistory()}
+function renderStats(){const d=done(),n=boxes.length,full=CH.filter(c=>c.full).length;const S=[[`${d}/${n}`,'missões cumpridas'],[`${full}/${CH.filter(c=>c.b).length}`,'biomas completos'],[typeof D!=='undefined'?curStreak():0,'dias seguidos'],[typeof D!=='undefined'?D.best:0,'recorde de dias'],[typeof D!=='undefined'?D.full:0,'dias perfeitos'],[d*10,'pontos de experiência']];$('stats').innerHTML=S.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}
 
 /* ======================= pesquisa ======================= */
 const srov=$('srov'),q=$('q'),res=$('res');let tm;
@@ -3374,21 +3555,6 @@ const DKEY='manual-rui-daily';
 let D={day:'',d:[],week:'',w:[],month:'',m:[],mfull:0,lastm:'',streak:0,last:'',best:0,full:0,wfull:0,lastw:'',at:0};
 try{const s=JSON.parse(localStorage.getItem(DKEY)||'null');if(s&&typeof s==='object')D=Object.assign(D,s)}catch(e){}
 const norm=()=>{if(D.day!==today()){D.day=today();D.d=[]}if(D.week!==wk()){D.week=wk();D.w=[]}if(D.month!==today().slice(0,7)){D.month=today().slice(0,7);D.m=[]}if(!D.m)D.m=[]};norm();
-const HISTORY_KEY='manual-rui-history';
-let HISTORY={};try{const h=JSON.parse(localStorage.getItem(HISTORY_KEY)||'null');if(h&&typeof h==='object'&&!Array.isArray(h))HISTORY=h}catch(e){}
-const saveHistory=()=>{try{localStorage.setItem(HISTORY_KEY,JSON.stringify(HISTORY))}catch(e){}};
-const saveTodayHistory=()=>{HISTORY[today()]=D.d.length;saveHistory()};
-if(D.d.length)saveTodayHistory();
-function renderDailyHistory(){
- const grid=$('daily-history-grid');if(!grid)return;
- const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&dk(new Date(s+'T00:00:00'))===s;
- const active=Object.entries(HISTORY).filter(([date,count])=>validDate(date)&&date<=today()&&Number.isInteger(count)&&count>0).map(([date])=>date).sort();
- let best=0,streak=0,previous=null;
- active.forEach(date=>{const stamp=Date.parse(date+'T00:00:00Z');streak=previous!==null&&stamp===previous+86400000?streak+1:1;best=Math.max(best,streak);previous=stamp});
- const days=[],start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-90);for(let i=0;i<start.getDay();i++)days.push('<span class="history-empty" aria-hidden="true"></span>');
- for(let i=0;i<=90;i++){const date=new Date(start);date.setDate(start.getDate()+i);const key=dk(date),saved=HISTORY[key],count=Number.isInteger(saved)&&saved>0?saved:0;days.push(`<span class="history-day" data-level="${Math.min(6,count)}" title="${key}: ${count} ${count===1?'missão':'missões'}" aria-hidden="true"></span>`)}
- grid.innerHTML=days.join('');$('history-active').textContent=active.length;$('history-best').textContent=best;
-}
 let dref=null,dready=false,dbusy=Promise.resolve();
 const dsave=()=>{D.at=Date.now();try{localStorage.setItem(DKEY,JSON.stringify(D))}catch(e){}if(dref&&dready){const body=JSON.parse(JSON.stringify(D));dbusy=dbusy.then(()=>dref.set(body)).catch(()=>{})}};
 const curStreak=()=>(D.last===today()||D.last===yday())?D.streak:0;
@@ -3399,12 +3565,12 @@ function renderDaily(){updBar();closeBal();norm();const L=mode==='d'?DAILY:mode=
  dq.innerHTML=L.map(([id,txt])=>`<li class="${on.includes(id)?'done':''}" data-id="${id}"><input type="checkbox" id="dq-${id}" ${on.includes(id)?'checked':''} aria-label="${esc(txt)}"><span>${esc(txt)}</span></li>`).join('');
  dq.querySelectorAll('li[data-id]').forEach(li=>addTip(li,TIPS.d[li.dataset.id]));
  stk.innerHTML=`<span>${PIX('ui-flame','fl')} Sequência: <b>${curStreak()}</b> ${curStreak()===1?'dia':'dias'}</span><span>Recorde: <b>${D.best}</b></span><span>Hoje: ${D.d.length}/${DAILY.length} · Semana: ${D.w.length}/${WEEKLY.length} · Mês: ${D.m.length}/${MONTHLY.length}</span>`}
-function toggleDaily(id){norm();const arr=mode==='d'?D.d:mode==='w'?D.w:D.m;const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);if(mode==='d')saveTodayHistory();
+function toggleDaily(id){norm();const arr=mode==='d'?D.d:mode==='w'?D.w:D.m;const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else arr.push(id);
  if(mode==='d'&&D.d.length===DAILY.length&&D.last!==today()){D.streak=D.last===yday()?D.streak+1:1;D.last=today();D.best=Math.max(D.best,D.streak);D.full++;say(`Dia perfeito! Sequência de ${D.streak} ${D.streak===1?'dia':'dias'}`)}
  else if(mode==='w'&&D.w.length===WEEKLY.length&&D.lastw!==D.week){D.lastw=D.week;D.wfull++;say('Semana completa!')}
  else if(mode==='m'&&D.m.length===MONTHLY.length&&D.lastm!==D.month){D.lastm=D.month;D.mfull++;say('Mês completo!')}
  else if(i<0)say('Rotina feita');
- dsave();renderDaily();if(mode==='d')renderDailyHistory();if(i<0){const n=dq.querySelector(`li[data-id="${id}"] input`);if(n){const r=n.getBoundingClientRect();burst(r.left+12,r.top+12,6);playFx('star',r.left+12,r.top+12,1.6)}}after()}
+ dsave();renderDaily();if(i<0){const n=dq.querySelector(`li[data-id="${id}"] input`);if(n){const r=n.getBoundingClientRect();burst(r.left+12,r.top+12,6);playFx('star',r.left+12,r.top+12,1.6)}}after()}
 dq.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||!li.dataset.id)return;e.preventDefault();toggleDaily(li.dataset.id)});
 dq.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.matches('input')){e.preventDefault();toggleDaily(e.target.closest('li').dataset.id)}});
 const tabsEl=document.querySelector('.tabs');const TB={d:$('tbD'),w:$('tbW'),m:$('tbM')};
@@ -3456,7 +3622,7 @@ nov.addEventListener('click',e=>{if(e.target===nov||e.target.closest('#nclose'))
 function mountFocus(el){el.className='tool foc';let mins=25,run=null;
  el.innerHTML=`<small class="l">Bloco de foco</small><div class="row">${[[15,'15 min'],[25,'25 min'],[50,'50 min']].map(([m,l])=>`<button type="button" data-m="${m}" aria-pressed="${m===mins}">${l}</button>`).join('')}</div><div class="fclock"><b>${fmtT(mins*60)}</b><small>Pronto para começar</small></div><div class="bra"><button type="button" class="btn go">Começar</button></div>`;
  const t=el.querySelector('.fclock b'),s=el.querySelector('.fclock small'),go=el.querySelector('.go');
- const stop=d=>{if(!run)return;clearInterval(run);run=null;go.textContent='Começar';t.textContent=fmtT(mins*60);s.textContent=d?'Bloco terminado. Faz uma pausa de 5 minutos.':'Pronto para começar';if(d){tone(523,1);playFx('star',innerWidth/2,innerHeight/2,2.4);say('Bloco de foco concluído')}};
+ const stop=d=>{if(!run)return;clearInterval(run);run=null;go.textContent='Começar';t.textContent=fmtT(mins*60);s.textContent=d?'Bloco terminado. Faz uma pausa de 5 minutos.':'Pronto para começar';if(d){tone(523,1);playFx('star',innerWidth/2,innerHeight/2,2.4);say('Bloco de foco concluído');const S=ST();S.focus=(S.focus||0)+1;nsave()}};
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){mins=+b.dataset.m;el.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!run)t.textContent=fmtT(mins*60)}else if(b===go){if(run)return stop();const end=Date.now()+mins*60000;go.textContent='Parar';s.textContent='Telemóvel longe. Uma coisa de cada vez.';run=setInterval(()=>{const l=(end-Date.now())/1000;t.textContent=fmtT(Math.max(0,l));if(l<=0)stop(true)},250)}})}
 function mountGoal(el){el.className='tool goal';const G=()=>{try{return JSON.parse(localStorage.getItem('manual-rui-goal')||'null')||{n:'Fundo de emergência',a:3000,s:0}}catch(e){return{n:'Fundo de emergência',a:3000,s:0}}};
  const draw=()=>{const g=G(),p=Math.min(100,g.a?g.s/g.a*100:0);el.innerHTML=`<div class="grow"><input class="gn" value="${esc(g.n)}" aria-label="Nome do objetivo"><input class="ga" type="number" inputmode="decimal" value="${g.a}" aria-label="Valor do objetivo em euros"><span>€</span></div><div class="gbar"><i style="width:${p}%"></i></div><p class="gtxt"><b>${g.s.toLocaleString('pt-PT')} €</b> de ${Number(g.a).toLocaleString('pt-PT')} € · ${Math.round(p)}%</p><div class="row">${[10,25,50,100].map(v=>`<button type="button" data-add="${v}">+${v} €</button>`).join('')}<button type="button" data-add="-10">−10 €</button></div>`};
@@ -3477,96 +3643,217 @@ function renderDiary(){const J=getJ(),k=dayKey(),d=new Date();$('dprompt').textC
  const keys=Object.keys(J).filter(x=>x!==k&&J[x]&&J[x].trim()).sort().reverse();
  $('dlist').innerHTML=keys.length?keys.map(x=>{const [y,m,dd]=x.split('-');return`<details class="dent"><summary><b>${dd}/${m}/${y}</b><span>${esc(J[x].split('\n')[0].slice(0,70))}</span></summary><p>${esc(J[x]).replace(/\n/g,'<br>')}</p></details>`}).join(''):'<p class="empty">As entradas dos dias anteriores aparecem aqui.</p>';
  $('dcount').textContent=`${keys.length+(J[k]&&J[k].trim()?1:0)} ${keys.length===0&&!(J[k]&&J[k].trim())?'entradas':'dias escritos'}`}
-let dtm;$('dtext').addEventListener('input',e=>{const J=getJ();J[dayKey()]=e.target.value;clearTimeout(dtm);dtm=setTimeout(()=>{nsave();const lines=e.target.value.split('\n').filter(x=>x.trim()).length;norm();if(lines>=3&&!D.d.includes('dia')){D.d.push('dia');dsave();renderDaily();say('Missão "3 linhas no diário" feita');after()}},700)});
+let dtm;$('dtext').addEventListener('input',e=>{const J=getJ();J[dayKey()]=e.target.value;clearTimeout(dtm);dtm=setTimeout(()=>{nsave();const lines=e.target.value.split('\n').filter(x=>x.trim()).length;norm();if(lines>=3)trackMark('dia');if(lines>=3&&!D.d.includes('dia')){D.d.push('dia');{const S=ST();S.dia=(S.dia||0)+1}dsave();renderDaily();say('Missão "3 linhas no diário" feita');after()}},700)});
 
 /* ======================= exportar e importar ======================= */
-$('xexp').onclick=()=>{const o={v:1,at:new Date().toISOString(),data:{}};for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n&&n.startsWith('manual-rui'))o.data[n]=localStorage.getItem(n)}
- const s=JSON.stringify(o);try{const b=new Blob([s],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='manual-rui-progresso-'+today()+'.json';document.body.append(a);a.click();a.remove();say('Ficheiro de progresso criado')}catch(e){}
+$('xexp').onclick=async()=>{const o={v:1,at:new Date().toISOString(),data:{}};for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n&&n.startsWith('manual-rui'))o.data[n]=localStorage.getItem(n)}
+ const s=JSON.stringify(o);const fn='manual-rui-progresso-'+today()+'.json';let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(e){}if(dl){try{await dl.save({filename:fn,data:s});say('Ficheiro de progresso guardado')}catch(e){}}else try{const b=new Blob([s],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();say('Ficheiro de progresso criado')}catch(e){}
  try{navigator.clipboard.writeText(s).then(()=>say('Progresso exportado e copiado'),()=>{})}catch(e){}};
 $('ximp').onclick=()=>$('xfile').click();
 $('xfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.data)throw 0;Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith('manual-rui'))localStorage.setItem(k,v)});try{localStorage.removeItem('manual-rui-v1-sync')}catch(e){}say('Progresso importado. A recarregar…');setTimeout(()=>location.reload(),900)}catch(err){say('Este ficheiro não é um progresso válido')}};
-const QUIZ_QUESTIONS=[
- {q:"Qual é o número para perigo de vida, fogo ou crime a acontecer?",options:["112","808 24 24 24","O número da seguradora"],answer:0,explanation:"O 112 é o número de emergência para perigo imediato."},
- {q:"Que número deves usar para uma dúvida de saúde que não é emergência?",options:["112","808 24 24 24","O número da polícia"],answer:1,explanation:"O 808 24 24 24 é a Linha SNS 24 para dúvidas de saúde não urgentes."},
- {q:"Qual é a ordem indicada numa emergência?",options:["A tua segurança, a da vítima, ligar","Ligar, tratar do carro, ver a vítima","A papelada, a vítima, a tua segurança"],answer:0,explanation:"Primeiro protege-te, depois a vítima e só então liga."},
- {q:"Quando deves mover uma pessoa ferida?",options:["Sempre que esteja na estrada","Só se estiver em perigo imediato","Para a sentar no carro"],answer:1,explanation:"Não movas um ferido, salvo perigo imediato como fogo."},
- {q:"O que deves dizer ao ligar para o 112?",options:["Só o teu nome","Onde estás, o que aconteceu e quantas pessoas precisam de ajuda","A matrícula e a seguradora"],answer:1,explanation:"A localização, o que aconteceu e o número de pessoas ajudam a enviar a resposta adequada."},
- {q:"Num acidente, quando aconselha o manual chamar a polícia?",options:["Quando há feridos, fuga, falta de seguro ou desacordo","Sempre que tires fotografias","Apenas quando os carros são da mesma marca"],answer:0,explanation:"Estas são as situações indicadas para chamar a GNR ou a PSP."},
- {q:"Qual é o prazo máximo indicado para participar um acidente à seguradora?",options:["2 dias","5 dias","8 dias"],answer:2,explanation:"O manual indica que deves participar o acidente no prazo máximo de 8 dias."},
- {q:"Durante quanto tempo deve o kit de emergência permitir aguentar sem ajuda de fora?",options:["72 horas","12 horas","Uma semana"],answer:0,explanation:"O kit é pensado para os primeiros 3 dias, ou seja, 72 horas."},
- {q:"Quanta água recomenda o manual para o kit, por pessoa e por dia?",options:["Cerca de 2 litros","Cerca de 5 litros","Cerca de meio litro"],answer:0,explanation:"A recomendação indicada é contar com cerca de 2 litros por pessoa por dia."},
- {q:"O que fazer se houver fogo em casa?",options:["Usar o elevador para sair depressa","Sair, fechar as portas, não usar o elevador e ligar 112 já cá fora","Ficar dentro de casa a recolher documentos"],answer:1,explanation:"Sai, fecha as portas atrás de ti, evita o elevador e liga 112 do exterior."},
- {q:"Para quem é indicada a posição lateral de segurança?",options:["Para quem está inconsciente e respira normalmente","Para quem está consciente e a tossir","Para quem não responde e não respira normalmente"],answer:0,explanation:"A posição lateral de segurança é indicada para uma pessoa inconsciente que respira normalmente."},
- {q:"Na posição lateral de segurança, como deve ficar a cabeça?",options:["Inclinada para trás, para o ar passar","Virada para baixo e encostada ao peito","Sem mexer, com o queixo no peito"],answer:0,explanation:"Inclina a cabeça para trás para manter a passagem do ar."},
- {q:"Quando indica o manual iniciar suporte básico de vida?",options:["Quando a pessoa está inconsciente mas respira normalmente","Quando a pessoa não responde e não respira normalmente","Quando a pessoa consegue falar"],answer:1,explanation:"O suporte básico de vida é para quem não responde e não respira normalmente."},
- {q:"Ao ligar para o 112 para suporte básico de vida, o que deves fazer com o telemóvel?",options:["Desligar o altifalante","Ligar o altifalante","Pôr em silêncio e afastar"],answer:1,explanation:"O manual recomenda ligar para o 112 com o altifalante ligado."},
- {q:"A que profundidade devem ser feitas as compressões no peito?",options:["1 a 2 centímetros","5 a 6 centímetros","10 a 12 centímetros"],answer:1,explanation:"O manual indica empurrar 5 a 6 centímetros no centro do peito."},
- {q:"Qual é o ritmo indicado para as compressões torácicas?",options:["100 a 120 por minuto","40 a 60 por minuto","150 a 180 por minuto"],answer:0,explanation:"O ritmo recomendado no manual é 100 a 120 compressões por minuto."},
- {q:"Se tiveres formação, qual é a sequência indicada de compressões e insuflações?",options:["10 compressões e 1 insuflação","15 compressões e 5 insuflações","30 compressões e 2 insuflações"],answer:2,explanation:"Com formação, o manual indica ciclos de 30 compressões e 2 insuflações."},
- {q:"Se não tiveres formação em suporte básico de vida, o que deves fazer?",options:["Fazer só compressões sem parar","Esperar sem tocar na pessoa","Tentar insuflações sem compressões"],answer:0,explanation:"Sem formação, faz apenas compressões continuamente."},
- {q:"Se uma pessoa engasgada ainda tosse, o que deves fazer?",options:["Incentivá-la a continuar a tossir","Dar-lhe água imediatamente","Deitá-la de costas"],answer:0,explanation:"Se a pessoa consegue tossir, incentiva-a a continuar."},
- {q:"Se um adulto não consegue tossir, falar ou respirar, que sequência inicial indica o manual?",options:["5 pancadas entre as omoplatas e depois 5 compressões abdominais","2 pancadas nas costas e esperar","Dar água e fazer 5 insuflações"],answer:0,explanation:"Inclina a pessoa para a frente, dá 5 pancadas entre as omoplatas e depois faz 5 compressões abdominais."},
- {q:"Durante quanto tempo se deve arrefecer uma queimadura com água corrente fresca?",options:["5 minutos","20 minutos","Uma hora"],answer:1,explanation:"O manual recomenda água corrente fresca durante 20 minutos."},
- {q:"Quantos meses de despesas deve cobrir o fundo de emergência?",options:["3 a 6 meses","1 a 2 semanas","12 a 18 meses"],answer:0,explanation:"O fundo de emergência deve equivaler a 3 a 6 meses de despesas."},
- {q:"Onde recomenda o manual guardar o fundo de emergência?",options:["Numa conta à parte, sem cartão associado","Na conta usada para as compras diárias","Em dinheiro guardado no carro"],answer:0,explanation:"Uma conta separada e sem cartão ajuda a reservar o fundo para emergências."},
- {q:"Para que serve o fundo de emergência?",options:["Para férias e compras planeadas","Para imprevistos como uma avaria grande ou ficar sem emprego","Para investir em produtos de alto risco"],answer:1,explanation:"O fundo protege contra imprevistos, não é destinado a férias."},
- {q:"Quando aconselha o manual começar a investir para o longo prazo?",options:["Antes de poupar qualquer valor","Depois de completar o fundo de emergência","Assim que recebes o primeiro salário"],answer:1,explanation:"O manual recomenda investir apenas depois de o fundo de emergência estar completo."},
- {q:"Durante que horizonte recomenda o manual manter dinheiro investido a longo prazo?",options:["Pelo menos 5 a 10 anos","Uma semana","Um mês"],answer:0,explanation:"O dinheiro investido a longo prazo deve ser algo de que não precises durante pelo menos 5 a 10 anos."},
- {q:"Durante quanto tempo sugere o manual apontar todos os gastos para perceber para onde vai o dinheiro?",options:["Uma semana","Um mês","Um ano"],answer:1,explanation:"O primeiro passo é registar todos os gastos durante um mês."},
- {q:"Quais são os três grupos usados no orçamento descrito no manual?",options:["Essenciais, vontades e poupança","Salário, impostos e férias","Casa, carro e investimento"],answer:0,explanation:"O manual organiza o orçamento em essenciais, vontades e poupança."},
- {q:"Quando recomenda programar a transferência automática para a poupança?",options:["No dia em que recebes o salário","No fim do ano","Só quando sobra dinheiro"],answer:0,explanation:"Poupar no dia em que recebes ajuda a não gastar primeiro esse dinheiro."},
- {q:"Na regra 50/30/20, que percentagem fica para a poupança?",options:["50%","30%","20%"],answer:2,explanation:"A regra divide o orçamento em 50% para essenciais, 30% para vontades e 20% para poupança."},
- {q:"De que ano é o SEAT Ibiza referido na secção do carro?",options:["2016","2020","2010"],answer:0,explanation:"A secção Carro identifica o SEAT Ibiza como sendo de 2016."},
- {q:"Com que frequência deve ir à inspeção o carro descrito no manual?",options:["Todos os anos","De dois em dois anos","Só quando se vende"],answer:0,explanation:"Por ter mais de 8 anos em 2026, o carro deve ir à inspeção todos os anos."},
- {q:"Em que altura vence a inspeção periódica obrigatória?",options:["No dia e mês da primeira matrícula","No aniversário do proprietário","No mês de janeiro"],answer:0,explanation:"A inspeção vence até ao dia e mês da primeira matrícula."},
- {q:"Com quanta antecedência podes fazer a inspeção periódica?",options:["Nos 3 meses anteriores","No ano anterior","Só na semana do vencimento"],answer:0,explanation:"O manual indica que podes fazer a inspeção nos 3 meses antes do prazo."},
- {q:"Qual destas obrigações deve estar sempre ativa?",options:["Seguro automóvel","Seguro de férias","Uma subscrição de assistência premium"],answer:0,explanation:"O seguro automóvel é obrigatório e deve estar sempre ativo."},
- {q:"Em que mês se paga o Imposto Único de Circulação?",options:["No mês da matrícula","No mês do aniversário do condutor","Em dezembro para todos"],answer:0,explanation:"O Imposto Único de Circulação paga-se todos os anos no mês da matrícula."},
- {q:"Onde deve ficar o colete refletor no carro?",options:["Ao alcance do condutor, não na mala","Debaixo da roda suplente","No porta-bagagens, por baixo das malas"],answer:0,explanation:"O colete deve estar ao alcance do condutor para ser vestido antes de sair."},
- {q:"Qual é a profundidade mínima do piso dos pneus indicada no manual?",options:["1,6 mm","0,6 mm","3 mm"],answer:0,explanation:"O piso dos pneus deve ter pelo menos 1,6 mm."},
- {q:"Com que frequência deves verificar a pressão dos pneus?",options:["Uma vez por mês","Uma vez por ano","Só quando aparece um aviso"],answer:0,explanation:"O manual recomenda verificar a pressão uma vez por mês."},
- {q:"Qual é o limite de velocidade indicado para muitas rodas suplentes finas?",options:["80 quilómetros por hora","120 quilómetros por hora","50 quilómetros por hora"],answer:0,explanation:"Muitas suplentes são finas e não devem passar dos 80 quilómetros por hora."},
- {q:"O que nunca te deve pedir um banco, a polícia, as Finanças ou uma empresa?",options:["Códigos, palavras-passe ou o PIN do cartão","O teu nome próprio","A morada da agência"],answer:0,explanation:"O manual alerta para nunca partilhares códigos, palavras-passe ou o PIN do cartão."},
- {q:"O que fazer com um link inesperado numa mensagem?",options:["Abrir para confirmar se é verdadeiro","Não carregar; abrir o site ou aplicação oficial por ti","Reencaminhar para um amigo"],answer:1,explanation:"Vai diretamente ao site ou aplicação oficial em vez de usar o link recebido."},
- {q:"Se alguém ligar a dizer que é do banco, como confirmas?",options:["Desligas e ligas para o número no teu cartão","Dás o código que te enviar","Ligas para o número indicado pela pessoa"],answer:0,explanation:"Desliga e contacta o banco pelo número oficial que está no cartão."},
- {q:"Como confirmar uma mensagem de um número novo que diz ser um filho?",options:["Ligar para o número antigo da pessoa","Enviar dinheiro para testar","Pedir o PIN do cartão"],answer:0,explanation:"Liga ao número antigo e combina uma palavra de segurança com a família."},
- {q:"Para receber dinheiro por MB WAY, precisas de ir a uma caixa multibanco?",options:["Sim, sempre","Não; nunca precisas de ir à caixa nem de dar códigos","Só se a pessoa for desconhecida"],answer:1,explanation:"Para receber dinheiro não precisas de ir à caixa multibanco nem de partilhar códigos."},
- {q:"Como identifica o manual uma falsa SMS dos CTT sobre uma taxa?",options:["Os CTT pedem sempre pagamento por link","Os CTT não pedem pagamentos por SMS com link","É segura se tiver o logótipo"],answer:1,explanation:"O manual alerta que os CTT não pedem pagamentos por SMS através de um link."},
- {q:"O que significa uma promessa de ganhos altos e garantidos?",options:["É sempre mentira","É segura se aparecer uma cara famosa","É garantida pelo banco"],answer:0,explanation:"O manual alerta que ganhos altos e garantidos são sempre mentira."},
- {q:"Qual é um sinal comum de burla?",options:["Pressa para agir já","Tempo para confirmar com calma","Indicação para consultar o site oficial"],answer:0,explanation:"Burlas costumam usar urgência, medo ou ganância para pressionar."},
- {q:"O que fazer logo depois de perceber que foste enganado?",options:["Ligar ao banco e pedir para bloquear cartão e transferências","Esperar alguns dias","Apagar as mensagens e não contar a ninguém"],answer:0,explanation:"Contacta o banco imediatamente para bloquear o cartão e as transferências."},
- {q:"Como podes verificar o endereço real de um link suspeito sem o abrir?",options:["Carregar e manter o dedo no link","Introduzir o PIN no link","Reencaminhar a mensagem"],answer:0,explanation:"Mantém o dedo no link para ver o endereço real sem o abrir."},
- {q:"Quantos anos de garantia têm os bens novos comprados desde 2022, segundo o manual?",options:["3 anos","1 ano","5 anos"],answer:0,explanation:"O manual indica 3 anos de garantia para bens novos comprados desde 2022."},
- {q:"O que deves guardar para a garantia de uma compra?",options:["A fatura","A caixa vazia apenas","A etiqueta do preço"],answer:0,explanation:"Guarda a fatura como prova da compra."},
- {q:"Quantos dias tens para devolver uma compra online sem justificação?",options:["14 dias","3 dias","30 dias"],answer:0,explanation:"O manual indica 14 dias para devolver uma compra online sem dar justificação."},
-{q:"Que estabelecimentos são obrigados a ter Livro de Reclamações?",options:["Todas as lojas e serviços","Só lojas online","Só bancos"],answer:0,explanation:"O manual refere que todas as lojas e serviços têm de disponibilizar Livro de Reclamações."},
- {q:"Qual é o primeiro passo recomendado para fazer uma reclamação?",options:["Falar com a loja ou empresa e guardar a fatura e a comunicação","Ir logo a tribunal","Publicar os dados do funcionário"],answer:0,explanation:"Começa por contactar a empresa e guarda a fatura e tudo por escrito."},
- {q:"Se a empresa não resolver o problema, que recurso podes usar?",options:["Livro de Reclamações","Uma mensagem com os dados do cartão","Esperar até a garantia acabar"],answer:0,explanation:"Se não resolverem, usa o Livro de Reclamações em papel ou eletrónico."},
- {q:"Depois de apresentar uma reclamação, o que deves guardar?",options:["O comprovativo","Apenas uma fotografia da loja","Nada, porque a entidade guarda tudo"],answer:0,explanation:"Guarda o comprovativo da reclamação."},
- {q:"Onde podes recorrer para conflitos de consumo de valores maiores?",options:["A centros de arbitragem de conflitos de consumo","A uma oficina automóvel","A uma rede social"],answer:0,explanation:"O manual aponta os centros de arbitragem como opção gratuita ou barata para valores maiores."},
- {q:"O que deves verificar num contrato com fidelização antes de assinar?",options:["A duração e o custo de sair antes do prazo","A cor do equipamento","A data de nascimento do vendedor"],answer:0,explanation:"Confirma quanto tempo ficas vinculado e quanto pagas se saíres antes."},
- {q:"A reclamação é encaminhada para quem?",options:["A entidade que fiscaliza o setor","A seguradora do consumidor","A Câmara Municipal em todos os casos"],answer:0,explanation:"O Livro de Reclamações encaminha a queixa para a entidade que fiscaliza aquele setor."}
-];
-const QUIZ_KEY='manual-rui-quiz';
-let quizState={data:today(),acertou:null,totalAcertos:0};
-try{const saved=JSON.parse(localStorage.getItem(QUIZ_KEY)||'null');if(saved&&typeof saved==='object'){quizState.totalAcertos=Number.isSafeInteger(saved.totalAcertos)&&saved.totalAcertos>=0?saved.totalAcertos:0;if(saved.data===today()&&typeof saved.acertou==='boolean')quizState.acertou=saved.acertou}}catch(e){}
-const saveQuiz=()=>{try{localStorage.setItem(QUIZ_KEY,JSON.stringify(quizState))}catch(e){}};
-const quizQuestionIndex=date=>Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%QUIZ_QUESTIONS.length;
-const quizOptions=$('daily-quiz-options');
-function renderQuiz(){
- if(quizState.data!==today())quizState={data:today(),acertou:null,totalAcertos:quizState.totalAcertos};
- saveQuiz();
- const question=QUIZ_QUESTIONS[quizQuestionIndex(quizState.data)],answered=typeof quizState.acertou==='boolean';
- $('daily-quiz-question').textContent=question.q;
- quizOptions.innerHTML=question.options.map((option,i)=>`<button type="button" class="btn${answered&&i===question.answer?' go':''}" data-quiz-answer="${i}" ${answered?'disabled':''}>${esc(option)}${answered&&i===question.answer?' ✓':''}</button>`).join('');
- const feedback=$('daily-quiz-feedback');feedback.className='quiz-feedback';
- if(answered){feedback.classList.add(quizState.acertou?'correct':'wrong');feedback.textContent=quizState.acertou?`Certo! +5 XP do quiz. ${question.explanation}`:`Não foi desta. A resposta certa é: ${question.options[question.answer]}. ${question.explanation}`}
- else feedback.textContent='';
- $('daily-quiz-points').innerHTML=`Acertos: <b>${quizState.totalAcertos}</b> · Pontos do quiz: <b>${quizState.totalAcertos*5} XP</b>`;
-}
-quizOptions.addEventListener('click',e=>{const button=e.target.closest('button[data-quiz-answer]');if(!button||typeof quizState.acertou==='boolean'||quizState.data!==today())return;const question=QUIZ_QUESTIONS[quizQuestionIndex(quizState.data)];quizState.acertou=Number(button.dataset.quizAnswer)===question.answer;if(quizState.acertou)quizState.totalAcertos++;saveQuiz();renderQuiz()});
-renderQuiz();
-setInterval(()=>{if(quizState.data!==today())renderQuiz()},60_000);
+/* ======================= pessoal: utilidades ======================= */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const eur=n=>(Math.round((+n||0)*100)/100).toLocaleString('pt-PT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+const ST=()=>NOTES.st||(NOTES.st={});
+const ym=()=>today().slice(0,7);
+function tabsUI(root,onPick){root.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;root.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(b.dataset.tab)})}
+
+/* ======================= orçamento ======================= */
+const BUD=()=>NOTES.bud||(NOTES.bud={inc:0,fixed:[],debts:[{id:uid(),n:'Dívida',pm:500,left:0,paid:{}},{id:uid(),n:'Coima (a pagar em prestações)',pm:0,left:500,paid:{}}],cats:[['Comida',0],['Transportes',0],['Casa',0],['Lazer',0],['Saúde',0],['Outros',0]].map(([n,l])=>({id:uid(),n,lim:l})),ex:{},save:0});
+function budCalc(){const B=BUD(),k=ym(),ex=B.ex[k]||[];const fixed=B.fixed.reduce((a,f)=>a+(+f.v||0),0),debt=B.debts.reduce((a,d)=>a+(+d.pm||0),0);const spent=ex.reduce((a,e)=>a+(+e.v||0),0);
+ const free=(+B.inc||0)-fixed-debt-(+B.save||0);const left=free-spent;const d=new Date(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),rem=dim-d.getDate()+1;
+ const byCat={};ex.forEach(e=>{byCat[e.c]=(byCat[e.c]||0)+(+e.v||0)});return{B,k,ex,fixed,debt,spent,free,left,rem,perDay:left/rem,byCat}}
+function addExpense(v,c,n){const B=BUD(),k=ym();(B.ex[k]=B.ex[k]||[]).unshift({id:uid(),d:today(),v:Math.round(v*100)/100,c,n:n||''});nsave();const S=ST();S.exp=(S.exp||0)+1;renderBudget();renderHomeBud();say('Gasto registado: '+eur(v))}
+function catOpts(sel){return BUD().cats.map(c=>`<option ${c.n===sel?'selected':''}>${esc(c.n)}</option>`).join('')}
+function quickAddHTML(){return`<form class="qadd"><input name="v" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor €" required><select name="c">${catOpts()}</select><input name="n" placeholder="Nota (opcional)"><button class="btn go" type="submit">+ Gasto</button></form>`}
+document.addEventListener('submit',e=>{const f=e.target.closest('.qadd');if(!f)return;e.preventDefault();const v=parseFloat(f.v.value.replace(',','.'));if(!(v>0))return;addExpense(v,f.c.value,f.n.value.trim());f.reset()});
+function renderHomeBud(){const el=$('hbud');if(!el)return;const C=budCalc();
+ el.innerHTML=`<h2><img src="img/r/i-coin.png" alt="">Orçamento de ${new Date().toLocaleDateString('pt-PT',{month:'long'})}</h2>`+(C.B.inc>0?`<div class="bsum"><div><small>Sobra este mês</small><b class="${C.left<0?'neg':''}">${eur(C.left)}</b></div><div><small>Por dia até ao fim do mês</small><b class="${C.perDay<0?'neg':''}">${eur(C.perDay)}</b></div><div><small>Gasto</small><b>${eur(C.spent)}</b></div></div><div class="gbar"><i style="width:${C.free>0?Math.min(100,C.spent/C.free*100):100}%"></i></div>`:`<p class="mut">Configura o teu mês no separador Orçamento para veres quanto te sobra.</p>`)+quickAddHTML()+`<div class="acts"><button type="button" class="btn" data-go="orcamento">Abrir orçamento ▶</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&b.closest('#hbud,#basics,.bcard,#vbest,#wotd')){if(b.closest('#wotd'))arcTab='compendio';openTab(b.dataset.go)}});
+let budTab='mes';
+function renderBudget(){const el=$('vbud');if(!el)return;const C=budCalc(),B=C.B;
+ const tabs=`<div class="stabs" id="btabs">${[['mes','Este mês'],['gastos','Gastos'],['config','Configurar'],['dividas','Dívidas'],['metodos','Métodos e ideias']].map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${k===budTab}">${l}</button>`).join('')}</div>`;
+ let body='';
+ if(budTab==='mes'){body=`<div class="card"><div class="bsum big"><div><small>Recebes</small><b>${eur(B.inc)}</b></div><div><small>Fixas e prestações</small><b>${eur(C.fixed+C.debt)}</b></div><div><small>Poupança planeada</small><b>${eur(B.save)}</b></div><div><small>Livre para gastar</small><b>${eur(C.free)}</b></div><div><small>Já gasto</small><b>${eur(C.spent)}</b></div><div><small>Sobra</small><b class="${C.left<0?'neg':''}">${eur(C.left)}</b></div></div><p class="mut">Podes gastar cerca de <mark>${eur(C.perDay)}</mark> por dia nos ${C.rem} dias que faltam.</p>${quickAddHTML()}</div>
+  <div class="card"><h3>Por categoria</h3>${B.cats.map(c=>{const s=C.byCat[c.n]||0,l=+c.lim||0,p=l?Math.min(100,s/l*100):0;return`<div class="crow"><span>${esc(c.n)}</span><div class="gbar sm ${l&&s>l?'over':''}"><i style="width:${l?p:0}%"></i></div><b>${eur(s)}${l?` / ${eur(l)}`:''}</b></div>`}).join('')}${B.cats.some(c=>!+c.lim)?'<p class="mut">Define limites por categoria em Configurar para veres as barras.</p>':''}</div>`}
+ if(budTab==='gastos'){const months=Object.keys(B.ex).sort().reverse();body=`<div class="card">${quickAddHTML()}</div>`+(months.length?months.map(m=>{const L=B.ex[m];return`<div class="card"><h3>${m.split('-').reverse().join('/')} · ${eur(L.reduce((a,e)=>a+(+e.v||0),0))}</h3><ul class="elist">${L.map(x=>`<li><span class="ed">${x.d.slice(8)}/${x.d.slice(5,7)}</span><span class="ec">${esc(x.c)}</span><span class="en">${esc(x.n||'')}</span><b>${eur(x.v)}</b><button type="button" class="rm" data-delx="${m}|${x.id}" aria-label="Apagar gasto">×</button></li>`).join('')}</ul></div>`}).join(''):'<p class="mut">Ainda não há gastos registados. Aponta tudo durante um mês: é o primeiro passo de qualquer orçamento.</p>')}
+ if(budTab==='config'){body=`<div class="card"><h3>Rendimento e poupança</h3><label class="fl">Quanto recebes por mês, líquido<input data-f="inc" type="number" inputmode="decimal" value="${+B.inc||''}" placeholder="Ex.: 1000"></label><label class="fl">Quanto queres poupar por mês<input data-f="save" type="number" inputmode="decimal" value="${+B.save||''}" placeholder="Ex.: 100"></label></div>
+  <div class="card"><h3>Despesas fixas</h3><p class="mut">O que pagas todos os meses: contribuição para casa, telemóvel, ginásio, subscrições, passe…</p>${B.fixed.map(f=>`<div class="frow"><input data-fx="${f.id}" data-k="n" value="${esc(f.n)}"><input data-fx="${f.id}" data-k="v" type="number" inputmode="decimal" value="${+f.v||''}"><button type="button" class="rm" data-delf="${f.id}">×</button></div>`).join('')}<button type="button" class="btn" data-addf>+ Despesa fixa</button></div>
+  <div class="card"><h3>Categorias e limites</h3>${B.cats.map(c=>`<div class="frow"><input data-cx="${c.id}" data-k="n" value="${esc(c.n)}"><input data-cx="${c.id}" data-k="lim" type="number" inputmode="decimal" value="${+c.lim||''}" placeholder="Limite €"><button type="button" class="rm" data-delc="${c.id}">×</button></div>`).join('')}<button type="button" class="btn" data-addc>+ Categoria</button></div>`}
+ if(budTab==='dividas'){body=`<div class="card"><p class="mut">As prestações contam como despesa fixa. Indica quanto falta pagar para veres quando acaba.</p></div>`+B.debts.map(d=>{const mo=d.pm>0&&d.left>0?Math.ceil(d.left/d.pm):0;const end=mo?new Date(new Date().getFullYear(),new Date().getMonth()+mo,1).toLocaleDateString('pt-PT',{month:'long',year:'numeric'}):'';const paid=d.paid&&d.paid[ym()];return`<div class="card debt"><div class="frow"><input data-dx="${d.id}" data-k="n" value="${esc(d.n)}"><button type="button" class="rm" data-deld="${d.id}">×</button></div><div class="frow2"><label class="fl">Prestação por mês<input data-dx="${d.id}" data-k="pm" type="number" inputmode="decimal" value="${+d.pm||''}" placeholder="€"></label><label class="fl">Falta pagar no total<input data-dx="${d.id}" data-k="left" type="number" inputmode="decimal" value="${+d.left||''}" placeholder="€"></label></div>${mo?`<p>Faltam <mark>${mo} ${mo===1?'prestação':'prestações'}</mark>: fica paga por volta de <b>${end}</b>.</p>`:'<p class="mut">Preenche a prestação e o total em falta para veres a data do fim.</p>'}<button type="button" class="btn ${paid?'':'go'}" data-payd="${d.id}" ${paid||!(+d.pm>0)?'disabled':''}>${paid?'Prestação deste mês paga ✓':'Marcar prestação deste mês como paga'}</button></div>`}).join('')+`<button type="button" class="btn" data-addd>+ Dívida</button>`}
+ if(budTab==='metodos'){body=BUDTXT}
+ el.innerHTML=`<h1 class="vt">Orçamento</h1><p class="vs">Configura uma vez, aponta os gastos e vê quanto te sobra.</p>`+tabs+body}
+const BUDTXT=`<div class="card"><h3>Métodos de orçamento</h3>
+<details class="dent" open><summary><b>Base zero</b><span>cada euro tem um destino</span></summary><p>No início do mês, distribui todo o dinheiro que recebes por categorias até sobrarem <mark>0 €</mark> sem destino. Não quer dizer gastar tudo: a poupança e as prestações também são destinos. É o método mais completo e o que funciona melhor quando há dívidas.</p></details>
+<details class="dent"><summary><b>Envelopes</b><span>um limite por categoria</span></summary><p>Cada categoria tem um "envelope" com um valor. Quando o envelope de lazer acaba, acabou o lazer até ao mês seguinte. Aqui na app, os envelopes são os limites por categoria.</p></details>
+<details class="dent"><summary><b>50/30/20 adaptado</b><span>com dívida, ajusta as percentagens</span></summary><p>Normalmente: 50% essencial, 30% vontades, 20% poupança. Com uma prestação grande, a prestação entra nos essenciais e as vontades descem (por exemplo 60/20/20) até a dívida acabar.</p></details>
+<details class="dent"><summary><b>Bola de neve e avalanche</b><span>para pagar várias dívidas</span></summary><p><b>Bola de neve:</b> pagas o mínimo em todas e o extra na mais pequena; quando acaba, passas o valor dela para a seguinte. Dá motivação rápida. <b>Avalanche:</b> o extra vai para a que tem o juro mais alto. Poupa mais dinheiro.</p></details></div>
+<div class="card"><h3>Ideias para aliviar o mês</h3><ul>
+<li>Aponta <b>todos</b> os gastos durante 30 dias, mesmo o café. Só isso costuma cortar gastos.</li>
+<li>Revê subscrições e cancela o que não usaste no último mês.</li>
+<li>Leva almoço de casa 3 dias por semana.</li>
+<li>Regra das <mark>48 horas</mark> antes de qualquer compra que não seja essencial.</li>
+<li>Compara tarifários de telemóvel, luz e seguros uma vez por ano.</li>
+<li>Poupança automática no dia do ordenado, mesmo que pequena.</li>
+<li>Para a coima: pede o pagamento em prestações por escrito e guarda o comprovativo; uma prestação esquecida pode cancelar o plano.</li>
+<li>Se a dívida apertar demais, a Associação Portuguesa para a Defesa do Consumidor e os gabinetes de apoio ao sobre-endividado ajudam a renegociar.</li></ul></div>`;
+$('vbud').addEventListener('click',e=>{const B=BUD();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.tab){budTab=d.tab;renderBudget();return}
+ if(d.addf!==undefined){B.fixed.push({id:uid(),n:'Nova despesa',v:0})}
+ else if(d.delf){B.fixed=B.fixed.filter(x=>x.id!==d.delf)}
+ else if(d.addc!==undefined){B.cats.push({id:uid(),n:'Nova categoria',lim:0})}
+ else if(d.delc){B.cats=B.cats.filter(x=>x.id!==d.delc)}
+ else if(d.addd!==undefined){B.debts.push({id:uid(),n:'Nova dívida',pm:0,left:0,paid:{}})}
+ else if(d.deld){B.debts=B.debts.filter(x=>x.id!==d.deld)}
+ else if(d.payd){const x=B.debts.find(y=>y.id===d.payd);if(x){x.paid=x.paid||{};x.paid[ym()]=1;if(+x.left>0)x.left=Math.max(0,+x.left-(+x.pm||0));say('Prestação marcada como paga');if(+x.left===0&&x.pm>0)playFx('chest',innerWidth/2,innerHeight*.55,3)}}
+ else if(d.delx){const [m,id]=d.delx.split('|');B.ex[m]=(B.ex[m]||[]).filter(x=>x.id!==id);if(!B.ex[m].length)delete B.ex[m]}
+ else return;nsave();renderBudget();renderHomeBud()});
+$('vbud').addEventListener('change',e=>{const B=BUD(),t=e.target,d=t.dataset;const val=t.type==='number'?(parseFloat(t.value)||0):t.value;
+ if(d.f)B[d.f]=val;else if(d.fx){const x=B.fixed.find(y=>y.id===d.fx);if(x)x[d.k]=val}else if(d.cx){const x=B.cats.find(y=>y.id===d.cx);if(x)x[d.k]=val}else if(d.dx){const x=B.debts.find(y=>y.id===d.dx);if(x)x[d.k]=val}else return;nsave();if(budTab!=='config')renderBudget();renderHomeBud()});
+
+/* ======================= básicos ======================= */
+const BASICS=[
+ ['Dormir','i-moon','cuidados-a-ter',['Deita-te e acorda à mesma hora, mesmo ao fim de semana.','Telemóvel fora da cama 30 minutos antes de dormir.','Quarto escuro, fresco e silencioso.']],
+ ['Comer','i-apple','comer-bem',['Metade do prato com legumes.','Água como bebida principal.','Lanches simples: fruta, iogurte, frutos secos.']],
+ ['Mexer','i-dumb','corpo-em-movimento',['Treino de força 2 ou mais vezes por semana.','Caminhar 30 minutos nos outros dias.','Levantar-te um pouco de hora a hora.']],
+ ['Higiene','i-bottle','higiene-e-cuidado-pessoal',['Dentes 2 vezes por dia e fio dental à noite.','Banho, desodorizante e roupa lavada.','Unhas e barba tratadas.']],
+ ['Casa','b-home','cozinha-e-casa-arrumada',['10 minutos de arrumação por dia.','Loiça lavada antes de dormir.','Lençóis e toalhas trocados todas as semanas.']],
+ ['Dinheiro do mês','i-coin','dinheiro',['Aponta todos os gastos.','Paga primeiro as prestações e a poupança.','Vê quanto te sobra por dia no Orçamento.']],
+ ['Papelada','m-scroll','papelada-e-estado',['Abre as cartas no próprio dia.','Prazos no calendário do telemóvel.','Comprovativos guardados numa pasta.']],
+ ['Emergência','b-help','emergencias',['112 para perigo de vida.','Saber a posição lateral de segurança.','Números úteis guardados no telemóvel.']],
+ ['Cabeça','i-brain','mente-e-equilibrio',['Falar com alguém quando pesa.','Escrever o que te anda na cabeça.','Pedir ajuda cedo: 808 24 24 24, opção 4.']]];
+function renderBasics(){const el=$('basics');if(!el)return;el.innerHTML=`<h2><img src="img/r/b-crown.png" alt="">Os básicos</h2><div class="bgrid">${BASICS.map(([n,ic,id,R],k)=>`<details class="bcard"><summary><img src="img/r/${ic}.png" alt=""><span>${esc(n)}</span></summary><ul>${R.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><button type="button" class="btn" data-ch="${id}">Ver capítulo ▶</button></details>`).join('')}</div>`}
+$('basics').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const i=CH.findIndex(c=>c.id===b.dataset.ch);if(i>=0)openChapter(i)});
+$('basics').addEventListener('toggle',e=>{if(e.target.open)$('basics').querySelectorAll('details.bcard[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
+
+/* ======================= bestiário ======================= */
+const BEASTS=[
+ ['A Subscrição Fantasma','Sanguessuga silenciosa',2,'dinheiro','Pequenos pagamentos mensais que já esqueceste. Sozinhos parecem nada; juntos levam dezenas de euros por mês.',['Pagamentos repetidos no extrato que não reconheces','"Teste grátis" que passou a pago'],'Rever subscrições todos os meses e cancelar o que não usaste.','D:sub'],
+ ['O Juro Devorador','Senhor das prestações',5,'dinheiro','Alimenta-se de dívidas esquecidas e de pagamentos mínimos. Cresce sozinho enquanto dormes.',['Pagar só o mínimo do cartão','Não saber quanto falta pagar'],'Registar cada dívida, pagar a prestação a tempo e ver a data do fim a aproximar-se.','B:debt'],
+ ['O Burlão do SMS','Mestre dos disfarces',4,'nao-te-deixares-enganar','Veste a pele do teu banco, dos CTT ou das Finanças. A sua arma é a pressa.',['"A sua conta será bloqueada hoje"','Links estranhos e pedidos de códigos'],'Nunca carregar em links de mensagens e confirmar sempre pelo número oficial.','T:Ver no Have I Been Pwned'],
+ ['O Impulso das Compras','Sereia dos saldos',3,'compras-e-garantias','Canta nas promoções e nas notificações. Quem a ouve compra o que não precisa.',['"Só hoje", "últimas unidades"','Comprar para te sentires melhor'],'A regra das 48 horas antes de comprar.','T:Fazer a regra das 48 horas'],
+ ['A Procrastinação','A sombra do amanhã',4,'carreira-e-trabalho','Não ataca: espera. Transforma tarefas de 10 minutos em semanas de culpa.',['"Faço amanhã"','Arrumar tudo menos o que importa'],'Blocos de foco curtos, começando pela parte mais pequena.','S:focus:3'],
+ ['O Prazo Esquecido','Guardião das multas',3,'papelada-e-estado','Esconde-se em cartas por abrir e em datas que "ainda faltam muito".',['Cartas fechadas na gaveta','Documentos fora da validade'],'Ver as validades e pôr todos os prazos no calendário.','T:Ver as validades do cartão de cidadão'],
+ ['O Caos da Pilha','Rei do "depois arrumo"',2,'cozinha-e-casa-arrumada','Começa numa cadeira com roupa e acaba numa casa onde nada se encontra.',['Loiça de ontem no lava-loiça','Não encontrar as chaves'],'10 minutos de arrumação por dia, 7 vezes.','C:arr:7'],
+ ['O Sedentário de Pedra','Gárgula da cadeira',3,'corpo-em-movimento','Transforma horas sentado em costas presas e energia baixa.',['Dores nas costas ao fim do dia','Passar o dia sem dar 3000 passos'],'Caminhar ao ar livre e levantar-te de hora a hora.','T:Caminhar 30 minutos ao ar livre'],
+ ['A Fome de Plástico','Devoradora de pacotes',2,'comer-bem','Vive em bolachas, snacks e refrigerantes. Dá energia rápida e tira-a ainda mais depressa.',['Fome a meio da tarde','Lanches sempre de pacote'],'Ter fruta e frutos secos à mão.','T:Trocar os snacks de pacote'],
+ ['O Pânico Gelado','Espectro da emergência',5,'emergencias','Congela quem não treinou. Na hora, o cérebro fica em branco.',['Não saber o que fazer num acidente','Não ter os números guardados'],'Treinar a posição lateral de segurança e guardar os números.','T:Treinar a posição lateral'],
+ ['O Esquecimento do Corpo','Senhor dos sintomas ignorados',3,'saude','Diz-te que "isso passa" durante meses.',['Adiar consultas há anos','Não saber o contacto do centro de saúde'],'Guardar o contacto do centro de saúde e fazer as consultas de rotina.','T:Guardar no telemóvel o número do teu centro de saúde'],
+ ['O Ladrão de Memórias','Corruptor de discos',3,'vida-digital-organizada','Leva as fotos e os documentos no dia em que o telemóvel cai à água.',['Fotos só no telemóvel','A mesma palavra-passe em tudo'],'Fazer a primeira cópia para um disco externo.','T:Fazer a primeira cópia para um disco externo'],
+ ['O Ruído Interior','Tecelão de preocupações',4,'mente-e-equilibrio','Enche a cabeça de separadores abertos até não conseguires pensar em nada.',['Pensamentos em círculo à noite','Cansaço sem razão'],'Meditação curta, sete dias seguidos.','T:Fazer 7 dias seguidos de 2 minutos'],
+ ['A Língua Presa','Guardiã do silêncio',3,'confianca-e-comunicacao','Fecha-te a garganta antes de falares com desconhecidos ou de pedires alguma coisa.',['Evitar chamadas e conversas','Ensaiar frases que nunca dizes'],'Falar com um amigo todas as semanas, 4 vezes.','C:ami:4'],
+ ['O Escriba Descuidado','Semeador de gralhas',1,'escrever-bem','Espalha erros em emails importantes e mensagens que ficam para sempre.',['"Á tarde", "concerteza"','Enviar sem reler'],'Rever emails em voz alta antes de enviar.','T:Rever 3 emails']];
+function beastDone(c){const t=c[0],P=c.slice(2).split(':'),a=P[0],b=P[1];
+ if(t==='T')return boxes.some(x=>x.checked&&x.parentElement.textContent.trim().startsWith(a));
+ if(t==='D'){const S=ST();return(S[a]||0)>=1}
+ if(t==='C'){const S=ST();return(S[a]||0)>=+b}
+ if(t==='S'){const S=ST();return(S[a]||0)>=+b}
+ if(t==='B'){return BUD().debts.some(d=>d.paid&&Object.keys(d.paid).length>0)}
+ return false}
+function renderBestiary(){const el=$('vbest');if(!el)return;const dn=BEASTS.filter(b=>beastDone(b[7])).length;
+ el.innerHTML=`<h1 class="vt">Bestiário</h1><p class="vs">Os monstros da vida adulta. Derrotas cada um ao cumprir a missão que o enfraquece. <b>${dn}</b> de ${BEASTS.length} derrotados.</p><div class="beasts">${BEASTS.map(([n,ep,lv,ch,desc,sig,weak,cond])=>{const d=beastDone(cond),ci=CH.findIndex(c=>c.id===ch);return`<details class="beast ${d?'dead':''}"><summary><span class="bic">${ci>=0?PIX(CH[ci].icon):''}</span><span class="bn"><b>${esc(n)}</b><small>${esc(ep)}</small></span><span class="lvl" aria-label="Ameaça ${lv} de 5">${'◆'.repeat(lv)}${'◇'.repeat(5-lv)}</span>${d?'<span class="slain">Derrotado</span>':''}</summary><p>${esc(desc)}</p><h4>Sinais de que está por perto</h4><ul>${sig.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><h4>Fraqueza</h4><p class="weak">${esc(weak)}</p>${ci>=0?`<button type="button" class="btn" data-chb="${ci}">Ir para ${esc(CH[ci].t)} ▶</button>`:''}</details>`}).join('')}</div>`}
+$('vbest').addEventListener('click',e=>{const b=e.target.closest('[data-chb]');if(b)openChapter(+b.dataset.chb)});
+
+/* ======================= arquivo ======================= */
+let arcTab='diario';
+const ARC=[['diario','Diário'],['mente','Mente'],['leituras','Leituras'],['compendio','Compêndio'],['musica','Música']];
+function renderArchive(){$('atabs').innerHTML=ARC.map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${k===arcTab}">${l}</button>`).join('');ARC.forEach(([k])=>$('a-'+k).hidden=k!==arcTab);({diario:renderDiary,mente:renderMind,leituras:renderBooks,compendio:renderGloss,musica:renderMusic})[arcTab]()}
+tabsUI($('atabs'),k=>{arcTab=k;renderArchive()});
+/* mente */
+const MT=[['ideia','Ideia'],['preocupacao','Preocupação'],['gratidao','Gratidão'],['pergunta','Pergunta'],['outro','Outro']];
+let mFilter='';
+function renderMind(){const L=(NOTES.m||[]).slice().sort((a,b)=>(b.pin|0)-(a.pin|0)||b.at-a.at).filter(x=>!mFilter||x.tag===mFilter);
+ $('a-mente').innerHTML=`<div class="card"><h2>O que te anda na cabeça?</h2><form class="mform"><textarea name="t" placeholder="Escreve sem filtro. Ninguém mais vê isto." required></textarea><div class="row">${MT.map(([k,l],i)=>`<label class="chip"><input type="radio" name="tag" value="${k}" ${i===0?'checked':''}>${l}</label>`).join('')}</div><button class="btn go" type="submit">Guardar</button></form></div>
+ <div class="row filt"><button type="button" data-mf="" aria-pressed="${!mFilter}">Tudo</button>${MT.map(([k,l])=>`<button type="button" data-mf="${k}" aria-pressed="${mFilter===k}">${l}</button>`).join('')}</div>
+ <div class="mlist">${L.map(x=>`<div class="card mitem ${x.pin?'pin':''}" data-mt="${x.tag}"><div class="mh"><span class="mtag">${(MT.find(t=>t[0]===x.tag)||['','Outro'])[1]}</span><small>${new Date(x.at).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small><button type="button" class="ib2" data-mpin="${x.id}" aria-label="Fixar">${x.pin?'★':'☆'}</button><button type="button" class="ib2" data-mmis="${x.id}" aria-label="Transformar em missão">→ missão</button><button type="button" class="rm" data-mdel="${x.id}" aria-label="Apagar">×</button></div><p>${esc(x.t).replace(/\n/g,'<br>')}</p></div>`).join('')||'<p class="mut">Ainda não escreveste nada aqui.</p>'}</div>`}
+$('a-mente').addEventListener('submit',e=>{const f=e.target.closest('.mform');if(!f)return;e.preventDefault();(NOTES.m=NOTES.m||[]).push({id:uid(),t:f.t.value.trim(),tag:f.tag.value,at:Date.now()});nsave();renderMind();say('Guardado')});
+$('a-mente').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=NOTES.m||[];const d=b.dataset;
+ if(d.mf!==undefined){mFilter=d.mf;renderMind();return}
+ const x=L.find(y=>y.id===(d.mpin||d.mdel||d.mmis));if(!x)return;
+ if(d.mpin)x.pin=!x.pin;else if(d.mdel){if(!confirmDel(b))return;NOTES.m=L.filter(y=>y!==x)}else if(d.mmis){(NOTES.todo=NOTES.todo||[]).push({id:uid(),t:x.t.split('\n')[0].slice(0,80),done:0});say('Missão criada no Quadro de missões');renderTodos()}
+ nsave();renderMind()});
+function confirmDel(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Apagar?';setTimeout(()=>{delete b.dataset.sure;b.textContent='×'},2500);return false}
+/* missões pessoais (vindas da Mente) */
+function renderTodos(){const el=$('mytodo');if(!el)return;const L=(NOTES.todo||[]).filter(x=>!x.done);el.hidden=!L.length;el.innerHTML=`<h3>As tuas missões</h3><ul class="dq">${L.map(x=>`<li data-td="${x.id}"><input type="checkbox" aria-label="${esc(x.t)}"><span>${esc(x.t)}</span></li>`).join('')}</ul>`}
+$('mytodo').addEventListener('click',e=>{const li=e.target.closest('li[data-td]');if(!li)return;e.preventDefault();const x=(NOTES.todo||[]).find(y=>y.id===li.dataset.td);if(!x)return;x.done=Date.now();nsave();const r=li.getBoundingClientRect();playFx('questdone',r.left+20,r.top+r.height/2,1.4);say('Missão pessoal cumprida');renderTodos()});
+/* leituras */
+const BS=[['lendo','A ler'],['quero','Quero ler'],['lido','Lido']];
+let bOpen=null;
+function renderBooks(){const B=NOTES.books||(NOTES.books=[]);const pgToday=(NOTES.rd||{})[today()]||0;
+ $('a-leituras').innerHTML=`<div class="card"><h2>As tuas leituras <small class="mut">Hoje: ${pgToday} páginas</small></h2><form class="bform"><input name="ti" placeholder="Título" required><input name="au" placeholder="Autor"><input name="tot" type="number" inputmode="numeric" placeholder="Páginas"><select name="st">${BS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><button class="btn go" type="submit">Juntar livro</button></form></div>`+
+ BS.map(([s,l])=>{const L=B.filter(b=>b.st===s);return L.length?`<h3 class="grp">${l} · ${L.length}</h3>`+L.map(b=>{const p=b.tot?Math.min(100,(b.pg||0)/b.tot*100):0;return`<details class="card book" ${bOpen===b.id?'open':''} data-b="${b.id}"><summary><b>${esc(b.ti)}</b><small>${esc(b.au||'')}</small>${b.tot?`<span class="gbar sm"><i style="width:${p}%"></i></span><small>${b.pg||0}/${b.tot}</small>`:''}${b.rate?`<span class="stars">${'★'.repeat(b.rate)}</span>`:''}</summary>
+ ${s==='lendo'?`<form class="pgform"><input name="n" type="number" inputmode="numeric" min="1" placeholder="Páginas lidas agora" required><button class="btn go" type="submit">Registar</button></form>`:''}
+ <div class="frow2"><label class="fl">Estado<select data-bk="st">${BS.map(([k,l])=>`<option value="${k}" ${k===b.st?'selected':''}>${l}</option>`).join('')}</select></label><label class="fl">Nota<select data-bk="rate"><option value="0">—</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===b.rate?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select></label></div>
+ <label class="fl">Citações favoritas<textarea data-bk="qu" placeholder="Uma por linha">${esc(b.qu||'')}</textarea></label><label class="fl">Apontamentos<textarea data-bk="no" placeholder="O que pensaste, o que queres lembrar">${esc(b.no||'')}</textarea></label>
+ <div class="acts"><button type="button" class="btn" data-gl="${b.id}">+ Personagem ou palavra deste livro</button><button type="button" class="rm" data-bdel="${b.id}">Apagar</button></div></details>`}).join(''):''}).join('')+(B.length?'':'<p class="mut">Junta o livro que estás a ler. Ao registares 10 páginas num dia, a missão "Ler 10 páginas" fica feita.</p>')}
+$('a-leituras').addEventListener('submit',e=>{e.preventDefault();const f=e.target,B=NOTES.books||(NOTES.books=[]);
+ if(f.classList.contains('bform')){const b={id:uid(),ti:f.ti.value.trim(),au:f.au.value.trim(),tot:+f.tot.value||0,st:f.st.value,pg:0,at:Date.now()};B.push(b);bOpen=b.id;nsave();renderBooks();say('Livro juntado');return}
+ if(f.classList.contains('pgform')){const id=f.closest('[data-b]').dataset.b,b=B.find(x=>x.id===id),n=+f.n.value||0;if(!b||!n)return;b.pg=(b.pg||0)+n;if(b.tot&&b.pg>=b.tot){b.pg=b.tot;b.st='lido';b.end=today();say('Livro terminado!');playFx('chest',innerWidth/2,innerHeight*.55,3)}const R=NOTES.rd||(NOTES.rd={});R[today()]=(R[today()]||0)+n;bOpen=id;nsave();
+  if(R[today()]>=10){trackMark('ler');norm();if(!D.d.includes('ler')){D.d.push('ler');const S=ST();S.ler=(S.ler||0)+1;dsave();renderDaily();after();say('Missão "Ler 10 páginas" feita')}}renderBooks()}});
+$('a-leituras').addEventListener('change',e=>{const t=e.target;if(!t.dataset.bk)return;const id=t.closest('[data-b]').dataset.b,b=(NOTES.books||[]).find(x=>x.id===id);if(!b)return;b[t.dataset.bk]=t.dataset.bk==='rate'?+t.value:t.value;if(t.dataset.bk==='st'&&t.value==='lido')b.end=today();bOpen=id;nsave();if(t.tagName==='SELECT')renderBooks()});
+$('a-leituras').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bdel){if(!confirmDel(b))return;NOTES.books=NOTES.books.filter(x=>x.id!==b.dataset.bdel);nsave();renderBooks()}else if(b.dataset.gl){glFrom=b.dataset.gl;arcTab='compendio';renderArchive()}});
+/* compêndio */
+const GT=[['personagem','Personagem'],['palavra','Palavra'],['conceito','Conceito'],['lugar','Lugar']];
+let glFrom='',gq='',gt='';
+function renderGloss(){const G=NOTES.gl||(NOTES.gl=[]);const books=NOTES.books||[];
+ const L=G.filter(x=>(!gt||x.ty===gt)&&(!gq||(x.n+' '+x.def).toLowerCase().includes(gq))).sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+ $('a-compendio').innerHTML=`<div class="card"><h2>Compêndio</h2><form class="gform"><div class="frow2"><select name="ty">${GT.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><input name="n" placeholder="Nome ou palavra" required></div><textarea name="def" placeholder="Significado, quem é, porque importa" required></textarea><div class="frow2"><select name="src"><option value="">Sem livro</option>${books.map(b=>`<option value="${b.id}" ${b.id===glFrom?'selected':''}>${esc(b.ti)}</option>`).join('')}</select><input name="pg" type="number" inputmode="numeric" placeholder="Página"></div><button class="btn go" type="submit">Juntar ao compêndio</button></form></div>
+ <div class="row filt"><input class="gsearch" placeholder="Procurar no compêndio" value="${esc(gq)}"><button type="button" data-gt="" aria-pressed="${!gt}">Tudo</button>${GT.map(([k,l])=>`<button type="button" data-gt="${k}" aria-pressed="${gt===k}">${l}</button>`).join('')}</div>
+ <div class="glist">${L.map(x=>{const b=books.find(y=>y.id===x.src);return`<div class="card gitem"><div class="mh"><b>${esc(x.n)}</b><span class="mtag">${(GT.find(t=>t[0]===x.ty)||['',''])[1]}</span><button type="button" class="rm" data-gdel="${x.id}" aria-label="Apagar">×</button></div><p>${esc(x.def).replace(/\n/g,'<br>')}</p>${b?`<small class="mut">${esc(b.ti)}${x.pg?', página '+x.pg:''}</small>`:''}</div>`}).join('')||'<p class="mut">Junta personagens, palavras novas e conceitos que encontrares nas leituras. Uma delas aparece como "palavra do dia" no ecrã inicial.</p>'}</div>`}
+$('a-compendio').addEventListener('submit',e=>{e.preventDefault();const f=e.target;(NOTES.gl=NOTES.gl||[]).push({id:uid(),ty:f.ty.value,n:f.n.value.trim(),def:f.def.value.trim(),src:f.src.value,pg:+f.pg.value||0,at:Date.now()});glFrom='';nsave();renderGloss();say('Juntado ao compêndio')});
+$('a-compendio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gt!==undefined){gt=b.dataset.gt;renderGloss()}else if(b.dataset.gdel){if(!confirmDel(b))return;NOTES.gl=NOTES.gl.filter(x=>x.id!==b.dataset.gdel);nsave();renderGloss()}});
+$('a-compendio').addEventListener('input',e=>{if(!e.target.classList.contains('gsearch'))return;gq=e.target.value.toLowerCase();const pos=e.target.selectionStart;renderGloss();const s=$('a-compendio').querySelector('.gsearch');s.focus();s.setSelectionRange(pos,pos)});
+function renderWotd(){const el=$('wotd');if(!el)return;const G=NOTES.gl||[];if(!G.length){el.hidden=true;return}const d=new Date(),x=G[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%G.length];el.hidden=false;el.innerHTML=`<h2><img src="img/r/i-book.png" alt="">${x.ty==='personagem'?'Personagem':'Palavra'} do dia</h2><p><b>${esc(x.n)}</b>: ${esc(x.def)}</p><div class="acts"><button type="button" class="btn" data-go="arquivo">Abrir compêndio ▶</button></div>`}
+/* música */
+function renderMusic(){const M=NOTES.mu||(NOTES.mu={now:null,hist:[],fav:[]});const now=M.now;
+ $('a-musica').innerHTML=`<div class="card nowp"><h2>A ouvir agora</h2>${now?`<div class="np"><b>${esc(now.s)}</b><span>${esc(now.a)}</span>${now.l&&/^https:\/\//.test(now.l)?`<a href="${esc(now.l)}" target="_blank" rel="noopener">Abrir ▶</a>`:''}</div>`:'<p class="mut">Nada registado.</p>'}
+ <form class="muform"><input name="s" placeholder="Música ou álbum" required><input name="a" placeholder="Artista" required><input name="l" placeholder="Link (Spotify, YouTube…), opcional"><button class="btn go" type="submit">Estou a ouvir</button></form></div>
+ <div class="card"><h3>Favoritos</h3>${M.fav.length?`<ul class="mul">${M.fav.map(x=>`<li><b>${esc(x.s)}</b><span>${esc(x.a)}</span><button type="button" class="rm" data-unfav="${x.id}">×</button></li>`).join('')}</ul>`:'<p class="mut">Marca com ★ no histórico.</p>'}</div>
+ <div class="card"><h3>Histórico</h3>${M.hist.length?`<ul class="mul">${M.hist.slice(0,60).map(x=>`<li><b>${esc(x.s)}</b><span>${esc(x.a)} · ${x.d.slice(8)}/${x.d.slice(5,7)}</span><button type="button" class="ib2" data-fav="${x.id}" aria-label="Favorito">${M.fav.some(f=>f.s===x.s&&f.a===x.a)?'★':'☆'}</button></li>`).join('')}</ul>`:'<p class="mut">O que registares aparece aqui, com a data.</p>'}</div>`}
+$('a-musica').addEventListener('submit',e=>{e.preventDefault();const f=e.target,M=NOTES.mu;const x={id:uid(),s:f.s.value.trim(),a:f.a.value.trim(),l:f.l.value.trim(),d:today()};M.now=x;M.hist.unshift(x);nsave();renderMusic();say('A ouvir: '+x.s)});
+$('a-musica').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const M=NOTES.mu;if(b.dataset.fav){const x=M.hist.find(y=>y.id===b.dataset.fav);if(!x)return;const i=M.fav.findIndex(f=>f.s===x.s&&f.a===x.a);if(i>=0)M.fav.splice(i,1);else M.fav.unshift(x)}else if(b.dataset.unfav){M.fav=M.fav.filter(x=>x.id!==b.dataset.unfav)}else return;nsave();renderMusic()});
+/* contadores para o bestiário */
+{const _t=toggleDaily;toggleDaily=function(id){const arr=mode==='d'?D.d:mode==='w'?D.w:D.m;const was=arr.includes(id);_t(id);if(!was){const S=ST();S[id]=(S[id]||0)+1;if(id==='mov')trackMark('gym');if(id==='ler')trackMark('ler');if(id==='dia')trackMark('dia');nsave()}}}
+
+/* ======================= trackers ======================= */
+const TRC=['#c29a55','#c0453a','#6f9ec9','#8fae5e','#b07ac9','#e08a4a','#5fb3a3','#d4c27a'];
+const TR=()=>NOTES.tr||(NOTES.tr={habits:[['Ginásio','gym'],['Alongamentos',''],['Leitura','ler'],['Meditação','med'],['Diário','dia'],['Dormir 7h+','']].map(([n,a],i)=>({id:uid(),n,c:TRC[i%TRC.length],auto:a})),log:{}});
+const tKey=d=>d.toISOString().slice(0,10);
+function trHas(day,id){return(TR().log[day]||[]).includes(id)}
+function trSet(day,id,on){const T=TR(),L=T.log[day]||(T.log[day]=[]);const i=L.indexOf(id);if(on&&i<0)L.push(id);if(!on&&i>=0)L.splice(i,1);if(!L.length)delete T.log[day];nsave()}
+function trackMark(auto){const h=TR().habits.find(x=>x.auto===auto);if(h&&!trHas(today(),h.id)){trSet(today(),h.id,true);renderTrackChips();if(curView==='v-track')renderTracker()}}
+function streak(id){let s=0;const d=new Date();if(!trHas(today(),id))d.setDate(d.getDate()-1);while(trHas(tKey(new Date(d.getTime()-d.getTimezoneOffset()*6e4)),id)){s++;d.setDate(d.getDate()-1)}return s}
+function dayStr(y,m,d){return`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+let tY=new Date().getFullYear(),tM=new Date().getMonth(),tEdit=false;
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],DS=['D','S','T','Q','Q','S','S'];
+function renderTracker(){const el=$('vtrack');if(!el)return;const T=TR(),H=T.habits,dim=new Date(tY,tM+1,0).getDate(),td=today();
+ let grid=`<div class="tgrid" style="--n:${H.length}"><div class="th corner"></div>${H.map(h=>`<div class="th" style="--hc:${h.c}"><span>${esc(h.n)}</span></div>`).join('')}`;
+ for(let d=1;d<=dim;d++){const ds=dayStr(tY,tM,d),wd=new Date(tY,tM,d).getDay(),fut=ds>td;grid+=`<div class="td ${wd===0||wd===6?'we':''} ${ds===td?'today':''}"><b>${d}</b><small>${DS[wd]}</small></div>`+H.map(h=>`<button type="button" class="tc ${trHas(ds,h.id)?'on':''}" style="--hc:${h.c}" data-d="${ds}" data-h="${h.id}" ${fut?'disabled':''} aria-label="${esc(h.n)} dia ${d}"></button>`).join('')}
+ grid+='</div>';
+ const pct=h=>{let a=0,b=0;for(let d=1;d<=dim;d++){const ds=dayStr(tY,tM,d);if(ds>td)break;b++;if(trHas(ds,h.id))a++}return[a,b]};
+ const weeks=h=>{const out=[];const end=new Date();for(let w=11;w>=0;w--){let c=0;for(let k=0;k<7;k++){const x=new Date(end);x.setDate(end.getDate()-w*7-k);if(trHas(tKey(new Date(x.getTime()-x.getTimezoneOffset()*6e4)),h.id))c++}out.push(c)}return out};
+ const stats=H.map(h=>{const [a,b]=pct(h),W=weeks(h),best=bestStreak(h.id);return`<div class="card tstat" style="--hc:${h.c}"><div class="tsh"><i></i><b>${esc(h.n)}</b><span class="tpc">${b?Math.round(a/b*100):0}%</span></div><div class="tsn"><span><b>${a}</b>/${b} dias</span><span>🔥 <b>${streak(h.id)}</b> seguidos</span><span>Recorde <b>${best}</b></span></div><div class="spark" aria-label="Últimas 12 semanas">${W.map(c=>`<i style="height:${Math.max(6,c/7*100)}%" title="${c}/7"></i>`).join('')}</div><small class="mut">Últimas 12 semanas</small></div>`}).join('');
+ const edit=tEdit?`<div class="card"><h3>Editar hábitos</h3>${H.map(h=>`<div class="frow tre"><input data-te="${h.id}" data-k="n" value="${esc(h.n)}"><input data-te="${h.id}" data-k="c" type="color" value="${h.c}"><button type="button" class="rm" data-tdel="${h.id}" aria-label="Apagar">×</button></div>`).join('')}<form class="tadd frow"><input name="n" placeholder="Novo hábito (ex.: Água 2 litros)" required><input name="c" type="color" value="${TRC[H.length%TRC.length]}"><button class="btn go" type="submit">+</button></form><p class="mut">Ginásio, Leitura, Meditação e Diário marcam-se sozinhos quando cumpres a missão ou usas a ferramenta. Apagar um hábito apaga o seu histórico.</p></div>`:'';
+ el.innerHTML=`<h1 class="vt">Trackers</h1><p class="vs">Como no bullet journal: um quadrado por dia. Toca para marcar.</p><div class="tnav"><button type="button" class="btn" data-tm="-1" aria-label="Mês anterior">◀</button><b>${MES[tM]} ${tY}</b><button type="button" class="btn" data-tm="1" aria-label="Mês seguinte" ${tY*12+tM>=new Date().getFullYear()*12+new Date().getMonth()?'disabled':''}>▶</button><button type="button" class="btn" data-tedit>${tEdit?'Fechar edição':'Editar hábitos'}</button></div>${edit}<div class="card tcard">${grid}</div><div class="tstats">${stats}</div>`}
+function bestStreak(id){const days=Object.keys(TR().log).filter(k=>TR().log[k].includes(id)).sort();let best=0,cur=0,prev=null;days.forEach(k=>{const t=Date.parse(k);cur=prev!==null&&t-prev===864e5?cur+1:1;best=Math.max(best,cur);prev=t});return best}
+$('vtrack').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.h){const on=!b.classList.contains('on');trSet(d.d,d.h,on);b.classList.toggle('on',on);if(on){const r=b.getBoundingClientRect();playFx('star',r.left+r.width/2,r.top+r.height/2,1)}renderTrackChips();clearTimeout(window._trt);window._trt=setTimeout(()=>{const y=$('vtrack').closest('.inner').scrollTop;renderTracker();$('vtrack').closest('.inner').scrollTop=y},600);return}
+ if(d.tm){tM+=+d.tm;if(tM<0){tM=11;tY--}if(tM>11){tM=0;tY++}renderTracker();return}
+ if(d.tedit!==undefined){tEdit=!tEdit;renderTracker();return}
+ if(d.tdel){if(!confirmDel(b))return;const T=TR();T.habits=T.habits.filter(x=>x.id!==d.tdel);Object.keys(T.log).forEach(k=>{T.log[k]=T.log[k].filter(x=>x!==d.tdel);if(!T.log[k].length)delete T.log[k]});nsave();renderTracker();renderTrackChips()}});
+$('vtrack').addEventListener('change',e=>{const t=e.target;if(!t.dataset.te)return;const h=TR().habits.find(x=>x.id===t.dataset.te);if(!h)return;h[t.dataset.k]=t.value;nsave();renderTracker();renderTrackChips()});
+$('vtrack').addEventListener('submit',e=>{const f=e.target.closest('.tadd');if(!f)return;e.preventDefault();TR().habits.push({id:uid(),n:f.n.value.trim(),c:f.c.value,auto:''});nsave();renderTracker();renderTrackChips()});
+function renderTrackChips(){const el=$('htrack');if(!el)return;const H=TR().habits,td=today();el.innerHTML=`<h3>Trackers de hoje <button type="button" class="ib2" data-go="trackers">Ver gráficos ▶</button></h3><div class="tchips">${H.map(h=>`<button type="button" class="tchip ${trHas(td,h.id)?'on':''}" style="--hc:${h.c}" data-th="${h.id}"><i></i>${esc(h.n)}</button>`).join('')}</div>`}
+$('htrack').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){openTab(g.dataset.go);return}const b=e.target.closest('[data-th]');if(!b)return;const on=!b.classList.contains('on');trSet(today(),b.dataset.th,on);b.classList.toggle('on',on);if(on){const r=b.getBoundingClientRect();playFx('star',r.left+14,r.top+r.height/2,1.2)}});
+
+/* ======================= manual (grelha de temas) ======================= */
+function renderManual(){const el=$('vman');if(!el)return;let A=0,B=0;
+ el.innerHTML=`<h1 class="vt">Manual</h1><p class="vs">Sete temas, ${CH.length} capítulos. Escolhe por onde seguir.</p><div class="tgr">${CATS.map(K=>{let a=0,b=0;K.items.forEach(i=>{a+=CH[i].a||0;b+=CH[i].b||0});A+=a;B+=b;const v=b?Math.round(a/b*100):0;return`<button type="button" class="tcat" data-k="${K.k}"><span class="ring" style="--v:${v}"><span class="s">${PIX('em-'+K.k)}</span></span><span class="tx"><b>${esc(K.n)}</b><small>${esc(K.d)}</small><em>${K.items.length} capítulos · ${a}/${b} missões</em></span></button>`}).join('')}</div><p class="mut tot">No total: <b>${A}</b> de ${B} missões do manual.</p>`}
+$('vman').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openTab(b.dataset.k)});
+/* início: separadores */
+let htab='missoes';try{htab=localStorage.getItem('manual-rui-htab')||'missoes'}catch(e){}
+function setHtab(t){htab=t;try{localStorage.setItem('manual-rui-htab',t)}catch(e){}document.querySelectorAll('#htabs [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));['missoes','dinheiro','basicos'].forEach(k=>$('hp-'+k).hidden=k!==t)}
+$('htabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setHtab(b.dataset.tab)});setHtab(htab);
 /* ======================= arranque ======================= */
 route();updCont();
 
