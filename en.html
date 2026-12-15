@@ -11826,7 +11826,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#ruibox'))ruiPlay('id
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{setInterval(()=>r.update().catch(()=>{}),36e5)}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||document.getElementById("updb"))return;const en=document.documentElement.lang==="en";const b=document.createElement("div");b.id="updb";b.className="updb";b.innerHTML='<img src="img/n/update.png" alt=""><span>'+(en?"There is a new version of the app.":"Há uma versão nova da app.")+'</span><button type="button" class="btn go">'+(en?"Update":"Atualizar")+'</button>';b.querySelector("button").onclick=()=>location.reload();document.body.append(b)})})</script><style>.updb{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:99;display:flex;align-items:center;gap:8px;background:#1a1a1d;border:1px solid #e0b050;border-radius:12px;padding:6px 10px;color:#f0e6d6;box-shadow:0 8px 24px rgba(0,0,0,.5);font:14px system-ui}.updb img{width:26px;height:26px}
 /* orçamento: resumo, plano e assistente */
-#vbud .btabs{position:sticky;top:0;z-index:3;background:var(--bg,#0e1420);padding:4px 0 8px;margin:0 0 6px}
+#vbud .btabs{padding:4px 0 8px;margin:0 0 6px}
 #vbud .bbig{font-size:19px;margin:6px 0 2px;line-height:1.3}
 #vbud .bbig b{font-family:var(--px),var(--hf);font-size:30px;color:var(--pap,#e8dcc0);font-weight:400;white-space:nowrap}
 #vbud .bflow{display:flex;height:22px;border:2px solid var(--nv3,#3d4b66);border-radius:6px;overflow:hidden;margin:12px 0 8px;background:#151c2a}
@@ -11864,6 +11864,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#ruibox'))ruiPlay('id
 #vbud .frow:has(.dayi){grid-template-columns:minmax(0,1fr) 5.2em 4.2em 40px}
 #vbud .frow2{align-items:end}
 #vbud .bwiz h3+p,#vbud .bwiz select+h3,#vbud .bwiz .fl+h3{margin-top:14px}
+
+/* destaque legível nas notas de papel */
+html body #hquote mark,html body .page .sec[data-k=ess] mark{color:#2a2118!important;background:rgba(236,190,70,.55)!important;box-shadow:none!important;font-weight:700}
 </style>
 </body>
 </html>
