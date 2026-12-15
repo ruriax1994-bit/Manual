@@ -1,0 +1,61 @@
+name: Release app updates
+
+on:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  release:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.title == 'Atualização da app'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Check out the merged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - name: Prepare release metadata
+        id: metadata
+        run: |
+          lisbon_now="$(TZ=Europe/Lisbon date +'%Y.%m.%d-%H%M')"
+          echo "tag=v${lisbon_now}" >> "$GITHUB_OUTPUT"
+          echo "title=Manual do Rui ${lisbon_now%-*}" >> "$GITHUB_OUTPUT"
+      - name: Get pull request description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.body // ""' \
+            > "$RUNNER_TEMP/release-notes.md"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TARGET_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          TAG: ${{ steps.metadata.outputs.tag }}
+          TITLE: ${{ steps.metadata.outputs.title }}
+        run: |
+          zip_paths_output="$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" \
+            --jq '.[].filename | select(ascii_downcase | endswith(".zip"))')"
+          zip_paths=()
+          if [[ -n "$zip_paths_output" ]]; then
+            mapfile -t zip_paths <<< "$zip_paths_output"
+          fi
+          assets=()
+          for zip_path in "${zip_paths[@]}"; do
+            if [[ -f "$zip_path" ]]; then
+              assets+=("$zip_path")
+            fi
+          done
+
+          gh release create "$TAG" "${assets[@]}" \
+            --target "$TARGET_SHA" \
+            --title "$TITLE" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
