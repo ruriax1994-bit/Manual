@@ -1,0 +1,236 @@
+name: Check published site
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Serve site and run checks
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+            cat /tmp/site-server.log
+            echo "FAILED: Python static server did not start."
+            exit 1
+          fi
+
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+          from urllib.parse import urljoin, urlparse
+
+          from playwright.sync_api import sync_playwright
+
+          base_url = "http://127.0.0.1:8000/"
+          failures = []
+          image_urls = {}
+          icon_urls = {}
+          image_extensions = {".avif", ".bmp", ".gif", ".ico", ".jpeg", ".jpg", ".png", ".svg", ".tif", ".tiff", ".webp"}
+
+          def record_failure(category, message):
+              failures.append(f"[{category}] {message}")
+
+          def add_url(collection, src, label):
+              if not src or src.startswith(("data:", "blob:")):
+                  return
+              url = urljoin(base_url, src)
+              collection.setdefault(url, set()).add(label)
+
+          def extract_version(source, label):
+              match = re.search(r"""\bconst\s+V\s*=\s*["']([^"']+)["']""", source)
+              if not match:
+                  record_failure("cache version", f"Could not find const V in {label}.")
+                  return None
+              return match.group(1)
+
+          try:
+              service_worker = Path("sw.js").read_text(encoding="utf-8")
+              version = extract_version(service_worker, "sw.js")
+              files_match = re.search(r"\bconst\s+FILES\s*=\s*(\[.*?\])\s*;", service_worker, re.S)
+              if not files_match:
+                  record_failure("cached images", "Could not find the FILES array in sw.js.")
+              else:
+                  files = json.loads(files_match.group(1))
+                  if not isinstance(files, list) or not all(isinstance(item, str) for item in files):
+                      record_failure("cached images", "The FILES array in sw.js must contain only paths.")
+                  else:
+                      for item in files:
+                          if Path(urlparse(item).path).suffix.lower() in image_extensions:
+                              add_url(image_urls, item, "sw.js FILES")
+          except (OSError, json.JSONDecodeError) as error:
+              record_failure("cached images", f"Could not read/parse sw.js: {error}")
+
+          try:
+              manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+              if not isinstance(manifest, dict):
+                  record_failure("manifest", "manifest.webmanifest must contain a JSON object.")
+              else:
+                  def collect_icons(value):
+                      if isinstance(value, dict):
+                          icons = value.get("icons")
+                          if icons is not None:
+                              if not isinstance(icons, list):
+                                  record_failure("manifest", "An icons field must be an array.")
+                              else:
+                                  for icon in icons:
+                                      src = icon.get("src") if isinstance(icon, dict) else None
+                                      if not isinstance(src, str) or not src:
+                                          record_failure("manifest", f"Invalid manifest icon entry: {icon!r}")
+                                      else:
+                                          add_url(icon_urls, src, "manifest icon")
+                          for key, child in value.items():
+                              if key != "icons":
+                                  collect_icons(child)
+                      elif isinstance(value, list):
+                          for child in value:
+                              collect_icons(child)
+
+                  collect_icons(manifest)
+          except (OSError, json.JSONDecodeError) as error:
+              record_failure("manifest", f"manifest.webmanifest is missing or invalid JSON: {error}")
+
+          browser_errors = []
+          checked_pages = 0
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch()
+              context = browser.new_context(
+                  viewport={"width": 390, "height": 844},
+                  screen={"width": 390, "height": 844},
+                  is_mobile=True,
+                  has_touch=True,
+                  service_workers="block",
+              )
+              for filename in ("index.html", "en.html"):
+                  page = context.new_page()
+
+                  def on_console(message, current_page=filename):
+                      if message.type == "error":
+                          browser_errors.append(f"{current_page}: console error: {message.text}")
+
+                  def on_page_error(error, current_page=filename):
+                      browser_errors.append(f"{current_page}: page error: {error}")
+
+                  page.on("console", on_console)
+                  page.on("pageerror", on_page_error)
+                  try:
+                      response = page.goto(urljoin(base_url, filename), wait_until="load", timeout=60000)
+                      if response is None or not response.ok:
+                          status = response.status if response else "no response"
+                          record_failure("page load", f"{filename} returned {status}.")
+                      else:
+                          checked_pages += 1
+                      if filename == "index.html":
+                          for src in page.locator("img").evaluate_all(
+                              "images => images.map(image => image.currentSrc || image.src)"
+                          ):
+                              add_url(image_urls, src, "index.html <img>")
+                  except Exception as error:
+                      record_failure("page load", f"{filename} could not be opened: {error}")
+                  page.close()
+              browser.close()
+
+          if browser_errors:
+              for error in browser_errors:
+                  record_failure("JavaScript", error)
+
+          with sync_playwright() as playwright:
+              request = playwright.request.new_context()
+              for url, labels in sorted(image_urls.items()):
+                  try:
+                      response = request.get(url, timeout=30000)
+                      if response.status == 404:
+                          record_failure("images", f"404 for {url} ({', '.join(sorted(labels))}).")
+                      elif not response.ok:
+                          record_failure("images", f"HTTP {response.status} for {url} ({', '.join(sorted(labels))}).")
+                  except Exception as error:
+                      record_failure("images", f"Could not fetch {url}: {error}")
+              for url, labels in sorted(icon_urls.items()):
+                  try:
+                      response = request.get(url, timeout=30000)
+                      if response.status == 404:
+                          record_failure("manifest icons", f"404 for {url}.")
+                      elif not response.ok:
+                          record_failure("manifest icons", f"HTTP {response.status} for {url}.")
+                  except Exception as error:
+                      record_failure("manifest icons", f"Could not fetch {url}: {error}")
+              request.dispose()
+
+          base_sha = os.environ.get("BASE_SHA", "")
+          head_sha = os.environ.get("GITHUB_SHA", "")
+          if base_sha and set(base_sha) != {"0"}:
+              try:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", base_sha, head_sha],
+                      text=True,
+                  ).splitlines()
+                  non_app_files = {
+                      ".nojekyll",
+                      "404.html",
+                      "Manual-do-Rui-app.zip",
+                      "README.md",
+                  }
+                  app_changes = [
+                      path for path in changed
+                      if path != "sw.js"
+                      and path not in non_app_files
+                      and not path.startswith(".github/")
+                  ]
+                  if app_changes:
+                      base_sw = subprocess.check_output(
+                          ["git", "show", f"{base_sha}:sw.js"],
+                          text=True,
+                      )
+                      base_version = extract_version(base_sw, "base sw.js")
+                      if version is not None and base_version == version:
+                          record_failure(
+                              "cache version",
+                              f"V is still {version!r} although files other than sw.js changed.",
+                          )
+              except subprocess.CalledProcessError as error:
+                  record_failure("cache version", f"Could not compare sw.js with the base commit: {error}")
+          else:
+              print("Cache-version comparison skipped: no previous commit is available.")
+
+          print("\n=== Published site check summary ===")
+          print(f"Pages opened: {checked_pages}/2; start-page and cached image paths: {len(image_urls)}; manifest icons: {len(icon_urls)}.")
+          if failures:
+              print(f"FAILED ({len(failures)} issue(s)):")
+              for failure in failures:
+                  print(f"- {failure}")
+              sys.exit(1)
+          print("PASSED: pages, JavaScript, images, manifest icons, and cache version.")
+          PY
