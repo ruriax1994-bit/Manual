@@ -6,8 +6,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#121214",
- "theme_color": "#121214",
+ "background_color": "#121926",
+ "theme_color": "#121926",
  "lang": "pt-PT",
  "icons": [
   {
@@ -25,6 +25,44 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Novo gasto",
+   "short_name": "Gasto",
+   "url": "./index.html#qa-gasto",
+   "icons": [
+    {
+     "src": "icons/sc-gasto.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Nova nota",
+   "short_name": "Nota",
+   "url": "./index.html#qa-nota",
+   "icons": [
+    {
+     "src": "icons/sc-nota.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Treino de hoje",
+   "short_name": "Treino",
+   "url": "./index.html#treino",
+   "icons": [
+    {
+     "src": "icons/sc-treino.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }
