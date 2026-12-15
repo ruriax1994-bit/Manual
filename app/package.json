@@ -1,0 +1,11 @@
+{
+  "name": "manual-do-rui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manual do Rui como app Android (Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}

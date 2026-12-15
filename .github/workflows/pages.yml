@@ -1,21 +1,108 @@
-name: Publicar no GitHub Pages
+name: Publicar a app (site e APK)
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  apk:
+    name: Criar o APK
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.done.outputs.ok }}
+      vname: ${{ steps.ver.outputs.vname }}
+    steps:
+      - name: Obter o repositório
+        uses: actions/checkout@v4
+
+      - name: Número da versão
+        id: ver
+        run: echo "vname=$(TZ=Europe/Lisbon date +%Y.%m.%d-%H%M)" >> "$GITHUB_OUTPUT"
+
+      - name: Confirmar a chave de assinatura
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PASS" ]; then
+            echo "::error::Faltam os segredos ANDROID_KEYSTORE_B64 e/ou ANDROID_KEYSTORE_PASS (Settings > Secrets and variables > Actions). O site é publicado na mesma; o APK não."
+            exit 1
+          fi
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Copiar a app para dentro do APK
+        run: |
+          rm -rf app/www && mkdir -p app/www
+          for f in *; do
+            case "$f" in app|README.md|*.zip) ;; *) cp -r "$f" app/www/ ;; esac
+          done
+          echo "{\"b\":${{ github.run_number }},\"n\":\"${{ steps.ver.outputs.vname }}\"}" > app/www/version.json
+          ls app/www
+
+      - name: Preparar o projeto Android
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap sync android
+
+      - name: Compilar
+        working-directory: app/android
+        env:
+          APP_BUILD: ${{ github.run_number }}
+          APP_VNAME: ${{ steps.ver.outputs.vname }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Assinar
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/ks.p12"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -p -f 4 app/android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/ks.p12" --ks-type PKCS12 --ks-pass env:PASS --key-pass env:PASS --out Manual-do-Rui.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify Manual-do-Rui.apk
+          rm -f "$RUNNER_TEMP/ks.p12"
+
+      - name: Publicar o APK nas Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Manual do Rui ${{ steps.ver.outputs.vname }}
+          body: "App Android. Descarrega o Manual-do-Rui.apk e instala por cima da versão anterior. O teu progresso fica."
+          files: Manual-do-Rui.apk
+          make_latest: true
+
+      - id: done
+        run: echo "ok=1" >> "$GITHUB_OUTPUT"
+
+  pages:
+    name: Publicar o site
+    needs: apk
+    if: always()
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -23,12 +110,26 @@ jobs:
     steps:
       - name: Obter o repositório
         uses: actions/checkout@v4
+
+      - name: Preparar o site
+        run: |
+          mkdir _site
+          for f in *; do
+            case "$f" in app|_site|*.zip) ;; *) cp -r "$f" _site/ ;; esac
+          done
+          touch _site/.nojekyll
+          if [ "${{ needs.apk.outputs.ok }}" = "1" ]; then
+            echo "{\"b\":${{ github.run_number }},\"n\":\"${{ needs.apk.outputs.vname }}\"}" > _site/version.json
+          fi
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Carregar artefacto do Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
       - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

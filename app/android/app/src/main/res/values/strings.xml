@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Manual do Rui</string>
+    <string name="title_activity_main">Manual do Rui</string>
+    <string name="package_name">pt.rui.manual</string>
+    <string name="custom_url_scheme">pt.rui.manual</string>
+</resources>

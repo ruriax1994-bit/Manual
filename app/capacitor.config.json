@@ -1,0 +1,12 @@
+{
+  "appId": "pt.rui.manual",
+  "appName": "Manual do Rui",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#121926",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
